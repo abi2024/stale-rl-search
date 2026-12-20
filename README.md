@@ -65,13 +65,14 @@ Copy both files into `rollouts/` on every pod that trains. Baselines:
 
 ## 4. Monday morning: learning-rate check (tuning set only)
 
-    for arm in imit grpo oapl ggpo; do for lr in 2e-5 1e-4; do
+    for arm in imit grpo oapl ggpo; do for lr in 2e-5 1e-4 5e-4; do
       python scripts/train.py --arm $arm --lr $lr --rollouts "rollouts/*.jsonl" \
         --updates 120 --n_test 0 --out lrcheck/${arm}_${lr}
     done; done
 
 Pick, per arm, the rate with the higher best tuning-set exact match (`best_tune` in result.json).
-Every arm gets the same two options, so no arm is tuned harder than another.
+Every arm gets the same three options, so no arm is tuned harder than another. (The third rate,
+5e-4, was added during the check, when both baselines were best at the top of a two-rate grid.)
 
 ## 5. Monday: main runs
 

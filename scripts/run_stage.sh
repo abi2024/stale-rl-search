@@ -24,7 +24,8 @@ run() {
       python scripts/evaluate.py --out runs/base &&
       python scripts/evaluate.py --no_search --out runs/base_nosearch ;;
     lrcheck)
-      for arm in imit grpo oapl ggpo; do for lr in 2e-5 1e-4; do
+      for arm in imit grpo oapl ggpo; do for lr in 2e-5 1e-4 5e-4; do
+        [ -f lrcheck/${arm}_${lr}/result.json ] && continue
         python scripts/train.py --arm $arm --lr $lr --rollouts "rollouts/*.jsonl" \
           --updates 120 --n_test 0 --out lrcheck/${arm}_${lr} || return 1
       done; done ;;

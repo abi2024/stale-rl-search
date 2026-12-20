@@ -205,7 +205,7 @@ experiment measures.
 \item \textbf{Environment.} BM25 search over a local corpus, exact-match reward, action parsing.
 \item \textbf{Pilot.} Measure cost per rollout and the share of mixed-outcome questions.
 \item \textbf{Frozen set and baselines.} Generate the data once; score $\pi_0$ with and without search.
-\item \textbf{Learning-rate check.} Two rates per loss, chosen by a rule fixed in advance.
+\item \textbf{Learning-rate check.} Three rates per loss, chosen by a rule fixed in advance.
 \item \textbf{Main runs.} Four losses $\times$ three seeds on identical data.
 \item \textbf{Analysis.} Paired comparisons on the same test questions.
 \end{enumerate}
@@ -225,8 +225,9 @@ projections. AdamW, gradient clipping at 1, 8 groups of 8 rollouts per update, 2
 tuning set is scored every 60 updates and the best checkpoint is reported; the test set is scored
 once. Each seed trains on a different 8 of the 16 rollouts per question. All runs used one L40S GPU.
 
-\textbf{Equal tuning.} Every loss gets the same two learning rates ($2\times10^{-5}$, $10^{-4}$) for
-120 updates. The rate with the higher best tuning-set exact match is used; ties go to the lower rate.
+\textbf{Equal tuning.} Every loss gets the same three learning rates ($2\times10^{-5}$, $10^{-4}$,
+$5\times10^{-4}$) for 120 updates. The third was added during the check, for all losses, when both
+baselines were best at the top of a two-rate grid. The rate with the higher best tuning-set exact match is used; ties go to the lower rate.
 
 \textbf{Hypotheses,} fixed before any training run:
 \textbf{H1} OAPL and GGPO each beat importance-weighted GRPO;
