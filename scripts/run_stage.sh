@@ -7,6 +7,7 @@
 set -u
 cd "$(dirname "$0")/.."
 export HF_HOME=${HF_HOME:-/workspace/hf}
+export PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
 stage=$1; shift || true
 mkdir -p logs
 log=logs/$stage.log

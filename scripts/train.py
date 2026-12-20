@@ -31,7 +31,7 @@ def main():
     ap.add_argument("--lora_r", type=int, default=16)
     ap.add_argument("--lora_targets", default="q_proj,k_proj,v_proj,o_proj")
     ap.add_argument("--max_len", type=int, default=2048)
-    ap.add_argument("--micro", type=int, default=4)
+    ap.add_argument("--micro", type=int, default=2)
     ap.add_argument("--eval_batch", type=int, default=64)
     ap.add_argument("--out", required=True)
     a = ap.parse_args()

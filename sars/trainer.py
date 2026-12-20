@@ -44,20 +44,37 @@ def mixed_rate(rollouts):
     return mixed / max(len(by_q), 1), len(by_q)
 
 
+def _parts(model):
+    """The transformer body and the output layer, with or without a LoRA wrapper."""
+    core = model.get_base_model() if hasattr(model, "get_base_model") else model
+    return getattr(core, core.base_model_prefix), core.get_output_embeddings()
+
+
 def _token_logps(model, rollouts, pad_id, max_len):
-    """Per-token log-probabilities for a small batch. Returns a list of 1-D tensors."""
+    """Per-token log-probabilities for a small batch. Returns a list of 1-D tensors.
+
+    Only tokens the model wrote (inside a rollout's spans) are scored; every other position is 0.
+    The output layer is applied to those positions alone, because full-vocabulary logits for every
+    token of a long search transcript do not fit in GPU memory.
+    """
     ids = [r["ids"][:max_len] for r in rollouts]
     L = max(len(x) for x in ids)
     inp = torch.full((len(ids), L), pad_id, dtype=torch.long)
     att = torch.zeros((len(ids), L), dtype=torch.long)
-    for i, x in enumerate(ids):
+    want = torch.zeros((len(ids), L), dtype=torch.bool)
+    for i, (x, r) in enumerate(zip(ids, rollouts)):
         inp[i, : len(x)] = torch.tensor(x)
         att[i, : len(x)] = 1
-    inp, att = inp.to(model.device), att.to(model.device)
-    logits = model(input_ids=inp, attention_mask=att).logits[:, :-1].float()
-    lp = -F.cross_entropy(logits.reshape(-1, logits.shape[-1]), inp[:, 1:].reshape(-1), reduction="none")
-    lp = lp.reshape(len(ids), L - 1)
-    return [torch.cat([lp.new_zeros(1), lp[i, : len(x) - 1]]) for i, x in enumerate(ids)]
+        for s, e in r["spans"]:
+            want[i, max(s, 1): min(e, len(x))] = True
+    inp, att, want = inp.to(model.device), att.to(model.device), want.to(model.device)
+    body, head = _parts(model)
+    hidden = body(input_ids=inp, attention_mask=att).last_hidden_state
+    rows, cols = want.nonzero(as_tuple=True)
+    logits = head(hidden[rows, cols - 1]).float()  # position t-1 predicts token t
+    picked = -F.cross_entropy(logits, inp[rows, cols], reduction="none")
+    lp = torch.zeros((len(ids), L), dtype=picked.dtype, device=picked.device).index_put((rows, cols), picked)
+    return [lp[i, : len(x)] for i, x in enumerate(ids)]
 
 
 def _pad(seqs):
@@ -80,7 +97,7 @@ def _mask(rollouts, max_len):
 
 
 class Trainer:
-    def __init__(self, model, tok, arm, lr, max_len=2048, micro=4, loss_kwargs=None):
+    def __init__(self, model, tok, arm, lr, max_len=2048, micro=2, loss_kwargs=None):
         self.model, self.tok, self.arm = model, tok, arm
         self.loss_fn = LOSSES[arm]
         self.loss_kwargs = loss_kwargs or {}
@@ -156,7 +173,7 @@ def evaluate(model, tok, env, questions, *, batch_size=32, max_searches=4, searc
 
 
 def train_run(model, tok, env, groups, tune_qs, *, arm, lr, updates, groups_per_update, ckpt_every,
-              seed, max_len=2048, micro=4, eval_batch=32, max_searches=4, loss_kwargs=None, log=print):
+              seed, max_len=2048, micro=2, eval_batch=32, max_searches=4, loss_kwargs=None, log=print):
     from peft import get_peft_model_state_dict, set_peft_model_state_dict
 
     trainer = Trainer(model, tok, arm, lr, max_len=max_len, micro=micro, loss_kwargs=loss_kwargs)
