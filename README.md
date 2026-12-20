@@ -11,7 +11,8 @@ does the choice of loss matter? Four learners see the *same* attempts:
 | `ggpo` | GGPO log-mean-exp loss | arXiv 2610.20814 |
 
 Task: HotpotQA hard questions (yes/no answers removed), BM25 search over the pooled paragraphs,
-up to 4 searches, reward = exact match. Model: Qwen3-4B with LoRA.
+up to 4 searches, reward = exact match. 3,000 training questions (raised from 1,000 after the
+first GPU check found only 18% of questions had mixed outcomes; see the analysis sheet). Model: Qwen3-4B with LoRA.
 
 ## Status of this code
 

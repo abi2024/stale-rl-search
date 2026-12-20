@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # Runs one stage of the experiment unattended, logging to logs/<stage>.log.
 # Usage: bash scripts/run_stage.sh <setup|check|frozen|lrcheck|main|seed1> [args]
-#   lrcheck: no args.   main / seed1: four rates in the order imit grpo oapl ggpo.
+#   lrcheck: no args.   main / seed1: four rates in the order imit grpo oapl ggpo;
+#   with no rates given they are taken from scripts/pick_lr.py (the learning-rate check).
 # AUTOSTOP=1 stops the pod when the stage ends (success or failure), so credit is not burned idle.
 set -u
 cd "$(dirname "$0")/.."
@@ -14,7 +15,7 @@ echo "RUNNING $(date -u +%FT%TZ)" > logs/$stage.status
 run() {
   case $stage in
     setup)
-      pip install -q -r requirements.txt && python -m pytest tests -q && python scripts/prep_data.py ;;
+      pip install -q -r requirements.txt && python -m pytest tests -q && python scripts/prep_data.py --n_train "${N_TRAIN:-3000}" ;;
     check)
       python scripts/gen_rollouts.py --split train --limit 100 --n_per_q 8 --out check/part0.jsonl ;;
     frozen)
@@ -29,6 +30,9 @@ run() {
     main|seed1)
       seed=0; [ "$stage" = seed1 ] && seed=1
       arms=(imit grpo oapl ggpo); i=0
+      [ $# -eq 0 ] && set -- $(python scripts/pick_lr.py)
+      [ $# -eq 4 ] || { echo "need 4 learning rates"; return 2; }
+      echo "learning rates (imit grpo oapl ggpo): $*"
       for lr in "$@"; do
         python scripts/train.py --arm ${arms[$i]} --lr $lr --seed $seed --rollouts "rollouts/*.jsonl" \
           --out runs/${arms[$i]}_s$seed || return 1

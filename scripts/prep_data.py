@@ -12,7 +12,7 @@ import random
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default="data")
-    ap.add_argument("--n_train", type=int, default=1000)
+    ap.add_argument("--n_train", type=int, default=3000)
     ap.add_argument("--n_tune", type=int, default=300)
     ap.add_argument("--n_test", type=int, default=1000)
     ap.add_argument("--seed", type=int, default=13)
