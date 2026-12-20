@@ -227,7 +227,8 @@ once. Each seed trains on a different 8 of the 16 rollouts per question. All run
 
 \textbf{Equal tuning.} Every loss gets the same three learning rates ($2\times10^{-5}$, $10^{-4}$,
 $5\times10^{-4}$) for 120 updates. The third was added during the check, for all losses, when both
-baselines were best at the top of a two-rate grid. The rate with the higher best tuning-set exact match is used; ties go to the lower rate.
+baselines were best at the top of a two-rate grid. Any loss still best at the top of the grid then
+gets one further rate, five times higher, so that every loss's best rate is bracketed. The rate with the higher best tuning-set exact match is used; ties go to the lower rate.
 
 \textbf{Hypotheses,} fixed before any training run:
 \textbf{H1} OAPL and GGPO each beat importance-weighted GRPO;

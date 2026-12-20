@@ -72,7 +72,8 @@ Copy both files into `rollouts/` on every pod that trains. Baselines:
 
 Pick, per arm, the rate with the higher best tuning-set exact match (`best_tune` in result.json).
 Every arm gets the same three options, so no arm is tuned harder than another. (The third rate,
-5e-4, was added during the check, when both baselines were best at the top of a two-rate grid.)
+5e-4, was added during the check, when both baselines were best at the top of a two-rate grid.
+Any arm still best at the top then gets one more rate, 2.5e-3, so its best rate is bracketed.)
 
 ## 5. Monday: main runs
 
