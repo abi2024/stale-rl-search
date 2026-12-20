@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Runs one stage of the experiment unattended, logging to logs/<stage>.log.
-# Usage: bash scripts/run_stage.sh <setup|check|frozen|lrcheck|main|seed1> [args]
+# Usage: bash scripts/run_stage.sh <setup|check|frozen|lrcheck|main|seed1|seed2> [args]
 #   lrcheck: no args.   main / seed1: four rates in the order imit grpo oapl ggpo;
 #   with no rates given they are taken from scripts/pick_lr.py (the learning-rate check).
 # AUTOSTOP=1 stops the pod when the stage ends (success or failure), so credit is not burned idle.
@@ -28,8 +28,8 @@ run() {
         python scripts/train.py --arm $arm --lr $lr --rollouts "rollouts/*.jsonl" \
           --updates 120 --n_test 0 --out lrcheck/${arm}_${lr} || return 1
       done; done ;;
-    main|seed1)
-      seed=0; [ "$stage" = seed1 ] && seed=1
+    main|seed[0-9])
+      seed=0; [ "$stage" != main ] && seed=${stage#seed}
       arms=(imit grpo oapl ggpo); i=0
       [ $# -eq 0 ] && set -- $(python scripts/pick_lr.py)
       [ $# -eq 4 ] || { echo "need 4 learning rates"; return 2; }
