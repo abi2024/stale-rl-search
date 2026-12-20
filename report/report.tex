@@ -1,0 +1,297 @@
+\documentclass{article}
+\usepackage[utf8]{inputenc}
+
+% DRAFT written Dec 20, 2026, before any training result existed.
+% Everything printed in red by \pending{} must be replaced with a measured value or deleted.
+% Numbers quoted from other papers (Section 2) were read through a summarising tool: check each
+% against the paper before submitting.
+
+\title{Does the Loss Matter When the Data Is Stale?\\Off-Policy RL Losses for a Small Search Agent}
+\author{Abishek Ajai Satnur}
+\date{\vspace{-1em}}
+
+\usepackage{natbib}
+\usepackage{graphicx}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage[margin=1in]{geometry}
+
+\newcommand{\pending}[1]{\textcolor{red}{[pending: #1]}}
+\newcommand{\pv}{\textcolor{red}{--}}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+Training a language-model agent with reinforcement learning normally needs fresh attempts from the
+current model after every few updates, and for a search agent each attempt is slow. Several recent
+losses claim to learn from old (``stale'') attempts instead. I test the limiting case: a 4-billion-parameter
+model learns to answer multi-hop questions with a search tool from a single set of its own attempts,
+written once before training and never refreshed. Four learners see exactly the same attempts and
+differ only in the loss: imitation of correct attempts, GRPO with clipped importance weights, OAPL and
+GGPO. \pending{one sentence with the headline numbers and whether H1--H3 held.}
+\end{abstract}
+
+\section{Introduction}
+
+A search agent is a language model that answers a question by issuing search queries, reading what
+comes back, and deciding when it knows enough. Reinforcement learning (RL) is a natural way to train
+one, because nobody writes down the right sequence of queries; there is only a reward at the end for
+a correct answer.
+
+The practical obstacle is the cost of experience. The standard recipe for RL on language models is
+on-policy: generate attempts with the current model, update once, discard the attempts, repeat. A
+search attempt takes several model calls and several retrieval calls, so most of the compute goes
+into generating data that is used once. If the model could keep learning from attempts written by an
+older copy of itself, the same budget would buy many more updates. Databricks reported training a
+production search agent this way \citep{databricks2026karl}, and several new losses are designed for
+it \citep{ritter2026oapl,zhang2026ggpo}.
+
+Those losses were introduced and compared mostly on single-turn math problems. This project asks a
+narrower question that I could not find answered: \emph{when a multi-turn search agent can learn
+only from a frozen set of its own old attempts, does the choice of loss matter?} I hold the data,
+model, optimiser budget and evaluation fixed and change only the loss. A second question follows from
+a recent negative result \citep{yue2026replay}: does any RL loss beat simply imitating the attempts
+that happened to be correct?
+
+The answer matters to anyone with a small compute budget. If imitation ties the RL losses on frozen
+data, the cheap method is enough. If the stale-data losses win, they are worth their extra
+hyperparameters.
+
+\section{Background and Related Work}
+
+\textbf{On-policy RL for language models.} GRPO \citep{shao2024deepseekmath} samples a group of
+attempts per question, scores each against the group average, and applies the clipped objective of
+PPO \citep{schulman2017ppo}. The clip assumes the attempts came from a model close to the current
+one. On old data the probability ratio between current and writing model drifts outside the clip
+range and those attempts stop contributing (Section~\ref{sec:toy}).
+
+\textbf{Losses built for stale data.} OAPL \citep{ritter2026oapl} drops importance weights and
+regresses the log-probability ratio onto reward minus a soft group baseline; its authors report that
+it tolerates data that is hundreds of updates old on math and code tasks. Sakhi et al.\ \citep{sakhi2026pessimistic}
+analyse why OAPL works and report that it is sensitive to its temperature and to data age.
+GGPO \citep{zhang2026ggpo} minimises the gap between a soft maximum and the mean of KL-adjusted
+rewards in a group; on fully offline math data its authors report that plain GRPO barely improves,
+that GRPO with truncated importance weights comes close to GGPO, and that all methods peak and then
+decline as updates continue. BAPO \citep{xi2026bapo} and SORL \citep{li2026sorl} instead repair the
+clip, by adapting its bounds or by computing ratios per turn. I leave both out: SORL's turn-level
+variant needs a learned critic, and BAPO's reported gains are small and without error bars.
+
+\textbf{Search agents.} KARL \citep{databricks2026karl} trains a search agent with OAPL on rollouts
+reused across iterations and keeps only questions whose attempts disagree, but gives no numeric
+comparison with other losses. Yue et al.\ \citep{yue2026replay} train a search agent of the same model family
+and size as mine from logged rollouts and find that imitation matches an offline policy-gradient
+loss and beats online GRPO in single runs. Lanchantin et al.\ \citep{lanchantin2025bridging} find that fully offline
+training trails online training on single-turn tasks while periodic refreshes close the gap.
+
+\textbf{Gap.} I found no study that puts OAPL, GGPO, importance-weighted GRPO and imitation on
+identical frozen data for a multi-turn agent. That comparison is this project.
+
+\section{Technical Approach}
+
+Code, configurations and per-question outputs are public.\footnote{All source code is at
+\texttt{https://github.com/abi2024/stale-rl-search}. \pending{repo is private as of Dec 20; make it
+public or change this sentence.}}
+
+\subsection{Notation and Problem Formulation}
+
+\textbf{Episode.} A question $q$ has a gold answer $a^\star$. The agent and the environment alternate
+turns. On each turn the agent writes either a search query or a final answer. After a query the
+environment returns the top 3 passages from BM25 keyword search \citep{robertson2009bm25} over a
+fixed corpus. The episode ends at the answer or after 4 searches, when the agent is told to answer.
+This is an episodic Markov decision process \citep{sutton2018rl}: the state is the conversation so
+far, the action is the next token the agent writes, transitions are deterministic given the query,
+and the discount is 1.
+
+\textbf{Reward.} The only reward is terminal: $r=1$ if the answer equals $a^\star$ after lower-casing
+and removing punctuation and articles, otherwise $r=0$.
+
+\textbf{Policy.} $\pi_\theta(y \mid c)$ is the probability the model with parameters $\theta$ gives to
+token $y$ after context $c$. $\pi_0$ is the untrained model; it is the \emph{behaviour policy} that
+wrote all the data. $\theta$ consists of LoRA adapters \citep{hu2022lora} added to $\pi_0$.
+
+\textbf{Rollout.} A rollout $\tau$ is one complete episode. $W(\tau)$ is the set of token positions
+the agent wrote (queries and answer; not the question or the search results), and $n=|W(\tau)|$.
+Only these positions are scored.
+
+\textbf{Frozen data.} For each training question, $\pi_0$ writes 16 rollouts at temperature 1. The
+data are written once and never regenerated, so by update $k$ every rollout is $k$ updates stale.
+A question is \emph{mixed-outcome} if its rollouts include both a correct and an incorrect one. Only
+these carry a signal for group-based losses, so only they are kept.
+
+\textbf{Group.} One training example is a group of $m=8$ rollouts $\tau_{1:m}$ of one question, with
+rewards $r_{1:m}$ and at least one of each outcome. For rollout $i$ define the log-ratio between the
+model being trained and the model that wrote the data,
+\begin{equation}
+\ell_i(\theta)=\sum_{t\in W(\tau_i)}\big[\log\pi_\theta(y_t\mid c_t)-\log\pi_0(y_t\mid c_t)\big].
+\end{equation}
+$\ell_i=0$ before training and grows in size as $\theta$ moves away from $\pi_0$.
+
+\subsection{The Four Losses}
+
+Each loss below is for one group; an update averages 8 groups.
+
+\textbf{Imitation} maximises the average log-probability of the correct rollouts and ignores the rest.
+With $G^+=\{i:r_i=1\}$,
+\begin{equation}
+L_{\text{imit}}=-\frac{1}{|G^+|}\sum_{i\in G^+}\frac{1}{n_i}\sum_{t\in W(\tau_i)}\log\pi_\theta(y_t\mid c_t).
+\end{equation}
+
+\textbf{GRPO with importance weights.} The advantage is the standardised reward
+$A_i=(r_i-\bar r)/(\sigma_r+\epsilon)$, where $\bar r$ and $\sigma_r$ are the mean and standard
+deviation of $r_{1:m}$. The per-token ratio is $\rho_{i,t}=\pi_\theta(y_t\mid c_t)/\pi_0(y_t\mid c_t)$,
+clipped to $[0.8,1.2]$:
+\begin{equation}
+L_{\text{GRPO}}=-\frac{1}{m}\sum_{i=1}^{m}\frac{1}{n_i}\sum_{t\in W(\tau_i)}
+\min\!\big(\rho_{i,t}A_i,\ \operatorname{clip}(\rho_{i,t},0.8,1.2)\,A_i\big).
+\end{equation}
+
+\textbf{OAPL} has no ratio weights. It computes a soft baseline
+$V=\beta_1\log\big(\tfrac{1}{m}\sum_i e^{r_i/\beta_1}\big)$ and fits the scaled log-ratio to reward
+minus baseline:
+\begin{equation}
+L_{\text{OAPL}}=\frac{1}{m}\sum_{i=1}^{m}\big(\beta_2\,\ell_i(\theta)-(r_i-V)\big)^2,
+\qquad \beta_1=1,\ \beta_2=10^{-3}.
+\end{equation}
+
+\textbf{GGPO} charges each rollout for drifting from the reference, $R_i=r_i-\beta\,\ell_i(\theta)$,
+and minimises the gap between the soft maximum and the mean of $R_{1:m}$:
+\begin{equation}
+L_{\text{GGPO}}=\frac{\beta\log\big(\tfrac{1}{m}\sum_i e^{R_i/\beta}\big)-\tfrac{1}{m}\sum_i R_i}
+{\beta\,\bar n\,\sqrt{m-1}},\qquad \beta=0.01,
+\end{equation}
+where $\bar n$ is the mean of $n_{1:m}$. Loss-specific constants are the published defaults.
+
+\textbf{Deviations from the papers.} (i) I train LoRA adapters, not all weights. (ii) The reference
+model in OAPL and GGPO is always $\pi_0$; the papers refresh it periodically, which frozen data rules
+out. (iii) Learning rates are re-tuned for LoRA (Section~\ref{sec:exp}).
+
+\subsection{A Worked Example}
+\label{sec:toy}
+
+Table~\ref{tab:toy} shows what each loss does to one group of four rollouts: A and B correct, C and D
+wrong. Suppose training has already made the model 1.5, 1.3, 0.9 and 1.1 times as likely to write
+them as $\pi_0$ was. The entries are the direction and relative size of the push on each rollout's
+log-probability, computed by the project's code and checked by its unit tests.
+
+\begin{table}[h]
+\centering
+\begin{tabular}{lrrrrl}
+\toprule
+ & A ($r{=}1$) & B ($r{=}1$) & C ($r{=}0$) & D ($r{=}0$) & What it shows \\
+Ratio to $\pi_0$ & 1.5 & 1.3 & 0.9 & 1.1 & \\
+\midrule
+Imitation & $+0.50$ & $+0.50$ & $0$ & $0$ & never pushes wrong answers down \\
+GRPO      & $0$ & $0$ & $-0.90$ & $-1.10$ & correct answers past the clip go silent \\
+OAPL      & $+0.38$ & $+0.38$ & $-0.62$ & $-0.62$ & push ignores the ratio \\
+GGPO      & $+0.21$ & $+0.29$ & $-0.25$ & $-0.25$ & favours the correct answer it rates lower \\
+\bottomrule
+\end{tabular}
+\caption{Push on each rollout in a four-rollout toy group. Each row is scaled by its own constant, so
+compare signs and patterns within a row, not sizes across rows.}
+\label{tab:toy}
+\end{table}
+
+The GRPO row is the mechanism behind the staleness problem: once a correct rollout's ratio exceeds
+1.2, the clipped term is constant and its gradient is zero. On frozen data nothing pulls the ratios back, so as training
+proceeds GRPO can lose its positive examples. Whether that costs accuracy here is what the
+experiment measures.
+
+\subsection{Tasks}
+
+\begin{enumerate}
+\item \textbf{Environment.} BM25 search over a local corpus, exact-match reward, action parsing.
+\item \textbf{Pilot.} Measure cost per rollout and the share of mixed-outcome questions.
+\item \textbf{Frozen set and baselines.} Generate the data once; score $\pi_0$ with and without search.
+\item \textbf{Learning-rate check.} Two rates per loss, chosen by a rule fixed in advance.
+\item \textbf{Main runs.} Four losses $\times$ three seeds on identical data.
+\item \textbf{Analysis.} Paired comparisons on the same test questions.
+\end{enumerate}
+
+\section{Experimental Results}
+\label{sec:exp}
+
+\subsection{Setup}
+
+\textbf{Data.} HotpotQA \citep{yang2018hotpotqa}, distractor setting, with yes/no questions removed
+because exact match rewards guessing on them. Training and tuning questions are ``hard''-level
+questions from the training split (3{,}000 and 300); the 1{,}000 test questions come from the
+validation split. The corpus is the 40{,}257 paragraphs that ship with these questions.
+
+\textbf{Model and training.} Qwen3-4B \citep{yang2025qwen3} with rank-16 LoRA on the attention
+projections. AdamW, gradient clipping at 1, 8 groups of 8 rollouts per update, 240 updates. The
+tuning set is scored every 60 updates and the best checkpoint is reported; the test set is scored
+once. Each seed trains on a different 8 of the 16 rollouts per question. All runs used one L40S GPU.
+
+\textbf{Equal tuning.} Every loss gets the same two learning rates ($2\times10^{-5}$, $10^{-4}$) for
+120 updates. The rate with the higher best tuning-set exact match is used; ties go to the lower rate.
+
+\textbf{Hypotheses,} fixed before any training run:
+\textbf{H1} OAPL and GGPO each beat importance-weighted GRPO;
+\textbf{H2} OAPL and GGPO each beat imitation;
+\textbf{H3} every trained arm peaks and then declines.
+A difference counts only if it is at least 3 exact-match points and its paired-bootstrap 95\% interval
+over test questions excludes zero. Anything else is reported as no detectable difference.
+
+\subsection{Pilot}
+
+On 100 training questions with 8 rollouts each, $\pi_0$ reached 33.2 exact match at 0.17 GPU-seconds
+per rollout and averaged 1.41 searches. It was never right on 58 questions, always right on 24, and
+mixed on 18. Because only mixed-outcome questions train the group losses, I raised the training pool
+from a planned 1{,}000 questions to 3{,}000. Many wrong answers were full sentences where a short
+phrase was required, so part of what any loss can learn here is answer format rather than search.
+
+\subsection{Main Results}
+
+\pending{The frozen set has N mixed-outcome questions out of 3{,}000. State N and the chosen
+learning rates.}
+
+\begin{table}[h]
+\centering
+\begin{tabular}{lccccc}
+\toprule
+Arm & EM & F1 & Searches & No-search \% & Best update \\
+\midrule
+Untrained, search disabled & \pv & \pv & 0 & 100 & n/a \\
+Untrained, with search     & \pv & \pv & \pv & \pv & n/a \\
+Imitation                  & \pv & \pv & \pv & \pv & \pv \\
+GRPO, importance-weighted  & \pv & \pv & \pv & \pv & \pv \\
+OAPL                       & \pv & \pv & \pv & \pv & \pv \\
+GGPO                       & \pv & \pv & \pv & \pv & \pv \\
+\bottomrule
+\end{tabular}
+\caption{Test results on 1{,}000 questions. Searches is the mean number per question. Trained arms: mean $\pm$ standard deviation over 3 seeds.
+\pending{fill from \texttt{scripts/summarize.py}.}}
+\label{tab:main}
+\end{table}
+
+\pending{Table of paired differences (OAPL and GGPO, each against GRPO and against imitation)
+with 95\% intervals and a verdict on H1 and H2.}
+
+\pending{Figure: tuning-set exact match against update for the four arms, one line per seed. Verdict
+on H3: last checkpoint at least 2 points below the best in at least 3 of 4 arms?}
+
+\pending{One paragraph on behaviour: did searches per question change, did any arm stop searching,
+how much of the gain is shorter answers versus better retrieval.}
+
+\section{Conclusion and Future Work}
+
+\pending{Two sentences: what was found, stated as supported / not supported / no detectable
+difference for H1--H3.}
+
+\textbf{Limitations.} The study uses one model, one dataset and three seeds. Adapters stand in for
+full fine-tuning, so results may not transfer to the papers' settings. The corpus is tens of
+thousands of paragraphs, far easier than open-web search. Frozen data is the extreme of staleness;
+real systems refresh. Exact match penalises correct but wordy answers, and the pilot suggests answer
+format is part of what is learned. Intervals from the paired bootstrap cover question sampling, and
+three seeds give only a rough view of run-to-run variation.
+
+\textbf{Future work.} The natural next step is a refresh sweep: regenerate the data every $k$ updates
+and find how small the refresh rate can be before each loss degrades. \pending{one more direction
+suggested by the actual results.}
+
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}
