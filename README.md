@@ -45,14 +45,13 @@ Seed-averaged paired differences (bootstrap over test questions, 95% interval):
   down abruptly on some seeds (lowest tuning scores 6.3 and 0.3), so their test scores depend on
   choosing a checkpoint with a tuning set. See `report/curves.pdf`.
 - GGPO's first seed scored 50.8; the next two scored 42.6 and 43.1.
-- Control: the untrained model told in its prompt to search at least twice scores 36.7 with no
-  training, so prompting explains about 3 points and not the rest.
+- Control: the untrained model told in its prompt to search at least three times scores 39.7
+  with no training, so prompting explains about 6 points and not the rest.
 
 Full numbers are in `results/main_runs.json`; the write-up is `report/report.pdf`.
 
 ## Known weaknesses
 
-- OAPL's best learning rate (2e-5) was the lowest tested.
 - The GRPO baseline uses PPO-style clipping; a truncated-weight variant may be stronger.
 - Imitation was still improving at 240 updates.
 - One model, one dataset; the three seeds share the same frozen data, tuning set and test set.
@@ -123,7 +122,13 @@ OAPL 2e-5, GGPO 1e-4.
 
 Training takes about 13 s per update (8 groups of 8 rollouts).
 
-## Follow-ups in progress (Dec 21)
+## Follow-up controls (Dec 21)
 
-`scripts/followup.sh`: the search-more control with "at least three times", and OAPL at 4e-6.
-Results will be added here.
+| Control | Result |
+|---|---|
+| Untrained, told to search at least twice | test EM 36.7, 1.81 searches, gold found 53.7% |
+| Untrained, told to search at least three times | test EM 39.7 (+6.0 [+3.8, +8.3]), 2.22 searches, gold found 61.1% |
+| OAPL at 4e-6 (120 updates) | tuning EM 34.7, 38.7, 20.3: worse than 2e-5 and still unstable |
+
+A one-sentence prompt recovers most of the retrieval gain of OAPL and GGPO; imitation, OAPL and
+GGPO are still 4 to 6 points above it. OAPL's best rate is bracketed at 2e-5.

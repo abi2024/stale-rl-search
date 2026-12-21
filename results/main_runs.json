@@ -426,6 +426,59 @@
    "searches_per_q": 1.813,
    "zero_search_share": 0.1,
    "gold_found_share": 53.7
+  },
+  "base_search3": {
+   "prompt_extra": "Always search at least three times before answering.",
+   "em": 39.7,
+   "f1": 54.0,
+   "searches_per_q": 2.215,
+   "zero_search_share": 0.0,
+   "gold_found_share": 61.1
+  },
+  "oapl_4e-6_lrcheck": {
+   "tune_em": [
+    34.7,
+    38.7,
+    20.3
+   ],
+   "tune_srch": [
+    1.48,
+    1.95,
+    3.48
+   ],
+   "best": 60
+  },
+  "paired_differences": {
+   "search2-base": [
+    3.0,
+    0.9,
+    5.1
+   ],
+   "search3-base": [
+    6.0,
+    3.8,
+    8.3
+   ],
+   "search3-grpo": [
+    2.4,
+    0.6,
+    4.4
+   ],
+   "imit-search3": [
+    4.1,
+    1.8,
+    6.3
+   ],
+   "oapl-search3": [
+    4.8,
+    2.2,
+    7.6
+   ],
+   "ggpo-search3": [
+    5.8,
+    3.3,
+    8.2
+   ]
   }
  }
 }

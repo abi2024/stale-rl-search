@@ -252,8 +252,8 @@ phrase was required, so part of what any loss can learn here is answer format ra
 
 Table~\ref{tab:lr} gives the best tuning-set exact match (EM) in each 120-update check run. Every
 loss has a rate that works and a higher rate that breaks it. The three RL losses all collapse at
-$5\times10^{-4}$, the rate at which imitation does best. OAPL's best rate is the lowest tested, so
-it is bracketed only from above.
+$5\times10^{-4}$, the rate at which imitation does best. OAPL's best rate is the lowest in the
+table; a follow-up run below it did worse (end of this section).
 
 \begin{table}[h]
 \centering
@@ -348,8 +348,13 @@ retrieval does not turn into a higher score than imitation's.
 the 93 test questions whose answer also appears as a training answer changes each arm's seed-0
 gain over the untrained model by at most 0.3 points.
 
-\pending{Follow-up controls not yet run: (a) untrained model prompted to search at least twice,
-(b) OAPL below $2\times10^{-5}$. Add one sentence each, or delete this note.}
+\textbf{Two controls.} (a) Adding one sentence to the untrained model's prompt, asking it to
+search at least three times, raises test EM from 33.7 to 39.7 ($+6.0$ [$+3.8$, $+8.3$]) and the
+gold-found share from 42.7\% to 61.1\%, with no training. A prompt therefore reproduces most of
+the retrieval improvement of OAPL and GGPO and beats trained GRPO. Imitation, OAPL and GGPO remain
+4.1, 4.8 and 5.8 points above it, with intervals clear of zero. (b) OAPL at $4\times10^{-6}$ peaked
+at 38.7 tuning EM and fell to 20.3 by update 120, so its best rate is bracketed at
+$2\times10^{-5}$ and a smaller step does not remove its instability.
 
 \section{Conclusion and Future Work}
 
@@ -358,14 +363,13 @@ GGPO gain about 11 EM points over the untrained model where clipped-importance G
 But plain imitation of the correct rollouts gains 10, ties both stale-data losses within noise,
 and is the only method that trained without a collapse on any seed. For a practitioner with a
 small budget and no fresh rollouts, imitation is the safe default; OAPL and GGPO learn a more
-search-heavy policy faster, and need a tuning set and early stopping to be usable.
+search-heavy policy faster, but need a tuning set and early stopping to be usable, and most of
+their extra retrieval can be had from a one-sentence prompt.
 
 \textbf{Limitations.} One model, one dataset, three seeds that share the same frozen data. Adapters
 stand in for full fine-tuning and the reference model is never refreshed, so results may not
 transfer to the papers' settings. My GRPO uses PPO-style clipping; GGPO's authors report a
-truncated-weight variant that does better, so H1 may be against a weak baseline. OAPL's best
-learning rate was the lowest tested. Imitation was still improving at 240 updates. No control
-separates ``searches more'' from ``searches better''. The learning-rate grid was extended twice
+truncated-weight variant that does better, so H1 may be against a weak baseline. Imitation was still improving at 240 updates. The learning-rate grid was extended twice
 during the check, using tuning results only. The corpus is small and built around the questions,
 and the model has probably seen HotpotQA in pretraining.
 
