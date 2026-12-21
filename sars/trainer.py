@@ -125,7 +125,7 @@ def _mask(rollouts, max_len):
     return out
 
 
-_SUM_KEYS = ("tok_n", "tok_lr_sum", "tok_k3_sum", "seq_pos_sum", "seq_neg_sum", "n_pos", "n_neg",
+_SUM_KEYS = ("tok_n", "tok_lr_sum", "tok_k3_sum", "tok_k2_sum", "seq_pos_sum", "seq_neg_sum", "n_pos", "n_neg",
              "len_pos_sum", "len_neg_sum", "tok_pos", "tok_neg", "pos_hi", "neg_lo", "neg_hi", "trunc_spans")
 
 
@@ -134,12 +134,13 @@ def _group_sums(leaf, ref, mask, r, group, max_len):
     d = (leaf.detach() - ref) * mask
     x = (ref - leaf.detach()).clamp(min=-20.0, max=20.0)
     k3 = (torch.exp(x) - x - 1.0) * mask
+    k2 = 0.5 * ((leaf.detach() - ref).clamp(min=-20.0, max=20.0) ** 2) * mask
     ratio = torch.exp((leaf.detach() - ref).clamp(min=-20.0, max=20.0))
     pos, neg = (r > 0).float(), (r == 0).float()
     n = mask.sum(-1)
     mp, mn = mask * pos[:, None], mask * neg[:, None]
     return {
-        "tok_n": float(mask.sum()), "tok_lr_sum": float(d.sum()), "tok_k3_sum": float(k3.sum()),
+        "tok_n": float(mask.sum()), "tok_lr_sum": float(d.sum()), "tok_k3_sum": float(k3.sum()), "tok_k2_sum": float(k2.sum()),
         "seq_pos_sum": float((d.sum(-1) * pos).sum()), "seq_neg_sum": float((d.sum(-1) * neg).sum()),
         "n_pos": float(pos.sum()), "n_neg": float(neg.sum()),
         "len_pos_sum": float((n * pos).sum()), "len_neg_sum": float((n * neg).sum()),
@@ -238,6 +239,7 @@ class Trainer:
         self.last_metrics = {
             "loss": mean_loss, "grad_norm": grad_norm, "lr": lr,
             "tok_kl_mean": div(s["tok_lr_sum"], s["tok_n"]), "tok_kl_k3": div(s["tok_k3_sum"], s["tok_n"]),
+            "tok_kl_k2": div(s["tok_k2_sum"], s["tok_n"]),
             "seq_kl_pos": div(s["seq_pos_sum"], s["n_pos"]), "seq_kl_neg": div(s["seq_neg_sum"], s["n_neg"]),
             "tok_len_pos": div(s["len_pos_sum"], s["n_pos"]), "tok_len_neg": div(s["len_neg_sum"], s["n_neg"]),
             "clip_frac_pos_hi": div(s["pos_hi"], s["tok_pos"]), "clip_frac_neg_lo": div(s["neg_lo"], s["tok_neg"]),

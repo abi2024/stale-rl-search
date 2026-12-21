@@ -18,6 +18,16 @@ def _seq_log_ratio(logp, ref, mask, length_norm=False):
     return s
 
 
+def _k2_kl_per_seq(logp, ref, mask):
+    """Half the squared log-ratio per rollout, averaged over model-written tokens.
+
+    Used as the KL penalty on frozen data. The k3 form contains exp(ref - logp), which explodes on
+    rollouts the current policy did not write; here the gradient is below 20 per token, and exactly zero
+    once a token's log-ratio is at or beyond +-20 (the clamp)."""
+    d = (logp - ref).clamp(min=-20.0, max=20.0)
+    return (0.5 * (d ** 2) * mask).sum(-1) / mask.sum(-1).clamp(min=1)
+
+
 def _k3_kl_per_seq(logp, ref, mask):
     """Schulman's k3 estimate of KL(old || new) per rollout, averaged over model-written tokens."""
     lr_k3 = (ref - logp).clamp(min=-20.0, max=20.0)
@@ -46,7 +56,7 @@ def grpo_loss(logp, ref, mask, r, clip=0.2, clip_high=None, kl_coef=0.0, **_):
     per_seq = (surr * mask).sum(-1) / mask.sum(-1).clamp(min=1)
     loss = -per_seq.mean()
     if kl_coef > 0:
-        loss = loss + kl_coef * _k3_kl_per_seq(logp, ref, mask).mean()
+        loss = loss + kl_coef * _k2_kl_per_seq(logp, ref, mask).mean()
     return loss
 
 
@@ -58,7 +68,7 @@ def tis_grpo_loss(logp, ref, mask, r, tis_cap=2.0, kl_coef=0.0, **_):
     per_seq = (w * logp * adv[:, None] * mask).sum(-1) / mask.sum(-1).clamp(min=1)
     loss = -per_seq.mean()
     if kl_coef > 0:
-        loss = loss + kl_coef * _k3_kl_per_seq(logp, ref, mask).mean()
+        loss = loss + kl_coef * _k2_kl_per_seq(logp, ref, mask).mean()
     return loss
 
 

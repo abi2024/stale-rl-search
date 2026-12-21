@@ -129,6 +129,22 @@ def test_kl_term_is_zero_at_the_reference_and_positive_away_from_it():
     assert "tis_grpo" in LOSSES
 
 
+def test_kl_penalty_gradient_is_bounded_on_a_suppressed_wrong_rollout():
+    """Frozen data: a wrong rollout pushed to log-ratio d. The old k3 penalty gave a gradient of about
+    kl_coef * exp(-d) / (n * m) = 6e5 at d = -20; the k2 penalty gives at most kl_coef * 20 / (n * m).
+    At d <= -20 the clamp is active, so the penalty gradient there is exactly zero (no restoring force)."""
+    kl, n = 0.05, 10
+    r = torch.tensor([1.0, 0.0, 1.0, 0.0])
+    for fn in (tis_grpo_loss, grpo_loss):
+        for d, want in ((-20.0, 0.0), (-19.0, kl * -19.0 / (n * 4)), (-80.0, 0.0)):
+            logp, ref, mask = _case([n] * 4, [0.0, d, 0.0, 0.0])
+            g = _grad(fn(logp, ref, mask, r, kl_coef=kl), logp)
+            g_no_kl = _grad(fn(logp, ref, mask, r, kl_coef=0.0), logp)
+            assert torch.isfinite(g).all() and g.abs().max() < 0.1
+            assert torch.allclose((g - g_no_kl)[1, :n], torch.full((n,), want), atol=1e-6)
+            assert fn(logp, ref, mask, r, kl_coef=kl) < 10
+
+
 # ---------------------------------------------------------------- group sampling
 
 def _fake_rollouts():
@@ -230,7 +246,7 @@ def test_legacy_limit_reproduces_v1_extra_turn(tmp_path):
 
 # ---------------------------------------------------------------- trainer diagnostics, schedule, evaluate
 
-METRIC_KEYS = {"loss", "grad_norm", "lr", "tok_kl_mean", "tok_kl_k3", "seq_kl_pos", "seq_kl_neg", "tok_len_pos",
+METRIC_KEYS = {"loss", "grad_norm", "lr", "tok_kl_mean", "tok_kl_k3", "tok_kl_k2", "seq_kl_pos", "seq_kl_neg", "tok_len_pos",
                "tok_len_neg", "clip_frac_pos_hi", "clip_frac_neg_lo", "clip_frac_neg_hi", "trunc_spans"}
 
 
