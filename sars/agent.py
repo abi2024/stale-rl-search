@@ -42,8 +42,11 @@ class PromptFormat:
         self.sep_before_obs = full[i + len(a): j]
         self.sep_after_obs = full[j + len(u):]
 
-    def start_ids(self, question, search=True):
-        text = _render(self.tok, [{"role": "system", "content": SYSTEM if search else SYSTEM_NO_SEARCH},
+    def start_ids(self, question, search=True, system_extra=""):
+        system = SYSTEM if search else SYSTEM_NO_SEARCH
+        if system_extra:
+            system = system + " " + system_extra
+        text = _render(self.tok, [{"role": "system", "content": system},
                                   {"role": "user", "content": f"Question: {question}"}])
         return self.tok(text, add_special_tokens=False)["input_ids"]
 
@@ -68,7 +71,8 @@ def _cut_at_stop(tok, new_ids):
 
 @torch.no_grad()
 def run_rollouts(model, tok, env, questions, *, n_per_q=1, temperature=1.0, greedy=False,
-                 max_searches=4, max_new_tokens=64, batch_size=32, max_ctx=3000, search=True, seed=0):
+                 max_searches=4, max_new_tokens=64, batch_size=32, max_ctx=3000, search=True, seed=0,
+                 system_extra=""):
     """Returns one dict per rollout: qid, ids, spans, answer, reward, f1, n_search, hit_titles."""
     fmt = PromptFormat(tok)
     tok.padding_side = "left"
@@ -78,7 +82,7 @@ def run_rollouts(model, tok, env, questions, *, n_per_q=1, temperature=1.0, gree
     eps = []
     for q in questions:
         for k in range(n_per_q):
-            eps.append({"q": q, "ids": fmt.start_ids(q.question, search), "spans": [], "n_search": 0,
+            eps.append({"q": q, "ids": fmt.start_ids(q.question, search, system_extra), "spans": [], "n_search": 0,
                         "done": False, "answer": "", "hits": [], "sample": k})
     max_turns = (max_searches if search else 0) + 2
     for _ in range(max_turns):

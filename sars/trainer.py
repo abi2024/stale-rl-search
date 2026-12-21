@@ -155,9 +155,10 @@ class Trainer:
 
 
 def evaluate(model, tok, env, questions, *, batch_size=32, max_searches=4, search=True, greedy=True,
-             n_per_q=1, temperature=1.0, seed=0):
+             n_per_q=1, temperature=1.0, seed=0, system_extra=""):
     rs = run_rollouts(model, tok, env, questions, n_per_q=n_per_q, greedy=greedy, temperature=temperature,
-                      max_searches=max_searches, batch_size=batch_size, search=search, seed=seed)
+                      max_searches=max_searches, batch_size=batch_size, search=search, seed=seed,
+                      system_extra=system_extra)
     n = len(rs)
     summary = {
         "n": n,

@@ -18,12 +18,14 @@ def main():
     ap.add_argument("--n", type=int, default=1000)
     ap.add_argument("--no_search", action="store_true")
     ap.add_argument("--batch", type=int, default=64)
+    ap.add_argument("--system_extra", default="", help="sentence appended to the system prompt (prompt-only controls)")
     ap.add_argument("--out", required=True)
     a = ap.parse_args()
     qs = load_questions(os.path.join(a.data, f"{a.split}.jsonl"))[: a.n]
     env = SearchEnv(os.path.join(a.data, "corpus.jsonl"))
     tok, model = load_tokenizer(a.model), load_base(a.model)
-    summary, per_q = evaluate(model, tok, env, qs, batch_size=a.batch, search=not a.no_search)
+    summary, per_q = evaluate(model, tok, env, qs, batch_size=a.batch, search=not a.no_search,
+                               system_extra=a.system_extra)
     os.makedirs(a.out, exist_ok=True)
     with open(os.path.join(a.out, "result.json"), "w") as f:
         json.dump({"config": vars(a), "test": summary}, f, indent=1)
