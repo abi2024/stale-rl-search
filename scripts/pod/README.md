@@ -10,7 +10,9 @@ they have not been byte-compared with the pod's copies.
 | `go.sh` | Dec 20 14:40 | waited for the smoke test, rebuilt the data with 3,000 training questions, started the chain `frozen lrcheck main seed1 seed2` |
 | `go2.sh` | Dec 20 19:24 | replaced the chain's shell mid-way through the learning-rate check to add 5e-4 for every arm |
 | `go3.sh` + `top_edge.py` | Dec 20 23:05 | replaced it again to give one more rate (2.5e-3) to any arm still best at the top of the grid; then ran seeds 0-2 |
+| `leak.py` | Dec 21 02:50 | split audit: overlap between question sets and gains on non-overlapping test questions |
 | `../followup.sh` | Dec 21 15:45 | search-more control and OAPL below 2e-5, on the second pod |
+| `ctrl.py` | Dec 21 17:27 | paired comparisons of the prompt controls against the trained arms |
 
 Code versions:
 
@@ -29,3 +31,10 @@ Commands used for the main runs, as issued by `run_stage.sh`:
     python scripts/train.py --arm <arm> --lr <picked> --seed <0|1|2> --rollouts "rollouts/*.jsonl" --out runs/<arm>_s<seed>
 
 Picked rates: imitation 5e-4, GRPO 1e-4, OAPL 2e-5, GGPO 1e-4.
+
+## Versions of the three files that changed
+
+`main_run_versions/` holds `agent.py`, `trainer.py` and `evaluate.py` exactly as they were at
+commit `e27591a`, the versions that produced the frozen set, baselines, learning-rate check and
+the 12 main runs. The copies under `sars/` and `scripts/` are the current ones used for the
+follow-up controls.
