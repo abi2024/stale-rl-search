@@ -1,37 +1,431 @@
 {
  "_note": "Copied from scripts/status.py output on the pod, Dec 21 2026 (runs/*/result.json). Per-question files remain on the pod volume.",
- "updates": [0, 60, 120, 180, 240],
- "base": {"em": 33.7, "f1": 48.49, "searches_per_q": 1.40, "zero_search_share": 0.4, "gold_found_share": 42.7},
- "base_nosearch": {"em": 12.4, "f1": 19.04},
+ "updates": [
+  0,
+  60,
+  120,
+  180,
+  240
+ ],
+ "base": {
+  "em": 33.7,
+  "f1": 48.49,
+  "searches_per_q": 1.4,
+  "zero_search_share": 0.4,
+  "gold_found_share": 42.7
+ },
+ "base_nosearch": {
+  "em": 12.4,
+  "f1": 19.04
+ },
  "runs": {
-  "imit_s0": {"lr": 5e-4, "tune_em": [34.7, 34.7, 40.3, 44.7, 46.0], "tune_srch": [1.48, 1.18, 1.32, 1.53, 1.89], "best": 240, "test": {"em": 42.9, "f1": 57.26, "searches_per_q": 1.77, "zero_search_share": 0.0, "gold_found_share": 47.9}},
-  "imit_s1": {"lr": 5e-4, "tune_em": [34.7, 39.0, 41.7, 41.7, 43.3], "tune_srch": [1.48, 1.73, 1.5, 1.42, 1.76], "best": 240, "test": {"em": 44.0, "f1": 57.08, "searches_per_q": 1.64, "zero_search_share": 0.0, "gold_found_share": 47.1}},
-  "imit_s2": {"lr": 5e-4, "tune_em": [34.7, 38.7, 37.0, 39.0, 44.0], "tune_srch": [1.48, 1.61, 1.48, 1.4, 1.71], "best": 240, "test": {"em": 44.5, "f1": 59.18, "searches_per_q": 1.65, "zero_search_share": 0.0, "gold_found_share": 50.3}},
-  "grpo_s0": {"lr": 1e-4, "tune_em": [34.7, 38.0, 38.0, 38.3, 37.0], "tune_srch": [1.48, 1.56, 1.52, 1.67, 1.7], "best": 180, "test": {"em": 36.8, "f1": 51.2, "searches_per_q": 1.57, "zero_search_share": 0.2, "gold_found_share": 47.2}},
-  "grpo_s1": {"lr": 1e-4, "tune_em": [34.7, 34.0, 36.0, 39.0, 37.7], "tune_srch": [1.48, 1.58, 1.46, 1.73, 1.64], "best": 180, "test": {"em": 38.2, "f1": 53.32, "searches_per_q": 1.66, "zero_search_share": 0.1, "gold_found_share": 49.4}},
-  "grpo_s2": {"lr": 1e-4, "tune_em": [34.7, 36.7, 38.0, 36.7, 38.3], "tune_srch": [1.48, 1.45, 1.5, 1.53, 1.56], "best": 240, "test": {"em": 37.0, "f1": 52.0, "searches_per_q": 1.48, "zero_search_share": 0.2, "gold_found_share": 46.2}},
-  "oapl_s0": {"lr": 2e-5, "tune_em": [34.7, 45.7, 47.0, 40.7, 37.7], "tune_srch": [1.48, 2.98, 2.09, 2.16, 2.16], "best": 120, "test": {"em": 44.8, "f1": 57.86, "searches_per_q": 2.06, "zero_search_share": 0.1, "gold_found_share": 59.3}},
-  "oapl_s1": {"lr": 2e-5, "tune_em": [34.7, 45.7, 6.3, 44.7, 45.0], "tune_srch": [1.48, 2.48, 2.89, 2.2, 2.28], "best": 60, "test": {"em": 44.7, "f1": 58.44, "searches_per_q": 2.47, "zero_search_share": 0.0, "gold_found_share": 66.0}},
-  "oapl_s2": {"lr": 2e-5, "tune_em": [34.7, 47.0, 29.0, 34.3, 45.7], "tune_srch": [1.48, 2.42, 2.74, 2.04, 2.01], "best": 60, "test": {"em": 44.1, "f1": 58.33, "searches_per_q": 2.4, "zero_search_share": 0.0, "gold_found_share": 64.7}},
-  "ggpo_s0": {"lr": 1e-4, "tune_em": [34.7, 41.0, 47.3, 48.3, 50.3], "tune_srch": [1.48, 2.66, 2.75, 2.49, 2.71], "best": 240, "test": {"em": 50.8, "f1": 63.74, "searches_per_q": 2.62, "zero_search_share": 0.0, "gold_found_share": 64.1}},
-  "ggpo_s1": {"lr": 1e-4, "tune_em": [34.7, 48.3, 0.3, 0.3, 0.3], "tune_srch": [1.48, 2.61, 3.99, 4.0, 3.99], "best": 60, "test": {"em": 42.6, "f1": 56.56, "searches_per_q": 2.52, "zero_search_share": 0.0, "gold_found_share": 65.3}},
-  "ggpo_s2": {"lr": 1e-4, "tune_em": [34.7, 42.0, 47.3, 29.0, 35.7], "tune_srch": [1.48, 2.09, 2.59, 3.18, 2.73], "best": 120, "test": {"em": 43.1, "f1": 56.79, "searches_per_q": 2.45, "zero_search_share": 0.0, "gold_found_share": 61.5}}
+  "imit_s0": {
+   "lr": 0.0005,
+   "tune_em": [
+    34.7,
+    34.7,
+    40.3,
+    44.7,
+    46.0
+   ],
+   "tune_srch": [
+    1.48,
+    1.18,
+    1.32,
+    1.53,
+    1.89
+   ],
+   "best": 240,
+   "test": {
+    "em": 42.9,
+    "f1": 57.26,
+    "searches_per_q": 1.77,
+    "zero_search_share": 0.0,
+    "gold_found_share": 47.9
+   }
+  },
+  "imit_s1": {
+   "lr": 0.0005,
+   "tune_em": [
+    34.7,
+    39.0,
+    41.7,
+    41.7,
+    43.3
+   ],
+   "tune_srch": [
+    1.48,
+    1.73,
+    1.5,
+    1.42,
+    1.76
+   ],
+   "best": 240,
+   "test": {
+    "em": 44.0,
+    "f1": 57.08,
+    "searches_per_q": 1.64,
+    "zero_search_share": 0.0,
+    "gold_found_share": 47.1
+   }
+  },
+  "imit_s2": {
+   "lr": 0.0005,
+   "tune_em": [
+    34.7,
+    38.7,
+    37.0,
+    39.0,
+    44.0
+   ],
+   "tune_srch": [
+    1.48,
+    1.61,
+    1.48,
+    1.4,
+    1.71
+   ],
+   "best": 240,
+   "test": {
+    "em": 44.5,
+    "f1": 59.18,
+    "searches_per_q": 1.65,
+    "zero_search_share": 0.0,
+    "gold_found_share": 50.3
+   }
+  },
+  "grpo_s0": {
+   "lr": 0.0001,
+   "tune_em": [
+    34.7,
+    38.0,
+    38.0,
+    38.3,
+    37.0
+   ],
+   "tune_srch": [
+    1.48,
+    1.56,
+    1.52,
+    1.67,
+    1.7
+   ],
+   "best": 180,
+   "test": {
+    "em": 36.8,
+    "f1": 51.2,
+    "searches_per_q": 1.57,
+    "zero_search_share": 0.2,
+    "gold_found_share": 47.2
+   }
+  },
+  "grpo_s1": {
+   "lr": 0.0001,
+   "tune_em": [
+    34.7,
+    34.0,
+    36.0,
+    39.0,
+    37.7
+   ],
+   "tune_srch": [
+    1.48,
+    1.58,
+    1.46,
+    1.73,
+    1.64
+   ],
+   "best": 180,
+   "test": {
+    "em": 38.2,
+    "f1": 53.32,
+    "searches_per_q": 1.66,
+    "zero_search_share": 0.1,
+    "gold_found_share": 49.4
+   }
+  },
+  "grpo_s2": {
+   "lr": 0.0001,
+   "tune_em": [
+    34.7,
+    36.7,
+    38.0,
+    36.7,
+    38.3
+   ],
+   "tune_srch": [
+    1.48,
+    1.45,
+    1.5,
+    1.53,
+    1.56
+   ],
+   "best": 240,
+   "test": {
+    "em": 37.0,
+    "f1": 52.0,
+    "searches_per_q": 1.48,
+    "zero_search_share": 0.2,
+    "gold_found_share": 46.2
+   }
+  },
+  "oapl_s0": {
+   "lr": 2e-05,
+   "tune_em": [
+    34.7,
+    45.7,
+    47.0,
+    40.7,
+    37.7
+   ],
+   "tune_srch": [
+    1.48,
+    2.98,
+    2.09,
+    2.16,
+    2.16
+   ],
+   "best": 120,
+   "test": {
+    "em": 44.8,
+    "f1": 57.86,
+    "searches_per_q": 2.06,
+    "zero_search_share": 0.1,
+    "gold_found_share": 59.3
+   }
+  },
+  "oapl_s1": {
+   "lr": 2e-05,
+   "tune_em": [
+    34.7,
+    45.7,
+    6.3,
+    44.7,
+    45.0
+   ],
+   "tune_srch": [
+    1.48,
+    2.48,
+    2.89,
+    2.2,
+    2.28
+   ],
+   "best": 60,
+   "test": {
+    "em": 44.7,
+    "f1": 58.44,
+    "searches_per_q": 2.47,
+    "zero_search_share": 0.0,
+    "gold_found_share": 66.0
+   }
+  },
+  "oapl_s2": {
+   "lr": 2e-05,
+   "tune_em": [
+    34.7,
+    47.0,
+    29.0,
+    34.3,
+    45.7
+   ],
+   "tune_srch": [
+    1.48,
+    2.42,
+    2.74,
+    2.04,
+    2.01
+   ],
+   "best": 60,
+   "test": {
+    "em": 44.1,
+    "f1": 58.33,
+    "searches_per_q": 2.4,
+    "zero_search_share": 0.0,
+    "gold_found_share": 64.7
+   }
+  },
+  "ggpo_s0": {
+   "lr": 0.0001,
+   "tune_em": [
+    34.7,
+    41.0,
+    47.3,
+    48.3,
+    50.3
+   ],
+   "tune_srch": [
+    1.48,
+    2.66,
+    2.75,
+    2.49,
+    2.71
+   ],
+   "best": 240,
+   "test": {
+    "em": 50.8,
+    "f1": 63.74,
+    "searches_per_q": 2.62,
+    "zero_search_share": 0.0,
+    "gold_found_share": 64.1
+   }
+  },
+  "ggpo_s1": {
+   "lr": 0.0001,
+   "tune_em": [
+    34.7,
+    48.3,
+    0.3,
+    0.3,
+    0.3
+   ],
+   "tune_srch": [
+    1.48,
+    2.61,
+    3.99,
+    4.0,
+    3.99
+   ],
+   "best": 60,
+   "test": {
+    "em": 42.6,
+    "f1": 56.56,
+    "searches_per_q": 2.52,
+    "zero_search_share": 0.0,
+    "gold_found_share": 65.3
+   }
+  },
+  "ggpo_s2": {
+   "lr": 0.0001,
+   "tune_em": [
+    34.7,
+    42.0,
+    47.3,
+    29.0,
+    35.7
+   ],
+   "tune_srch": [
+    1.48,
+    2.09,
+    2.59,
+    3.18,
+    2.73
+   ],
+   "best": 120,
+   "test": {
+    "em": 43.1,
+    "f1": 56.79,
+    "searches_per_q": 2.45,
+    "zero_search_share": 0.0,
+    "gold_found_share": 61.5
+   }
+  }
  },
  "lr_check_best_tune_em": {
-  "imit": {"2e-5": 36.0, "1e-4": 37.0, "5e-4": 41.3, "2.5e-3": 34.7},
-  "grpo": {"2e-5": 35.3, "1e-4": 36.3, "5e-4": 34.7},
-  "oapl": {"2e-5": 48.0, "1e-4": 45.7, "5e-4": 34.7},
-  "ggpo": {"2e-5": 44.3, "1e-4": 45.3, "5e-4": 34.7}
+  "imit": {
+   "2e-5": 36.0,
+   "1e-4": 37.0,
+   "5e-4": 41.3,
+   "2.5e-3": 34.7
+  },
+  "grpo": {
+   "2e-5": 35.3,
+   "1e-4": 36.3,
+   "5e-4": 34.7
+  },
+  "oapl": {
+   "2e-5": 48.0,
+   "1e-4": 45.7,
+   "5e-4": 34.7
+  },
+  "ggpo": {
+   "2e-5": 44.3,
+   "1e-4": 45.3,
+   "5e-4": 34.7
+  }
  },
  "lr_check_final_tune_em": {
-  "imit": {"2e-5": 36.0, "1e-4": 37.0, "5e-4": 41.3, "2.5e-3": 10.0},
-  "grpo": {"2e-5": 35.3, "1e-4": 36.3, "5e-4": 24.3},
-  "oapl": {"2e-5": 48.0, "1e-4": 45.7, "5e-4": 0.3},
-  "ggpo": {"2e-5": 44.3, "1e-4": 45.3, "5e-4": 0.3}
+  "imit": {
+   "2e-5": 36.0,
+   "1e-4": 37.0,
+   "5e-4": 41.3,
+   "2.5e-3": 10.0
+  },
+  "grpo": {
+   "2e-5": 35.3,
+   "1e-4": 36.3,
+   "5e-4": 24.3
+  },
+  "oapl": {
+   "2e-5": 48.0,
+   "1e-4": 45.7,
+   "5e-4": 0.3
+  },
+  "ggpo": {
+   "2e-5": 44.3,
+   "1e-4": 45.3,
+   "5e-4": 0.3
+  }
  },
  "seed_averaged_paired_differences": {
-  "oapl-grpo": [7.2, 4.9, 9.6], "ggpo-grpo": [8.2, 6.0, 10.3], "oapl-imit": [0.7, -1.4, 2.9], "ggpo-imit": [1.7, -0.2, 3.5],
-  "ggpo-oapl": [1.0, -0.6, 2.5], "imit-grpo": [6.5, 4.6, 8.3], "imit-base": [10.1, 8.0, 12.3], "grpo-base": [3.6, 2.3, 5.1],
-  "oapl-base": [10.8, 8.2, 13.4], "ggpo-base": [11.8, 9.3, 14.3]
+  "oapl-grpo": [
+   7.2,
+   4.9,
+   9.6
+  ],
+  "ggpo-grpo": [
+   8.2,
+   6.0,
+   10.3
+  ],
+  "oapl-imit": [
+   0.7,
+   -1.4,
+   2.9
+  ],
+  "ggpo-imit": [
+   1.7,
+   -0.2,
+   3.5
+  ],
+  "ggpo-oapl": [
+   1.0,
+   -0.6,
+   2.5
+  ],
+  "imit-grpo": [
+   6.5,
+   4.6,
+   8.3
+  ],
+  "imit-base": [
+   10.1,
+   8.0,
+   12.3
+  ],
+  "grpo-base": [
+   3.6,
+   2.3,
+   5.1
+  ],
+  "oapl-base": [
+   10.8,
+   8.2,
+   13.4
+  ],
+  "ggpo-base": [
+   11.8,
+   9.3,
+   14.3
+  ]
+ },
+ "followups": {
+  "base_search2": {
+   "prompt_extra": "Always search at least twice before answering.",
+   "em": 36.7,
+   "f1": 51.34,
+   "searches_per_q": 1.813,
+   "zero_search_share": 0.1,
+   "gold_found_share": 53.7
+  }
  }
 }
