@@ -31,7 +31,10 @@ losses claim to learn from old (``stale'') attempts instead. I test the limiting
 model learns to answer multi-hop questions with a search tool from a single set of its own attempts,
 written once before training and never refreshed. Four learners see exactly the same attempts and
 differ only in the loss: imitation of correct attempts, GRPO with clipped importance weights, OAPL and
-GGPO. \pending{one sentence with the headline numbers and whether H1--H3 held.}
+GGPO. Averaged over three seeds on 1{,}000 held-out questions, exact match rises from 33.7
+(untrained) to 37.3 (GRPO), 43.8 (imitation), 44.5 (OAPL) and 45.5 (GGPO). OAPL and GGPO beat GRPO
+by 7 to 8 points but are statistically indistinguishable from imitation, and both suffer abrupt
+mid-training collapses that imitation never shows.
 \end{abstract}
 
 \section{Introduction}
@@ -245,54 +248,131 @@ mixed on 18. Because only mixed-outcome questions train the group losses, I rais
 from a planned 1{,}000 questions to 3{,}000. Many wrong answers were full sentences where a short
 phrase was required, so part of what any loss can learn here is answer format rather than search.
 
-\subsection{Main Results}
+\subsection{Learning-Rate Check}
 
-\pending{The frozen set has N mixed-outcome questions out of 3{,}000. State N and the chosen
-learning rates.}
+Table~\ref{tab:lr} gives the best tuning-set exact match (EM) in each 120-update check run. Every
+loss has a rate that works and a higher rate that breaks it. The three RL losses all collapse at
+$5\times10^{-4}$, the rate at which imitation does best. OAPL's best rate is the lowest tested, so
+it is bracketed only from above.
 
 \begin{table}[h]
 \centering
-\begin{tabular}{lccccc}
+\begin{tabular}{lcccc}
 \toprule
-Arm & EM & F1 & Searches & No-search \% & Best update \\
+Learning rate & $2\times10^{-5}$ & $10^{-4}$ & $5\times10^{-4}$ & $2.5\times10^{-3}$ \\
 \midrule
-Untrained, search disabled & \pv & \pv & 0 & 100 & n/a \\
-Untrained, with search     & \pv & \pv & \pv & \pv & n/a \\
-Imitation                  & \pv & \pv & \pv & \pv & \pv \\
-GRPO, importance-weighted  & \pv & \pv & \pv & \pv & \pv \\
-OAPL                       & \pv & \pv & \pv & \pv & \pv \\
-GGPO                       & \pv & \pv & \pv & \pv & \pv \\
+Imitation & 36.0 & 37.0 & \textbf{41.3} & collapse (10.0) \\
+GRPO      & 35.3 & \textbf{36.3} & collapse (24.3) & -- \\
+OAPL      & \textbf{48.0} & 45.7 & collapse (0.3) & -- \\
+GGPO      & 44.3 & \textbf{45.3} & collapse (0.3) & -- \\
 \bottomrule
 \end{tabular}
-\caption{Test results on 1{,}000 questions. Searches is the mean number per question. Trained arms: mean $\pm$ standard deviation over 3 seeds.
-\pending{fill from \texttt{scripts/summarize.py}.}}
+\caption{Best tuning EM within 120 updates (untrained: 34.7). Bold marks the rate used. For
+collapsed runs the final tuning EM is shown in brackets.}
+\label{tab:lr}
+\end{table}
+
+\subsection{Main Results}
+
+The frozen set has 672 mixed-outcome questions out of 3{,}000 (22.4\%); 1{,}669 were never
+answered correctly and 659 always. Table~\ref{tab:main} gives test results and
+Table~\ref{tab:diff} the paired comparisons.
+
+\begin{table}[h]
+\centering
+\begin{tabular}{lcccc}
+\toprule
+Arm & EM & F1 & Searches & Gold found \% \\
+\midrule
+Untrained, search disabled & 12.4 & 19.0 & 0 & -- \\
+Untrained, with search     & 33.7 & 48.5 & 1.40 & 42.7 \\
+GRPO, importance-weighted  & $37.3 \pm 0.8$ & 52.2 & 1.57 & 47.6 \\
+Imitation                  & $43.8 \pm 0.8$ & 57.8 & 1.69 & 48.4 \\
+OAPL                       & $44.5 \pm 0.4$ & 58.2 & 2.31 & 63.3 \\
+GGPO                       & $45.5 \pm 4.6$ & 59.0 & 2.53 & 63.6 \\
+\bottomrule
+\end{tabular}
+\caption{Test results on 1{,}000 questions. Trained arms: mean over 3 seeds, $\pm$ sample standard
+deviation for EM. Searches is the mean number per question. Gold found is the share of questions
+for which every gold paragraph was retrieved.}
 \label{tab:main}
 \end{table}
 
-\pending{Table of paired differences (OAPL and GGPO, each against GRPO and against imitation)
-with 95\% intervals and a verdict on H1 and H2.}
+\begin{table}[h]
+\centering
+\begin{tabular}{lccl}
+\toprule
+Comparison & EM gap [95\% interval] & Per seed & Verdict \\
+\midrule
+OAPL $-$ GRPO      & $+7.2$ [$+4.9$, $+9.6$]  & $+8.0$, $+6.5$, $+7.1$  & H1 supported \\
+GGPO $-$ GRPO      & $+8.2$ [$+6.0$, $+10.3$] & $+14.0$, $+4.4$, $+6.1$ & H1 supported \\
+OAPL $-$ imitation & $+0.7$ [$-1.4$, $+2.9$]  & $+1.9$, $+0.7$, $-0.4$  & H2 not supported \\
+GGPO $-$ imitation & $+1.7$ [$-0.2$, $+3.5$]  & $+7.9$, $-1.4$, $-1.4$  & H2 not supported \\
+Imitation $-$ GRPO & $+6.5$ [$+4.6$, $+8.3$]  & $+6.1$, $+5.8$, $+7.5$  & -- \\
+\bottomrule
+\end{tabular}
+\caption{Paired differences in test EM. Each question's score is averaged over seeds and the
+interval is a bootstrap over questions, so it covers question sampling but not seed variance.}
+\label{tab:diff}
+\end{table}
 
-\pending{Figure: tuning-set exact match against update for the four arms, one line per seed. Verdict
-on H3: last checkpoint at least 2 points below the best in at least 3 of 4 arms?}
+\textbf{H1 holds and H2 does not.} OAPL and GGPO beat clipped-importance GRPO by 7 to 8 points on
+every seed. Neither beats imitation: the gaps are under 2 points with intervals that include zero.
+GGPO's first seed scored 50.8 and looked like a clear winner; the next two scored 42.6 and 43.1.
 
-\pending{One paragraph on behaviour: did searches per question change, did any arm stop searching,
-how much of the gain is shorter answers versus better retrieval.}
+\begin{figure}[h]
+\centering
+\includegraphics[width=\textwidth]{curves.pdf}
+\caption{Tuning-set EM during training, one line per seed. The dashed line is the untrained model.}
+\label{fig:curves}
+\end{figure}
+
+\textbf{H3 does not hold as written.} Under the pre-set rule (final checkpoint at least 2 points
+below the best), imitation declines on 0 of 3 seeds, GRPO on 0, OAPL on 1 and GGPO on 2.
+Figure~\ref{fig:curves} shows what happens instead. Imitation and GRPO change slowly and never
+fall below the untrained model. OAPL and GGPO reach their best within 60 to 120 updates and then
+break abruptly: OAPL dropped to 6.3 and 29.0 on two seeds before recovering, and one GGPO seed
+fell to 0.3 and stayed there, with the agent searching until the limit on every question. Their
+test scores in Table~\ref{tab:main} therefore depend on choosing a checkpoint with a tuning set.
+
+\textbf{Where the gains come from.} All trained arms shorten their answers (5.1 words untrained;
+4.5 GRPO, 2.9 imitation, 1.8 OAPL and GGPO). Shorter answers are not the main effect: of the test
+questions a trained arm fixed, about 20\% had an untrained answer that already overlapped the gold
+answer (F1 $\geq 0.5$) and about half had no overlap at all. OAPL and GGPO issue roughly one more
+search per question than the untrained model and retrieve every gold paragraph for 63\% of
+questions, against 48\% for imitation. They also break more questions the untrained model had
+right (62 and 56 per 1{,}000, against 40 for imitation and 16 for GRPO), which is why better
+retrieval does not turn into a higher score than imitation's.
+
+\textbf{Leakage check.} The three question sets share no question IDs or question text. Removing
+the 93 test questions whose answer also appears as a training answer changes each arm's seed-0
+gain over the untrained model by at most 0.3 points.
+
+\pending{Follow-up controls not yet run: (a) untrained model prompted to search at least twice,
+(b) OAPL below $2\times10^{-5}$. Add one sentence each, or delete this note.}
 
 \section{Conclusion and Future Work}
 
-\pending{Two sentences: what was found, stated as supported / not supported / no detectable
-difference for H1--H3.}
+On frozen rollouts from a 4B search agent, the choice of RL loss matters a great deal: OAPL and
+GGPO gain about 11 EM points over the untrained model where clipped-importance GRPO gains under 4.
+But plain imitation of the correct rollouts gains 10, ties both stale-data losses within noise,
+and is the only method that trained without a collapse on any seed. For a practitioner with a
+small budget and no fresh rollouts, imitation is the safe default; OAPL and GGPO learn a more
+search-heavy policy faster, and need a tuning set and early stopping to be usable.
 
-\textbf{Limitations.} The study uses one model, one dataset and three seeds. Adapters stand in for
-full fine-tuning, so results may not transfer to the papers' settings. The corpus is tens of
-thousands of paragraphs, far easier than open-web search. Frozen data is the extreme of staleness;
-real systems refresh. Exact match penalises correct but wordy answers, and the pilot suggests answer
-format is part of what is learned. Intervals from the paired bootstrap cover question sampling, and
-three seeds give only a rough view of run-to-run variation.
+\textbf{Limitations.} One model, one dataset, three seeds that share the same frozen data. Adapters
+stand in for full fine-tuning and the reference model is never refreshed, so results may not
+transfer to the papers' settings. My GRPO uses PPO-style clipping; GGPO's authors report a
+truncated-weight variant that does better, so H1 may be against a weak baseline. OAPL's best
+learning rate was the lowest tested. Imitation was still improving at 240 updates. No control
+separates ``searches more'' from ``searches better''. The learning-rate grid was extended twice
+during the check, using tuning results only. The corpus is small and built around the questions,
+and the model has probably seen HotpotQA in pretraining.
 
-\textbf{Future work.} The natural next step is a refresh sweep: regenerate the data every $k$ updates
-and find how small the refresh rate can be before each loss degrades. \pending{one more direction
-suggested by the actual results.}
+\textbf{Future work.} A refresh sweep (regenerate rollouts every $k$ updates) would show how much
+freshness each loss needs before its collapses stop. A second direction follows from the
+breakdown: combine imitation's stability with the RL losses' retrieval gains, for example by
+warm-starting OAPL from an imitation checkpoint.
 
 \bibliographystyle{plain}
 \bibliography{references}
