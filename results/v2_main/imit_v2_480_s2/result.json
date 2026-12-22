@@ -1,0 +1,150 @@
+{
+ "config": {
+  "arm": "imit",
+  "rollouts": "rollouts/*.jsonl",
+  "model": "Qwen/Qwen3-4B-Instruct-2507",
+  "data": "data",
+  "lr": 0.0005,
+  "seed": 2,
+  "m": 8,
+  "updates": 480,
+  "groups_per_update": 8,
+  "ckpt_every": 60,
+  "n_tune": 300,
+  "n_test": 1000,
+  "lora_r": 16,
+  "lora_targets": "q_proj,k_proj,v_proj,o_proj",
+  "max_len": 2048,
+  "micro": 4,
+  "eval_batch": 128,
+  "group_sampling": "uniform",
+  "beta": null,
+  "beta1": null,
+  "beta2": null,
+  "length_norm": false,
+  "tis_cap": null,
+  "clip_high": null,
+  "kl_coef": null,
+  "lr_schedule": "cosine",
+  "warmup_frac": 0.05,
+  "passage_words": 80,
+  "max_new_tokens": 64,
+  "strict_limit": true,
+  "init_adapter": "",
+  "out": "runs_v2/main/imit_v2_480_s2",
+  "loss_kwargs": {},
+  "git_commit": "f223a56"
+ },
+ "n_groups": 527,
+ "curve": [
+  {
+   "n": 300,
+   "em": 34.0,
+   "f1": 50.48642388504087,
+   "searches_per_q": 1.45,
+   "zero_search_share": 1.3333333333333333,
+   "gold_found_share": 43.333333333333336,
+   "update": 0,
+   "minutes": 1.170330858230591
+  },
+  {
+   "n": 300,
+   "em": 32.0,
+   "f1": 46.77153160461736,
+   "searches_per_q": 1.16,
+   "zero_search_share": 0.0,
+   "gold_found_share": 33.666666666666664,
+   "update": 60,
+   "minutes": 18.99408212105433
+  },
+  {
+   "n": 300,
+   "em": 39.0,
+   "f1": 54.30655540413601,
+   "searches_per_q": 1.5366666666666666,
+   "zero_search_share": 0.0,
+   "gold_found_share": 44.0,
+   "update": 120,
+   "minutes": 33.38459329207738
+  },
+  {
+   "n": 300,
+   "em": 39.0,
+   "f1": 54.052088836509256,
+   "searches_per_q": 1.5066666666666666,
+   "zero_search_share": 0.0,
+   "gold_found_share": 44.0,
+   "update": 180,
+   "minutes": 48.03946670293808
+  },
+  {
+   "n": 300,
+   "em": 44.0,
+   "f1": 59.98515359883781,
+   "searches_per_q": 1.61,
+   "zero_search_share": 0.0,
+   "gold_found_share": 48.333333333333336,
+   "update": 240,
+   "minutes": 61.84282772541046
+  },
+  {
+   "n": 300,
+   "em": 45.333333333333336,
+   "f1": 60.434578003695655,
+   "searches_per_q": 1.6766666666666667,
+   "zero_search_share": 0.0,
+   "gold_found_share": 51.0,
+   "update": 300,
+   "minutes": 76.5918006658554
+  },
+  {
+   "n": 300,
+   "em": 43.333333333333336,
+   "f1": 58.505469530469526,
+   "searches_per_q": 1.5966666666666667,
+   "zero_search_share": 0.0,
+   "gold_found_share": 49.0,
+   "update": 360,
+   "minutes": 91.35081312656402
+  },
+  {
+   "n": 300,
+   "em": 44.666666666666664,
+   "f1": 59.544811669811665,
+   "searches_per_q": 1.64,
+   "zero_search_share": 0.0,
+   "gold_found_share": 50.0,
+   "update": 420,
+   "minutes": 105.42854791084925
+  },
+  {
+   "n": 300,
+   "em": 43.333333333333336,
+   "f1": 57.596474821474814,
+   "searches_per_q": 1.6133333333333333,
+   "zero_search_share": 0.0,
+   "gold_found_share": 48.666666666666664,
+   "update": 480,
+   "minutes": 119.53831860224406
+  }
+ ],
+ "best_tune": {
+  "n": 300,
+  "em": 45.333333333333336,
+  "f1": 60.434578003695655,
+  "searches_per_q": 1.6766666666666667,
+  "zero_search_share": 0.0,
+  "gold_found_share": 51.0,
+  "update": 300,
+  "minutes": 76.5918006658554
+ },
+ "train_minutes": 119.54048399527868,
+ "test": {
+  "n": 1000,
+  "em": 44.0,
+  "f1": 58.22395389589811,
+  "searches_per_q": 1.576,
+  "zero_search_share": 0.0,
+  "gold_found_share": 49.9
+ }
+}
