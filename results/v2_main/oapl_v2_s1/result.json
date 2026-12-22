@@ -1,0 +1,113 @@
+{
+ "config": {
+  "arm": "oapl",
+  "rollouts": "rollouts/*.jsonl",
+  "model": "Qwen/Qwen3-4B-Instruct-2507",
+  "data": "data",
+  "lr": 0.0001,
+  "seed": 1,
+  "m": 8,
+  "updates": 240,
+  "groups_per_update": 8,
+  "ckpt_every": 60,
+  "n_tune": 300,
+  "n_test": 1000,
+  "lora_r": 16,
+  "lora_targets": "q_proj,k_proj,v_proj,o_proj",
+  "max_len": 2048,
+  "micro": 4,
+  "eval_batch": 128,
+  "group_sampling": "uniform",
+  "beta": null,
+  "beta1": null,
+  "beta2": 0.5,
+  "length_norm": true,
+  "tis_cap": null,
+  "clip_high": null,
+  "kl_coef": null,
+  "lr_schedule": "cosine",
+  "warmup_frac": 0.1,
+  "passage_words": 80,
+  "max_new_tokens": 64,
+  "strict_limit": true,
+  "init_adapter": "",
+  "out": "runs_v2/main/oapl_v2_s1",
+  "loss_kwargs": {
+   "beta2": 0.5,
+   "length_norm": true
+  },
+  "git_commit": "f223a56"
+ },
+ "n_groups": 535,
+ "curve": [
+  {
+   "n": 300,
+   "em": 34.0,
+   "f1": 50.48642388504087,
+   "searches_per_q": 1.45,
+   "zero_search_share": 1.3333333333333333,
+   "gold_found_share": 43.333333333333336,
+   "update": 0,
+   "minutes": 1.1313058296839396
+  },
+  {
+   "n": 300,
+   "em": 46.333333333333336,
+   "f1": 62.46375641901958,
+   "searches_per_q": 2.21,
+   "zero_search_share": 0.0,
+   "gold_found_share": 62.0,
+   "update": 60,
+   "minutes": 18.98944222132365
+  },
+  {
+   "n": 300,
+   "em": 45.333333333333336,
+   "f1": 60.40445645971961,
+   "searches_per_q": 1.83,
+   "zero_search_share": 0.0,
+   "gold_found_share": 51.0,
+   "update": 120,
+   "minutes": 33.37335979938507
+  },
+  {
+   "n": 300,
+   "em": 48.0,
+   "f1": 63.06801940749308,
+   "searches_per_q": 1.99,
+   "zero_search_share": 0.0,
+   "gold_found_share": 55.666666666666664,
+   "update": 180,
+   "minutes": 47.5142358660698
+  },
+  {
+   "n": 300,
+   "em": 45.333333333333336,
+   "f1": 61.41246385193754,
+   "searches_per_q": 1.9166666666666667,
+   "zero_search_share": 0.0,
+   "gold_found_share": 54.0,
+   "update": 240,
+   "minutes": 61.83427200714747
+  }
+ ],
+ "best_tune": {
+  "n": 300,
+  "em": 48.0,
+  "f1": 63.06801940749308,
+  "searches_per_q": 1.99,
+  "zero_search_share": 0.0,
+  "gold_found_share": 55.666666666666664,
+  "update": 180,
+  "minutes": 47.5142358660698
+ },
+ "train_minutes": 61.83597489992778,
+ "test": {
+  "n": 1000,
+  "em": 46.6,
+  "f1": 60.100540631539076,
+  "searches_per_q": 1.893,
+  "zero_search_share": 0.1,
+  "gold_found_share": 55.5
+ }
+}
