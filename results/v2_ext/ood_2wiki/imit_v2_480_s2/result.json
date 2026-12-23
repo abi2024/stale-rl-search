@@ -1,0 +1,24 @@
+{
+ "config": {
+  "model": "Qwen/Qwen3-4B-Instruct-2507",
+  "data": "data_2wiki",
+  "split": "test",
+  "n": 1000,
+  "no_search": false,
+  "batch": 128,
+  "system_extra": "",
+  "passage_words": 80,
+  "max_new_tokens": 64,
+  "strict_limit": true,
+  "adapter": "runs_v2/main/imit_v2_480_s2/best_adapter",
+  "out": "runs_v2/ext/ood_2wiki/imit_v2_480_s2"
+ },
+ "test": {
+  "n": 1000,
+  "em": 38.5,
+  "f1": 48.99779947281596,
+  "searches_per_q": 2.295,
+  "zero_search_share": 0.0,
+  "gold_found_share": 73.1
+ }
+}

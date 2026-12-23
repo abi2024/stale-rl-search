@@ -1,0 +1,24 @@
+{
+ "config": {
+  "model": "Qwen/Qwen3-4B-Instruct-2507",
+  "data": "data_2wiki",
+  "split": "test",
+  "n": 1000,
+  "no_search": false,
+  "batch": 128,
+  "system_extra": "",
+  "passage_words": 80,
+  "max_new_tokens": 64,
+  "strict_limit": true,
+  "adapter": "",
+  "out": "runs_v2/ext/ood_2wiki/base_v2"
+ },
+ "test": {
+  "n": 1000,
+  "em": 19.2,
+  "f1": 35.58693881458992,
+  "searches_per_q": 1.957,
+  "zero_search_share": 0.0,
+  "gold_found_share": 59.7
+ }
+}

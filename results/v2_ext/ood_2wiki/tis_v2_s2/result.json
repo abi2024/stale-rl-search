@@ -1,0 +1,24 @@
+{
+ "config": {
+  "model": "Qwen/Qwen3-4B-Instruct-2507",
+  "data": "data_2wiki",
+  "split": "test",
+  "n": 1000,
+  "no_search": false,
+  "batch": 128,
+  "system_extra": "",
+  "passage_words": 80,
+  "max_new_tokens": 64,
+  "strict_limit": true,
+  "adapter": "runs_v2/main/tis_v2_s2/best_adapter",
+  "out": "runs_v2/ext/ood_2wiki/tis_v2_s2"
+ },
+ "test": {
+  "n": 1000,
+  "em": 24.3,
+  "f1": 41.23579854617616,
+  "searches_per_q": 2.341,
+  "zero_search_share": 0.0,
+  "gold_found_share": 70.6
+ }
+}
