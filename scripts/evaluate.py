@@ -1,4 +1,4 @@
-"""Scores the untrained model (with or without search) on a question split."""
+"""Scores the untrained model, or a trained adapter (--adapter), on a question split."""
 import argparse
 import json
 import os
@@ -24,11 +24,16 @@ def main():
     lim = ap.add_mutually_exclusive_group()
     lim.add_argument("--strict_limit", dest="strict_limit", action="store_true", default=True)
     lim.add_argument("--legacy_limit", dest="strict_limit", action="store_false", help="v1 search-limit behaviour")
+    ap.add_argument("--adapter", default="", help="trained LoRA adapter folder; empty = untrained model")
     ap.add_argument("--out", required=True)
     a = ap.parse_args()
     qs = load_questions(os.path.join(a.data, f"{a.split}.jsonl"))[: a.n]
     env = SearchEnv(os.path.join(a.data, "corpus.jsonl"), passage_words=a.passage_words)
     tok, model = load_tokenizer(a.model), load_base(a.model)
+    if a.adapter:
+        from peft import PeftModel
+        model = PeftModel.from_pretrained(model, a.adapter)
+        model.eval()
     summary, per_q = evaluate(model, tok, env, qs, batch_size=a.batch, search=not a.no_search,
                                system_extra=a.system_extra, max_new_tokens=a.max_new_tokens,
                                strict_limit=a.strict_limit)

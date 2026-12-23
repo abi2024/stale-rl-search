@@ -297,3 +297,30 @@ def test_train_run_writes_one_metrics_line_per_update_and_evaluate_has_new_field
     assert len(per_q) == 4
     for p in per_q:
         assert p["gold_found"] in (0, 1) and isinstance(p["agent_tokens"], int) and 0 <= p["agent_tokens"] <= 8 * 5
+
+
+def test_warm_start_reference_is_the_untrained_model_not_the_warm_start_adapter(tmp_path):
+    """--init_adapter path: Trainer._ref must score the frozen rollouts under the model that wrote them."""
+    from peft import PeftModel
+    from sars.trainer import _pad
+    tok, env, qs = _env(tmp_path)
+    rs = run_rollouts(tiny_model(tok), tok, env, qs, n_per_q=4, max_new_tokens=8, batch_size=8, seed=1)
+    for i, r in enumerate(rs):
+        r["reward"] = float(i % 2)
+    group = build_groups(rs, m=4, seed=0)[0]
+    trained = add_lora(tiny_model(tok), r=4, targets=["c_attn"])
+    for p in trained.parameters():
+        if p.requires_grad:
+            torch.nn.init.normal_(p, std=0.2)
+    trained.save_pretrained(tmp_path / "adapter")
+    fresh = add_lora(tiny_model(tok), r=4, targets=["c_attn"])          # no-op adapter = untrained model
+    want = _pad(Trainer(fresh, tok, "oapl", lr=1e-3)._logps(group, grad=False)).float()
+    warm = PeftModel.from_pretrained(tiny_model(tok), str(tmp_path / "adapter"), is_trainable=True)
+    tr = Trainer(warm, tok, "oapl", lr=1e-3)
+    assert tr.params
+    assert torch.allclose(_pad(tr._ref(group)), want, atol=1e-5)
+    start = _pad(tr._logps(group, grad=False)).float()
+    assert (start - want).abs().max() > 0.05                             # the starting policy did move
+    tr.update([group])
+    tr.ref_cache.clear()
+    assert torch.allclose(_pad(tr._ref(group)), want, atol=1e-5)         # and training never changes it
