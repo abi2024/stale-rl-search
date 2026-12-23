@@ -21,7 +21,7 @@ def main():
     ap.add_argument("--temperature", type=float, default=1.0)
     ap.add_argument("--batch", type=int, default=64)
     ap.add_argument("--limit", type=int, default=0)
-    ap.add_argument("--shard", default="0/1", help="i/n: this process handles questions with index % n == i")
+    ap.add_argument("--shard", default="0/1", help="i/n: this process handles questions with index %% n == i")
     ap.add_argument("--max_searches", type=int, default=4)
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--passage_words", type=int, default=80)
