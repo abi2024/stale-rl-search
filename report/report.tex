@@ -1,10 +1,7 @@
 \documentclass{article}
 \usepackage[utf8]{inputenc}
-
-% DRAFT written Dec 20, 2026, before any training result existed.
-% Everything printed in red by \pending{} must be replaced with a measured value or deleted.
-% Numbers quoted from other papers (Section 2) were read through a summarising tool: check each
-% against the paper before submitting.
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
 
 \title{Does the Loss Matter When the Data Is Stale?\\Off-Policy RL Losses for a Small Search Agent}
 \author{Abishek Ajai Satnur}
@@ -14,170 +11,191 @@
 \usepackage{graphicx}
 \usepackage{amsmath,amssymb}
 \usepackage{booktabs}
-\usepackage{xcolor}
 \usepackage[margin=1in]{geometry}
-
-\newcommand{\pending}[1]{\textcolor{red}{[pending: #1]}}
-\newcommand{\pv}{\textcolor{red}{--}}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
 
 \begin{document}
 
 \maketitle
 
 \begin{abstract}
-Training a language-model agent with reinforcement learning normally needs fresh attempts from the
-current model after every few updates, and for a search agent each attempt is slow. Several recent
-losses claim to learn from old (``stale'') attempts instead. I test the limiting case: a 4-billion-parameter
-model learns to answer multi-hop questions with a search tool from a single set of its own attempts,
-written once before training and never refreshed. Four learners see exactly the same attempts and
-differ only in the loss: imitation of correct attempts, GRPO with clipped importance weights, OAPL and
-GGPO. Averaged over three seeds on 1{,}000 held-out questions, exact match rises from 33.7
-(untrained) to 37.3 (GRPO), 43.8 (imitation), 44.5 (OAPL) and 45.5 (GGPO). OAPL and GGPO beat GRPO
-by 7 to 8 points but are statistically indistinguishable from imitation, and both suffer abrupt
-mid-training collapses that imitation never shows.
+Reinforcement learning (RL) for a search agent is slow because every update normally needs fresh
+attempts from the current model. I test the opposite extreme. A 4-billion-parameter model learns from
+one set of its own attempts, written before training and never refreshed, and only the loss changes. In
+a first experiment, two losses built for old data, OAPL and GGPO, tied plain imitation of the correct
+attempts, and 2 of 3 seeds of each fell below the untrained score during training. An audit pointed to
+a scale mismatch: my episodes contain about 40 model-written tokens, while the published constants and
+summed log-ratios were set on long math solutions. After I normalised both losses by length and changed
+their constants, no OAPL or GGPO checkpoint fell below the untrained score. On 1{,}000 HotpotQA test
+questions, OAPL reaches 46.4 exact match, 7.4 points above an importance-weighted GRPO and 2.5 above
+imitation trained for twice as long. Starting OAPL from the imitation model gives 47.0, which is 3.1
+above imitation. The picture changes on a second dataset with no further training. On 2WikiMultiHopQA,
+imitation doubles the untrained score from 19.2 to 39.1, and OAPL scores 37.4, a gap the data cannot
+separate from zero.
 \end{abstract}
 
 \section{Introduction}
 
 A search agent is a language model that answers a question by issuing search queries, reading what
-comes back, and deciding when it knows enough. Reinforcement learning (RL) is a natural way to train
-one, because nobody writes down the right sequence of queries; there is only a reward at the end for
-a correct answer.
+comes back, and deciding when it knows enough. RL is a natural way to train one, because nobody writes
+down the right sequence of queries. There is only a reward at the end for a correct answer.
 
-The practical obstacle is the cost of experience. The standard recipe for RL on language models is
-on-policy: generate attempts with the current model, update once, discard the attempts, repeat. A
-search attempt takes several model calls and several retrieval calls, so most of the compute goes
-into generating data that is used once. If the model could keep learning from attempts written by an
-older copy of itself, the same budget would buy many more updates. Databricks reported training a
-production search agent this way \citep{databricks2026karl}, and several new losses are designed for
-it \citep{ritter2026oapl,zhang2026ggpo}.
+The practical obstacle is the cost of experience. The standard recipe is on-policy: generate attempts
+with the current model, update once, discard the attempts, repeat. A search attempt takes several model
+calls and several retrieval calls, so most of the compute goes into data that is used once. If the model
+could keep learning from attempts written by an older copy of itself, the same budget would buy many
+more updates. Databricks reported training a production search agent this way
+\citep{databricks2026karl}, and several new losses are designed for it
+\citep{ritter2026oapl,zhang2026ggpo}.
 
-Those losses were introduced and compared mostly on single-turn math problems. This project asks a
-narrower question that I could not find answered: \emph{when a multi-turn search agent can learn
-only from a frozen set of its own old attempts, does the choice of loss matter?} I hold the data,
-model, optimiser budget and evaluation fixed and change only the loss. A second question follows from
-a recent negative result \citep{yue2026replay}: does any RL loss beat simply imitating the attempts
-that happened to be correct?
+Those losses were introduced and compared mostly on single-turn math problems. I ask a narrower
+question that I could not find answered. \emph{When a multi-turn search agent can learn only from a
+frozen set of its own old attempts, does the choice of loss matter?} A second question follows from
+recent work on replayed rollouts \citep{yue2026replay}: \emph{does any RL loss beat simply imitating
+the attempts that happened to be correct?}
 
-The answer matters to anyone with a small compute budget. If imitation ties the RL losses on frozen
-data, the cheap method is enough. If the stale-data losses win, they are worth their extra
-hyperparameters.
+I expected learning from frozen data to either beat imitation clearly or fail outright. It did neither.
+The first version of the experiment (v1) ended in a tie, with several RL runs breaking partway through.
+I then audited my own code and data, corrected what I found, and ran everything again (v2). With the
+corrected losses OAPL came out ahead of imitation on the dataset it was trained on, and imitation still
+matched it on a dataset neither had seen. This report follows that order: the first result, the
+diagnosis, the corrected result, and three extensions.
 
 \section{Background and Related Work}
 
-\textbf{On-policy RL for language models.} GRPO \citep{shao2024deepseekmath} samples a group of
-attempts per question, scores each against the group average, and applies the clipped objective of
-PPO \citep{schulman2017ppo}. The clip assumes the attempts came from a model close to the current
-one. On old data the probability ratio between current and writing model drifts outside the clip
-range and those attempts stop contributing (Section~\ref{sec:toy}).
+GRPO \citep{shao2024deepseekmath} samples a group of attempts per question, scores each against the
+group average, and applies the clipped objective of PPO \citep{schulman2017ppo}. The clip assumes the
+attempts came from a model close to the current one. On old data the probability ratio between the
+current and the writing model drifts outside the clip range, and those attempts stop contributing
+(Section~\ref{sec:toy}).
 
-\textbf{Losses built for stale data.} OAPL \citep{ritter2026oapl} drops importance weights and
-regresses the log-probability ratio onto reward minus a soft group baseline; its authors report that
-it tolerates data that is hundreds of updates old on math and code tasks. Sakhi et al.\ \citep{sakhi2026pessimistic}
-analyse why OAPL works and report that it is sensitive to its temperature and to data age.
-GGPO \citep{zhang2026ggpo} minimises the gap between a soft maximum and the mean of KL-adjusted
-rewards in a group; on fully offline math data its authors report that plain GRPO barely improves,
-that GRPO with truncated importance weights comes close to GGPO, and that all methods peak and then
-decline as updates continue. BAPO \citep{xi2026bapo} and SORL \citep{li2026sorl} instead repair the
-clip, by adapting its bounds or by computing ratios per turn. I leave both out: SORL's turn-level
-variant needs a learned critic, and BAPO's reported gains are small and without error bars.
+OAPL \citep{ritter2026oapl} drops importance weights and regresses the log-probability ratio onto
+reward minus a soft group baseline. Its authors report that it tolerates data that is hundreds of
+updates old on math and code tasks. Sakhi et al.\ \citep{sakhi2026pessimistic} are more cautious. On
+math, they find OAPL unstable at small temperatures and when the data lag the policy by 32 steps or more.
+GGPO \citep{zhang2026ggpo} minimises the gap between a soft maximum and the mean of KL-adjusted rewards
+in a group. It also depends on a fresh reference model: its authors report 33.0 average accuracy with a
+fixed reference (one seed) against 46.6 when the reference is refreshed every 160 updates (three
+seeds). My setting has no refresh, so it is a hard case for both losses. The same paper uses GRPO with
+truncated importance weights as an offline baseline, which I adopt in v2. BAPO \citep{xi2026bapo} and
+SORL \citep{li2026sorl} instead adapt the clip bounds or compute ratios per turn. I leave both out to
+keep the comparison small.
 
-\textbf{Search agents.} KARL \citep{databricks2026karl} trains a search agent with OAPL on rollouts
-reused across iterations and keeps only questions whose attempts disagree, but gives no numeric
-comparison with other losses. Yue et al.\ \citep{yue2026replay} train a search agent of the same model family
-and size as mine from logged rollouts and find that imitation matches an offline policy-gradient
-loss and beats online GRPO in single runs. Lanchantin et al.\ \citep{lanchantin2025bridging} find that fully offline
-training trails online training on single-turn tasks while periodic refreshes close the gap.
+KARL \citep{databricks2026karl} trains a search agent with OAPL on rollouts reused across iterations,
+but gives no numeric comparison with other losses. Yue et al.\ \citep{yue2026replay} work with the same
+model family and size as mine, in a different setting. They log the rollouts of three RL experts (math,
+search and SQL) over the whole of their training, replay those logs in the original order, and add a
+term that distils the final expert into the student. Without that term, imitation of all logs, imitation
+of correct logs and an offline policy-gradient loss land within 0.2 points of each other, in single
+runs. Their data therefore improve as the student trains, while mine never change. Lanchantin et al.\
+\citep{lanchantin2025bridging} find that fully offline training trails online training on single-turn
+tasks and that periodic refreshes close the gap.
 
-\textbf{Gap.} I found no study that puts OAPL, GGPO, importance-weighted GRPO and imitation on
-identical frozen data for a multi-turn agent. That comparison is this project.
+I found no study that puts OAPL, GGPO, importance-weighted GRPO and imitation on identical frozen data
+for a multi-turn agent. That comparison is this project.
 
 \section{Technical Approach}
+\label{sec:method}
 
-Code, configurations and per-question outputs are public.\footnote{All source code is at
-\texttt{https://github.com/abi2024/stale-rl-search}. \pending{repo is private as of Dec 20; make it
-public or change this sentence.}}
+\subsection{Formulation}
 
-\subsection{Notation and Problem Formulation}
+A question $q$ has a gold answer $a^\star$. On each turn the agent writes either a search query or a
+final answer. After a query, the environment returns the top 3 passages from BM25 keyword search
+\citep{robertson2009bm25} over a fixed corpus, each cut to its first 80 words. The agent may search at
+most 4 times. In v1, the agent was told about this limit only after it attempted a fifth search, and
+the rejected attempt stayed in the rollout. In v2, the warning comes with the results of the fourth
+search, and the next turn is the last. The episode is a finite Markov decision process
+\citep{sutton2018rl}: the state is the conversation so far, the action is the next token, and the
+discount is 1. The only reward is terminal. It is $r=1$ if the answer equals $a^\star$ after
+lower-casing and removing punctuation and articles, and $r=0$ otherwise.
 
-\textbf{Episode.} A question $q$ has a gold answer $a^\star$. The agent and the environment alternate
-turns. On each turn the agent writes either a search query or a final answer. After a query the
-environment returns the top 3 passages from BM25 keyword search \citep{robertson2009bm25} over a
-fixed corpus. The episode ends at the answer or after 4 searches, when the agent is told to answer.
-This is an episodic Markov decision process \citep{sutton2018rl}: the state is the conversation so
-far, the action is the next token the agent writes, transitions are deterministic given the query,
-and the discount is 1.
+The model is \texttt{Qwen/Qwen3-4B-Instruct-2507} \citep{yang2025qwen3} in \texttt{bfloat16}. I train
+only LoRA adapters \citep{hu2022lora} on the attention projections, with rank 16,
+\texttt{lora\_alpha=32} and \texttt{lora\_dropout=0.0}. Let $\pi_\theta(y\mid c)$ be the probability the
+model with adapter weights $\theta$ gives to token $y$ after context $c$, and let $\pi_0$ be the untrained
+model.
 
-\textbf{Reward.} The only reward is terminal: $r=1$ if the answer equals $a^\star$ after lower-casing
-and removing punctuation and articles, otherwise $r=0$.
+A rollout $\tau$ is one complete episode. $W(\tau)$ is the set of token positions the agent wrote, and
+$n=|W(\tau)|$ is their number. Only these positions are scored. For each of 3{,}000 training questions,
+$\pi_0$ wrote 16 rollouts at temperature 1. These 48{,}000 rollouts were generated once and are used by
+every run in this report. A question is \emph{mixed-outcome} if its 16 rollouts include both a correct
+and an incorrect one. Only 672 questions are mixed; 1{,}669 were never answered correctly and 659 always
+were. Group losses need both
+outcomes, so every method trains on mixed questions unless I say otherwise.
 
-\textbf{Policy.} $\pi_\theta(y \mid c)$ is the probability the model with parameters $\theta$ gives to
-token $y$ after context $c$. $\pi_0$ is the untrained model; it is the \emph{behaviour policy} that
-wrote all the data. $\theta$ consists of LoRA adapters \citep{hu2022lora} added to $\pi_0$.
-
-\textbf{Rollout.} A rollout $\tau$ is one complete episode. $W(\tau)$ is the set of token positions
-the agent wrote (queries and answer; not the question or the search results), and $n=|W(\tau)|$.
-Only these positions are scored.
-
-\textbf{Frozen data.} For each training question, $\pi_0$ writes 16 rollouts at temperature 1. The
-data are written once and never regenerated, so by update $k$ every rollout is $k$ updates stale.
-A question is \emph{mixed-outcome} if its rollouts include both a correct and an incorrect one. Only
-these carry a signal for group-based losses, so only they are kept.
-
-\textbf{Group.} One training example is a group of $m=8$ rollouts $\tau_{1:m}$ of one question, with
-rewards $r_{1:m}$ and at least one of each outcome. For rollout $i$ define the log-ratio between the
-model being trained and the model that wrote the data,
+One training example is a group of $m=8$ rollouts $\tau_{1:m}$ of one question, with rewards $r_{1:m}$.
+For rollout $i$, the log-ratio measures how far the trained model has moved from the model that wrote it,
+in nats:
 \begin{equation}
-\ell_i(\theta)=\sum_{t\in W(\tau_i)}\big[\log\pi_\theta(y_t\mid c_t)-\log\pi_0(y_t\mid c_t)\big].
+\ell_i(\theta)=\sum_{t\in W(\tau_i)}\big[\log\pi_\theta(y_t\mid c_t)-\log\pi_0(y_t\mid c_t)\big],
+\qquad \tilde\ell_i(\theta)=\ell_i(\theta)/n_i .
 \end{equation}
-$\ell_i=0$ before training and grows in size as $\theta$ moves away from $\pi_0$.
+Both are zero before training. The sum $\ell_i$ is used in v1 and the per-token mean $\tilde\ell_i$ in v2.
 
-\subsection{The Four Losses}
+The questions come from HotpotQA \citep{yang2018hotpotqa} in the distractor setting, without yes/no
+questions, because exact match rewards guessing on those. The 3{,}000 training and 300 tuning questions are
+hard-level questions from the training split. The 1{,}000 test questions come from the validation split.
+The corpus is the 40{,}257 paragraphs that ship with all of them. The 80-word cut removes the answer from
+the gold passages of 24 test questions (2.4\%). The training length limit of 2{,}048 tokens truncates 15
+of the 48{,}000 rollouts (0.03\%).
 
-Each loss below is for one group; an update averages 8 groups.
+\subsection{Losses}
+\label{sec:losses}
 
-\textbf{Imitation} maximises the average log-probability of the correct rollouts and ignores the rest.
-With $G^+=\{i:r_i=1\}$,
+Each loss below is for one group, and an update averages 8 groups.
+
+\emph{Imitation} maximises the log-probability of the correct rollouts $G^+=\{i:r_i=1\}$ and ignores the
+rest:
 \begin{equation}
 L_{\text{imit}}=-\frac{1}{|G^+|}\sum_{i\in G^+}\frac{1}{n_i}\sum_{t\in W(\tau_i)}\log\pi_\theta(y_t\mid c_t).
 \end{equation}
 
-\textbf{GRPO with importance weights.} The advantage is the standardised reward
-$A_i=(r_i-\bar r)/(\sigma_r+\epsilon)$, where $\bar r$ and $\sigma_r$ are the mean and standard
-deviation of $r_{1:m}$. The per-token ratio is $\rho_{i,t}=\pi_\theta(y_t\mid c_t)/\pi_0(y_t\mid c_t)$,
-clipped to $[0.8,1.2]$:
+\emph{Clipped GRPO} (v1) uses the standardised reward $A_i=(r_i-\bar r)/(\sigma_r+\epsilon)$, where
+$\bar r$ and $\sigma_r$ are the group mean and standard deviation, and the per-token ratio
+$\rho_{i,t}=\pi_\theta(y_t\mid c_t)/\pi_0(y_t\mid c_t)$:
 \begin{equation}
 L_{\text{GRPO}}=-\frac{1}{m}\sum_{i=1}^{m}\frac{1}{n_i}\sum_{t\in W(\tau_i)}
 \min\!\big(\rho_{i,t}A_i,\ \operatorname{clip}(\rho_{i,t},0.8,1.2)\,A_i\big).
 \end{equation}
 
-\textbf{OAPL} has no ratio weights. It computes a soft baseline
-$V=\beta_1\log\big(\tfrac{1}{m}\sum_i e^{r_i/\beta_1}\big)$ and fits the scaled log-ratio to reward
-minus baseline:
+\emph{TIS-GRPO} (v2) replaces the clip with a truncated importance weight, so a rollout whose ratio is
+above the cap still gets a gradient. The weight $w_{i,t}=\min(\rho_{i,t},2)$ is treated as a constant:
 \begin{equation}
-L_{\text{OAPL}}=\frac{1}{m}\sum_{i=1}^{m}\big(\beta_2\,\ell_i(\theta)-(r_i-V)\big)^2,
-\qquad \beta_1=1,\ \beta_2=10^{-3}.
+L_{\text{TIS}}=-\frac{1}{m}\sum_{i=1}^{m}\frac{1}{n_i}\sum_{t\in W(\tau_i)}w_{i,t}A_i\log\pi_\theta(y_t\mid c_t)
++\frac{0.05}{m}\sum_{i=1}^{m}\frac{1}{n_i}\sum_{t\in W(\tau_i)}\tfrac12\,(\log\rho_{i,t})^2 .
+\end{equation}
+The last term is a quadratic (k2) penalty on drift, with $\log\rho_{i,t}$ limited to $[-20,20]$. My first
+version used the common k3 estimator, $\rho^{-1}-1+\log\rho$. That estimator assumes samples from the
+current model. On frozen data, a wrong answer that the model has learned to avoid has a tiny $\rho$, so
+$\rho^{-1}$ explodes. In pilot runs the gradient norm reached 3 million before clipping, and the model
+barely learned. The quadratic penalty has a bounded gradient.
+
+\emph{OAPL} fits a scaled log-ratio to the reward minus a soft baseline
+$V=\beta_1\log\big(\tfrac1m\sum_i e^{r_i/\beta_1}\big)$ with $\beta_1=1$:
+\begin{equation}
+L_{\text{OAPL}}=\frac1m\sum_{i=1}^{m}\big(\beta_2\,x_i-(r_i-V)\big)^2,\qquad
+\begin{cases}x_i=\ell_i,\ \beta_2=10^{-3} & \text{(v1)}\\ x_i=\tilde\ell_i,\ \beta_2=0.5 & \text{(v2).}\end{cases}
+\label{eq:oapl}
 \end{equation}
 
-\textbf{GGPO} charges each rollout for drifting from the reference, $R_i=r_i-\beta\,\ell_i(\theta)$,
-and minimises the gap between the soft maximum and the mean of $R_{1:m}$:
+\emph{GGPO} charges each rollout for drift, $R_i=r_i-\beta x_i$, and closes the gap between the soft
+maximum and the mean:
 \begin{equation}
-L_{\text{GGPO}}=\frac{\beta\log\big(\tfrac{1}{m}\sum_i e^{R_i/\beta}\big)-\tfrac{1}{m}\sum_i R_i}
-{\beta\,\bar n\,\sqrt{m-1}},\qquad \beta=0.01,
+L_{\text{GGPO}}=\frac{1}{Z}\Big[\beta\log\Big(\tfrac1m\sum_i e^{R_i/\beta}\Big)-\tfrac1m\sum_i R_i\Big],\quad
+\begin{cases}x_i=\ell_i,\ \beta=0.01,\ Z=\beta\,\bar n\sqrt{m-1} & \text{(v1)}\\
+x_i=\tilde\ell_i,\ \beta=0.4,\ Z=\beta\sqrt{m-1} & \text{(v2),}\end{cases}
+\label{eq:ggpo}
 \end{equation}
-where $\bar n$ is the mean of $n_{1:m}$. Loss-specific constants are the published defaults.
-
-\textbf{Deviations from the papers.} (i) I train LoRA adapters, not all weights. (ii) The reference
-model in OAPL and GGPO is always $\pi_0$; the papers refresh it periodically, which frozen data rules
-out. (iii) Learning rates are re-tuned for LoRA (Section~\ref{sec:exp}).
+where $\bar n$ is the mean of $n_{1:m}$. The v1 constants are the published defaults. In every loss the
+reference is always $\pi_0$, the model that wrote the data.
 
 \subsection{A Worked Example}
 \label{sec:toy}
 
-Table~\ref{tab:toy} shows what each loss does to one group of four rollouts: A and B correct, C and D
-wrong. Suppose training has already made the model 1.5, 1.3, 0.9 and 1.1 times as likely to write
-them as $\pi_0$ was. The entries are the direction and relative size of the push on each rollout's
-log-probability, computed by the project's code and checked by its unit tests.
+Table~\ref{tab:toy} shows what the v1 losses do to one group of four rollouts. A and B are correct, C and
+D are wrong. Suppose training has already made the model 1.5, 1.3, 0.9 and 1.1 times as likely to write
+them as $\pi_0$ was.
 
 \begin{table}[h]
 \centering
@@ -192,191 +210,328 @@ OAPL      & $+0.38$ & $+0.38$ & $-0.62$ & $-0.62$ & push ignores the ratio \\
 GGPO      & $+0.21$ & $+0.29$ & $-0.25$ & $-0.25$ & favours the correct answer it rates lower \\
 \bottomrule
 \end{tabular}
-\caption{Push on each rollout in a four-rollout toy group. Each row is scaled by its own constant, so
-compare signs and patterns within a row, not sizes across rows.}
+\caption{Push on each rollout's log-probability in a toy group (v1 losses). Each row is scaled by its own
+constant, so compare signs and patterns within a row, not sizes across rows.}
 \label{tab:toy}
 \end{table}
 
-The GRPO row is the mechanism behind the staleness problem: once a correct rollout's ratio exceeds
-1.2, the clipped term is constant and its gradient is zero. On frozen data nothing pulls the ratios back, so as training
-proceeds GRPO can lose its positive examples. Whether that costs accuracy here is what the
-experiment measures.
+The GRPO row is the staleness problem in miniature. Once a correct rollout's ratio exceeds 1.2, the
+clipped term is constant and its gradient is zero. The OAPL row hints at the opposite problem. Its push
+ignores the ratio only because $\beta_2=10^{-3}$ makes the drift term negligible when the drift is small.
+Nothing tells the loss to stop until the drift is very large, and Section~\ref{sec:diagnosis} returns to
+this.
 
-\subsection{Tasks}
+\section{Initial Experiment (v1) and Failure Diagnosis}
+\label{sec:v1}
 
-\begin{enumerate}
-\item \textbf{Environment.} BM25 search over a local corpus, exact-match reward, action parsing.
-\item \textbf{Pilot.} Measure cost per rollout and the share of mixed-outcome questions.
-\item \textbf{Frozen set and baselines.} Generate the data once; score $\pi_0$ with and without search.
-\item \textbf{Learning-rate check.} Three rates per loss, chosen by a rule fixed in advance.
-\item \textbf{Main runs.} Four losses $\times$ three seeds on identical data.
-\item \textbf{Analysis.} Paired comparisons on the same test questions.
-\end{enumerate}
+\subsection{Setup and Results}
 
-\section{Experimental Results}
-\label{sec:exp}
+Every run uses AdamW, gradient clipping at 1, and 240 updates. The tuning set is scored every 60
+updates, and the checkpoint with the best tuning score is run once on the test set. Each loss has three
+seeds. Before training, I fixed one rule: a difference counts only if it is at least 3 exact-match (EM)
+points and its 95\% interval excludes zero.
 
-\subsection{Setup}
+I first tuned the learning rate with 120-update runs. The best tuning EM was at $5\times10^{-4}$ for
+imitation (41.3), $10^{-4}$ for GRPO (36.3) and GGPO (45.3), and $2\times10^{-5}$ for OAPL (48.0),
+against 34.7 untrained. Every loss also had a higher rate at which it collapsed. All three RL losses broke at
+$5\times10^{-4}$, and OAPL and GGPO ended there at 0.3.
 
-\textbf{Data.} HotpotQA \citep{yang2018hotpotqa}, distractor setting, with yes/no questions removed
-because exact match rewards guessing on them. Training and tuning questions are ``hard''-level
-questions from the training split (3{,}000 and 300); the 1{,}000 test questions come from the
-validation split. The corpus is the 40{,}257 paragraphs that ship with these questions.
-
-\textbf{Model and training.} Qwen3-4B \citep{yang2025qwen3} with rank-16 LoRA on the attention
-projections. AdamW, gradient clipping at 1, 8 groups of 8 rollouts per update, 240 updates. The
-tuning set is scored every 60 updates and the best checkpoint is reported; the test set is scored
-once. Each seed trains on a different 8 of the 16 rollouts per question. All runs used one L40S GPU.
-
-\textbf{Equal tuning.} Every loss gets the same three learning rates ($2\times10^{-5}$, $10^{-4}$,
-$5\times10^{-4}$) for 120 updates. The third was added during the check, for all losses, when both
-baselines were best at the top of a two-rate grid. Any loss still best at the top of the grid then
-gets one further rate, five times higher, so that every loss's best rate is bracketed. The rate with the higher best tuning-set exact match is used; ties go to the lower rate.
-
-\textbf{Hypotheses,} fixed before any training run:
-\textbf{H1} OAPL and GGPO each beat importance-weighted GRPO;
-\textbf{H2} OAPL and GGPO each beat imitation;
-\textbf{H3} every trained arm peaks and then declines.
-A difference counts only if it is at least 3 exact-match points and its paired-bootstrap 95\% interval
-over test questions excludes zero. Anything else is reported as no detectable difference.
-
-\subsection{Pilot}
-
-On 100 training questions with 8 rollouts each, $\pi_0$ reached 33.2 exact match at 0.17 GPU-seconds
-per rollout and averaged 1.41 searches. It was never right on 58 questions, always right on 24, and
-mixed on 18. Because only mixed-outcome questions train the group losses, I raised the training pool
-from a planned 1{,}000 questions to 3{,}000. Many wrong answers were full sentences where a short
-phrase was required, so part of what any loss can learn here is answer format rather than search.
-
-\subsection{Learning-Rate Check}
-
-Table~\ref{tab:lr} gives the best tuning-set exact match (EM) in each 120-update check run. Every
-loss has a rate that works and a higher rate that breaks it. The three RL losses all collapse at
-$5\times10^{-4}$, the rate at which imitation does best. OAPL's best rate is the lowest in the
-table; a follow-up run below it did worse (end of this section).
+I report two 95\% bootstrap intervals for each difference. The first resamples test questions after
+averaging over seeds. The second also resamples the seeds, so it is wider when seeds disagree. Spreads after $\pm$ are
+sample standard deviations over three seeds.
 
 \begin{table}[h]
 \centering
 \begin{tabular}{lcccc}
 \toprule
-Learning rate & $2\times10^{-5}$ & $10^{-4}$ & $5\times10^{-4}$ & $2.5\times10^{-3}$ \\
+Method & EM & F1 & Searches & Gold found (\%) \\
 \midrule
-Imitation & 36.0 & 37.0 & \textbf{41.3} & collapse (10.0) \\
-GRPO      & 35.3 & \textbf{36.3} & collapse (24.3) & -- \\
-OAPL      & \textbf{48.0} & 45.7 & collapse (0.3) & -- \\
-GGPO      & 44.3 & \textbf{45.3} & collapse (0.3) & -- \\
+Untrained, search disabled & 12.4 & 19.0 & 0 & -- \\
+Untrained & 33.7 & 48.5 & 1.40 & 42.7 \\
+Untrained, search-3 prompt & 39.7 & 54.0 & 2.22 & 61.1 \\
+Clipped GRPO & $37.3 \pm 0.8$ & 52.2 & 1.57 & 47.6 \\
+Imitation & $43.8 \pm 0.8$ & 57.8 & 1.69 & 48.4 \\
+OAPL v1 & $44.5 \pm 0.4$ & 58.2 & 2.31 & 63.3 \\
+GGPO v1 & $45.5 \pm 4.6$ & 59.0 & 2.53 & 63.6 \\
 \bottomrule
 \end{tabular}
-\caption{Best tuning EM within 120 updates (untrained: 34.7). Bold marks the rate used. For
-collapsed runs the final tuning EM is shown in brackets.}
-\label{tab:lr}
+
+\vspace{0.4em}
+\begin{tabular}{lccc}
+\toprule
+EM difference & Gap & 95\% CI, questions & 95\% CI, seeds and questions \\
+\midrule
+OAPL $-$ GRPO & $+7.20$ & [$+4.87$, $+9.67$] & [$+4.57$, $+9.83$] \\
+GGPO $-$ GRPO & $+8.17$ & [$+5.90$, $+10.33$] & [$+3.67$, $+13.07$] \\
+Imitation $-$ GRPO & $+6.47$ & [$+4.60$, $+8.33$] & [$+4.07$, $+8.73$] \\
+OAPL $-$ imitation & $+0.73$ & [$-1.33$, $+2.93$] & [$-1.67$, $+3.23$] \\
+GGPO $-$ imitation & $+1.70$ & [$-0.13$, $+3.57$] & [$-2.73$, $+6.93$] \\
+\bottomrule
+\end{tabular}
+\caption{v1 results on 1{,}000 HotpotQA test questions. Searches is the mean per question. Gold found is
+the share of questions for which every gold paragraph was retrieved. The search-3 prompt adds one sentence
+asking the untrained model to search at least three times.}
+\label{tab:v1}
 \end{table}
+
+OAPL and GGPO beat clipped GRPO by 7 to 8 points, but neither beats imitation (Table~\ref{tab:v1}). The
+prompt control is a useful warning. One added sentence lifts the untrained model by 6.0 points, which is
+more than clipped GRPO gains from training.
+
+The averages hide the real problem, shown in the top row of Figure~\ref{fig:stability}. For both OAPL and
+GGPO, 2 of 3 seeds fell below the untrained score. OAPL seed 1 crashed to 6.3 and GGPO seed 1 crashed to
+0.3, where it stayed and searched to the limit on every question. Seed 2 of each dipped to 29.0. The test
+scores in Table~\ref{tab:v1} look healthy only because a tuning set picked the checkpoint.
+
+\subsection{Diagnosis}
+\label{sec:diagnosis}
+
+I audited the frozen rollouts and the saved test outputs without training anything new. Three problems
+stood out.
+
+The first is scale. My episodes are short. A correct rollout has 37.3 model-written tokens on average
+and a wrong one 47.0. The published constants assume much longer math solutions. In
+Equation~\ref{eq:oapl}, the v1 loss reaches its target when $\ell_i=(r_i-V)/\beta_2$. For a group that is
+half correct, this is $+380$ nats for a correct rollout and $-620$ nats for a wrong one. Spread over about 40 tokens,
+that asks for a change of 10 to 15 nats on every token. On a 2{,}000-token math solution the same target is
+a mild 0.2 to 0.3 nats per token. GGPO has the same issue: with $\beta=0.01$ its rewards balance only
+when correct and wrong rollouts are 100 nats apart. So neither loss had an effective brake.
+
+Summing over tokens also ties the size of the push to episode length. Rollouts with 4 searches contain
+117.1 model-written tokens on average, against 35.2 for rollouts with 1 search, and are correct only 6.2\% of
+the time. They dominate the summed losses. I cannot prove that this caused the search loops, but the
+loops are there: the v1 GGPO models used all 4 searches on 36 to 41\% of test questions, against 4.2\% for the
+untrained model.
+
+The second problem is over-compression. OAPL and GGPO learned to answer in 1.8 words on average, down
+from 5.1. That fixes many long-winded answers and breaks others. OAPL answers \emph{Oldham} where the
+untrained model had correctly answered \emph{Oldham County}. Per 1{,}000 test questions, OAPL lost about
+62 that the untrained model had right and GGPO lost about 56.
+
+The third problem is how I sampled groups. To guarantee both outcomes, v1 forced one correct and one
+wrong rollout into every group of 8. Of the 672 mixed questions, 49\% have at most 2 or at least 14
+correct rollouts out of 16, so forcing distorts their true pass rate. When a question has only one
+correct rollout, that same rollout appears in every seed's group, so the seeds were less independent than
+I had assumed.
+
+\section{Corrected Setup (v2) and Main Results}
+\label{sec:v2}
+
+\subsection{What Changed}
+
+The frozen rollouts, model, tuning set and test set are the same as in v1. These things changed. OAPL and
+GGPO use the per-token log-ratio with $\beta_2=0.5$ and $\beta=0.4$ (Equations~\ref{eq:oapl}
+and~\ref{eq:ggpo}). For a half-correct group, OAPL's target becomes $+0.8$ or $-1.2$ nats per token.
+TIS-GRPO, with a cap of 2 and the quadratic penalty, replaces clipped GRPO. Groups are drawn uniformly at
+random and kept only if they contain both outcomes, which leaves 527 to 545 questions per seed. The search
+limit is strict. The learning rate warms up over the first 10\% of updates (5\% for imitation) and then
+follows a cosine decay to a tenth of its peak. The peak is $10^{-4}$ for the three RL losses and $5\times10^{-4}$ for
+imitation. Imitation was still improving at 240 updates in v1, so I doubled its budget to 480. I chose the
+new constants from six 120-update pilot runs on the tuning set.
 
 \subsection{Main Results}
 
-The frozen set has 672 mixed-outcome questions out of 3{,}000 (22.4\%); 1{,}669 were never
-answered correctly and 659 always. Table~\ref{tab:main} gives test results and
-Table~\ref{tab:diff} the paired comparisons.
-
 \begin{table}[h]
 \centering
-\begin{tabular}{lcccc}
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{lccccc}
 \toprule
-Arm & EM & F1 & Searches & Gold found \% \\
+Method & EM & F1 & Searches & Gold found (\%) & EM if gold found \\
 \midrule
-Untrained, search disabled & 12.4 & 19.0 & 0 & -- \\
-Untrained, with search     & 33.7 & 48.5 & 1.40 & 42.7 \\
-GRPO, importance-weighted  & $37.3 \pm 0.8$ & 52.2 & 1.57 & 47.6 \\
-Imitation                  & $43.8 \pm 0.8$ & 57.8 & 1.69 & 48.4 \\
-OAPL                       & $44.5 \pm 0.4$ & 58.2 & 2.31 & 63.3 \\
-GGPO                       & $45.5 \pm 4.6$ & 59.0 & 2.53 & 63.6 \\
+Untrained & 33.6 & 48.5 & 1.39 & 43.2 & 42.8 \\
+TIS-GRPO & $38.97 \pm 0.72$ & $54.14 \pm 0.70$ & 1.67 & $50.60 \pm 0.20$ & $48.35 \pm 0.92$ \\
+Imitation, 480 updates & $43.87 \pm 0.81$ & $57.56 \pm 0.60$ & 1.58 & $48.80 \pm 1.10$ & $56.47 \pm 1.95$ \\
+GGPO v2 & $44.57 \pm 2.76$ & $56.55 \pm 4.22$ & 2.27 & $63.30 \pm 8.68$ & $52.03 \pm 3.64$ \\
+OAPL v2 & $46.37 \pm 1.07$ & $60.24 \pm 1.26$ & 2.09 & $57.97 \pm 4.89$ & $57.14 \pm 1.56$ \\
 \bottomrule
 \end{tabular}
-\caption{Test results on 1{,}000 questions. Trained arms: mean over 3 seeds, $\pm$ sample standard
-deviation for EM. Searches is the mean number per question. Gold found is the share of questions
-for which every gold paragraph was retrieved.}
-\label{tab:main}
-\end{table}
 
-\begin{table}[h]
-\centering
-\begin{tabular}{lccl}
+\vspace{0.4em}
+\begin{tabular}{lccc}
 \toprule
-Comparison & EM gap [95\% interval] & Per seed & Verdict \\
+EM difference & Gap & 95\% CI, questions & 95\% CI, seeds and questions \\
 \midrule
-OAPL $-$ GRPO      & $+7.2$ [$+4.9$, $+9.6$]  & $+8.0$, $+6.5$, $+7.1$  & H1 supported \\
-GGPO $-$ GRPO      & $+8.2$ [$+6.0$, $+10.3$] & $+14.0$, $+4.4$, $+6.1$ & H1 supported \\
-OAPL $-$ imitation & $+0.7$ [$-1.4$, $+2.9$]  & $+1.9$, $+0.7$, $-0.4$  & H2 not supported \\
-GGPO $-$ imitation & $+1.7$ [$-0.2$, $+3.5$]  & $+7.9$, $-1.4$, $-1.4$  & H2 not supported \\
-Imitation $-$ GRPO & $+6.5$ [$+4.6$, $+8.3$]  & $+6.1$, $+5.8$, $+7.5$  & -- \\
+OAPL $-$ imitation & $+2.50$ & [$+1.13$, $+3.93$] & [$+0.43$, $+4.63$] \\
+GGPO $-$ imitation & $+0.70$ & [$-1.07$, $+2.50$] & [$-2.77$, $+3.93$] \\
+OAPL $-$ TIS-GRPO & $+7.40$ & [$+5.57$, $+9.27$] & [$+5.23$, $+9.70$] \\
+GGPO $-$ TIS-GRPO & $+5.60$ & [$+3.50$, $+7.70$] & [$+1.97$, $+8.87$] \\
+Imitation $-$ TIS-GRPO & $+4.90$ & [$+3.13$, $+6.67$] & [$+2.67$, $+7.03$] \\
+OAPL $-$ GGPO & $+1.80$ & [$+0.20$, $+3.40$] & [$-1.40$, $+5.20$] \\
 \bottomrule
 \end{tabular}
-\caption{Paired differences in test EM. Each question's score is averaged over seeds and the
-interval is a bootstrap over questions, so it covers question sampling but not seed variance.}
-\label{tab:diff}
+\caption{v2 results on the same 1{,}000 HotpotQA test questions. EM if gold found is the exact match on
+questions for which every gold paragraph was retrieved.}
+\label{tab:v2}
 \end{table}
 
-\textbf{H1 holds and H2 does not.} OAPL and GGPO beat clipped-importance GRPO by 7 to 8 points on
-every seed. Neither beats imitation: the gaps are under 2 points with intervals that include zero.
-GGPO's first seed scored 50.8 and looked like a clear winner; the next two scored 42.6 and 43.1.
-
-\begin{figure}[h]
+\begin{figure}[t]
 \centering
-\includegraphics[width=\textwidth]{curves.pdf}
-\caption{Tuning-set EM during training, one line per seed. The dashed line is the untrained model.}
-\label{fig:curves}
+\includegraphics[width=\textwidth]{fig_stability.pdf}
+\caption{Tuning-set EM during training for OAPL and GGPO, one line per seed. The dashed line is the
+untrained model: 34.7 in v1 and 34.0 in v2, because v2 enforces the search limit strictly. In v1, 2 of 3
+seeds per loss fell below it, one near zero and one to 29.0. In v2, none of the 6 seeds did.}
+\label{fig:stability}
 \end{figure}
 
-\textbf{H3 does not hold as written.} Under the pre-set rule (final checkpoint at least 2 points
-below the best), imitation declines on 0 of 3 seeds, GRPO on 0, OAPL on 1 and GGPO on 2.
-Figure~\ref{fig:curves} shows what happens instead. Imitation and GRPO change slowly and never
-fall below the untrained model. OAPL and GGPO reach their best within 60 to 120 updates and then
-break abruptly: OAPL dropped to 6.3 and 29.0 on two seeds before recovering, and one GGPO seed
-fell to 0.3 and stayed there, with the agent searching until the limit on every question. Their
-test scores in Table~\ref{tab:main} therefore depend on choosing a checkpoint with a tuning set.
+The loss matters. OAPL beats TIS-GRPO by 7.4 points and GGPO beats it by 5.6, and both intervals exclude
+zero even when seeds are resampled (Table~\ref{tab:v2}). TIS-GRPO, at 39.0, does no better than the untrained
+model with the search-3 prompt from v1 (39.7).
 
-\textbf{Where the gains come from.} All trained arms shorten their answers (5.1 words untrained;
-4.5 GRPO, 2.9 imitation, 1.8 OAPL and GGPO). Shorter answers are not the main effect: of the test
-questions a trained arm fixed, about 20\% had an untrained answer that already overlapped the gold
-answer (F1 $\geq 0.5$) and about half had no overlap at all. OAPL and GGPO issue roughly one more
-search per question than the untrained model and retrieve every gold paragraph for 63\% of
-questions, against 48\% for imitation. They also break more questions the untrained model had
-right (62 and 56 per 1{,}000, against 40 for imitation and 16 for GRPO), which is why better
-retrieval does not turn into a higher score than imitation's.
+The comparison with imitation is closer. OAPL is ahead by 2.5 points with half the updates, and both
+intervals exclude zero. That is still short of the 3-point bar I set before v1, so I read it as a
+small advantage and not a clear win. GGPO is not separable from imitation. Doubling
+imitation's budget made no visible difference: it scored 43.8 in v1 and 43.9 here, and its best checkpoints
+came at updates 180, 180 and 300.
 
-\textbf{Leakage check.} The three question sets share no question IDs or question text. Removing
-the 93 test questions whose answer also appears as a training answer changes each arm's seed-0
-gain over the untrained model by at most 0.3 points.
+Training is also calmer. No OAPL, GGPO or TIS-GRPO checkpoint fell below the untrained score
+(Figure~\ref{fig:stability}, bottom row). One imitation seed dipped to 32.0 at update 60 and recovered. GGPO still
+swings: seed 2 went from 48.3 to 38.3 between updates 60 and 120, and seed 1 never rose above 39.7.
 
-\textbf{Two controls.} (a) Adding one sentence to the untrained model's prompt, asking it to
-search at least three times, raises test EM from 33.7 to 39.7 ($+6.0$ [$+3.8$, $+8.3$]) and the
-gold-found share from 42.7\% to 61.1\%, with no training. A prompt therefore reproduces most of
-the retrieval improvement of OAPL and GGPO and beats trained GRPO. Imitation, OAPL and GGPO remain
-4.1, 4.8 and 5.8 points above it, with intervals clear of zero. (b) OAPL at $4\times10^{-6}$ peaked
-at 38.7 tuning EM and fell to 20.3 by update 120, so its best rate is bracketed at
-$2\times10^{-5}$ and a smaller step does not remove its instability.
+The broken answers help explain why OAPL improved and GGPO did not. OAPL now breaks 26.7 previously correct
+answers per 1{,}000 questions, down from about 62 and level with imitation's 27.7. Its answers average 2.44
+words. GGPO still breaks 54.0 and averages 1.80 words. On seeds 0 and 1, 24 of 55 and 43 of 68 of those breaks
+are empty answers. GGPO finds the most evidence of any method, 63.3\%, but often fails to turn it into an
+answer. Its models also drifted furthest: by the last update, wrong rollouts sat 77 to 122 nats below
+$\pi_0$, against 16 to 36 for OAPL.
 
-\section{Conclusion and Future Work}
+\section{Extensions: Data Budget, Warm Start and Transfer}
+\label{sec:ext}
 
-On frozen rollouts from a 4B search agent, the choice of RL loss matters a great deal: OAPL and
-GGPO gain about 11 EM points over the untrained model where clipped-importance GRPO gains under 4.
-But plain imitation of the correct rollouts gains 10, ties both stale-data losses within noise,
-and is the only method that trained without a collapse on any seed. For a practitioner with a
-small budget and no fresh rollouts, imitation is the safe default; OAPL and GGPO learn a more
-search-heavy policy faster, but need a tuning set and early stopping to be usable, and most of
-their extra retrieval can be had from a one-sentence prompt.
+\subsection{More Data for Imitation, and Imitation Followed by OAPL}
 
-\textbf{Limitations.} One model, one dataset, three seeds that share the same frozen data. Adapters
-stand in for full fine-tuning and the reference model is never refreshed, so results may not
-transfer to the papers' settings. My GRPO uses PPO-style clipping; GGPO's authors report a
-truncated-weight variant that does better, so H1 may be against a weak baseline. Imitation was still improving at 240 updates. The learning-rate grid was extended twice
-during the check, using tuning results only. The corpus is small and built around the questions,
-and the model has probably seen HotpotQA in pretraining.
+Imitation needs only correct rollouts, so it does not have to skip the 659 questions the model always got
+right. I trained it on all 1{,}331 questions with at least one correct rollout, again for 480 updates. I
+also tested the obvious combination: start from each trained imitation model and run 120 updates of OAPL
+at $5\times10^{-5}$. The reference stays $\pi_0$, because $\pi_0$ wrote the rollouts.
 
-\textbf{Future work.} A refresh sweep (regenerate rollouts every $k$ updates) would show how much
-freshness each loss needs before its collapses stop. A second direction follows from the
-breakdown: combine imitation's stability with the RL losses' retrieval gains, for example by
-warm-starting OAPL from an imitation checkpoint.
+\begin{table}[h]
+\centering
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{lccccc}
+\toprule
+Method & EM & F1 & Searches & Gold found (\%) & EM if gold found \\
+\midrule
+Imitation, 480 updates & $43.87 \pm 0.81$ & $57.56 \pm 0.60$ & 1.58 & $48.80 \pm 1.10$ & $56.47 \pm 1.95$ \\
+Imitation (all) & $43.10 \pm 0.17$ & $56.28 \pm 0.44$ & 1.49 & $46.90 \pm 1.21$ & $57.51 \pm 1.06$ \\
+OAPL v2 & $46.37 \pm 1.07$ & $60.24 \pm 1.26$ & 2.09 & $57.97 \pm 4.89$ & $57.14 \pm 1.56$ \\
+Imitation$\rightarrow$OAPL & $47.00 \pm 1.31$ & $60.25 \pm 1.96$ & 1.84 & $55.53 \pm 1.33$ & $57.91 \pm 1.75$ \\
+\bottomrule
+\end{tabular}
+
+\vspace{0.4em}
+\begin{tabular}{lccc}
+\toprule
+EM difference & Gap & 95\% CI, questions & 95\% CI, seeds and questions \\
+\midrule
+Imitation (all) $-$ imitation & $-0.77$ & [$-1.97$, $+0.53$] & [$-2.43$, $+1.03$] \\
+Imitation (all) $-$ OAPL & $-3.27$ & [$-4.87$, $-1.67$] & [$-5.33$, $-1.17$] \\
+Imitation$\rightarrow$OAPL $-$ imitation & $+3.13$ & [$+1.83$, $+4.43$] & [$+1.03$, $+5.37$] \\
+Imitation$\rightarrow$OAPL $-$ OAPL & $+0.63$ & [$-0.70$, $+1.93$] & [$-1.60$, $+2.93$] \\
+\bottomrule
+\end{tabular}
+\caption{Extensions on the HotpotQA test set. The first and third rows repeat Table~\ref{tab:v2}.
+Imitation (all) trains on every question with at least one correct rollout.}
+\label{tab:ext}
+\end{table}
+
+More questions did not help imitation (Table~\ref{tab:ext}). It scored 0.8 points lower, within noise. One
+possible reason is that the extra 659 questions are already easy for the model, so they teach little
+about searching further. The trained model does search slightly less (1.49 against 1.58), but I did not
+test this explanation.
+
+The warm start gave the best HotpotQA score in the project, 47.0. It beats imitation by 3.1 points. This is
+the only gain over imitation in the report that passes the 3-point rule I set in advance. It improved on its
+own starting model on all three seeds, with 1.84 searches per question and 57.9 EM when the evidence was
+found. It is not separable from OAPL alone. It also used more updates in total, 600 against 480 for imitation
+and 240 for OAPL.
+
+\subsection{Zero-Shot Transfer to 2WikiMultiHopQA}
+
+All results so far come from one dataset. I took the untrained model and the 12 trained v2 models and
+ran them, unchanged, on 1{,}000 questions from the validation split of 2WikiMultiHopQA
+\citep{ho2020constructing}, again without yes/no questions. The corpus is the 5{,}855 paragraphs that ship
+with those questions.
+
+\begin{table}[h]
+\centering
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{lccccc}
+\toprule
+Method & EM & F1 & Searches & Gold found (\%) & EM if gold found \\
+\midrule
+Untrained & 19.2 & 35.6 & 1.96 & 59.7 & 23.1 \\
+TIS-GRPO & $25.40 \pm 0.95$ & $41.31 \pm 0.16$ & 2.36 & $71.50 \pm 0.85$ & $29.13 \pm 0.99$ \\
+GGPO v2 & $32.87 \pm 9.02$ & $38.50 \pm 10.19$ & 3.06 & $81.60 \pm 2.91$ & $37.79 \pm 9.81$ \\
+OAPL v2 & $37.40 \pm 1.37$ & $47.40 \pm 1.01$ & 2.71 & $78.97 \pm 0.55$ & $42.89 \pm 1.06$ \\
+Imitation, 480 updates & $39.07 \pm 0.55$ & $48.95 \pm 0.86$ & 2.36 & $73.30 \pm 0.26$ & $45.75 \pm 1.01$ \\
+\bottomrule
+\end{tabular}
+
+\vspace{0.4em}
+\begin{tabular}{lccc}
+\toprule
+EM difference & Gap & 95\% CI, questions & 95\% CI, seeds and questions \\
+\midrule
+OAPL $-$ imitation & $-1.67$ & [$-3.30$, $+0.03$] & [$-4.13$, $+0.77$] \\
+OAPL $-$ TIS-GRPO & $+12.00$ & [$+9.77$, $+14.23$] & [$+9.20$, $+14.97$] \\
+GGPO $-$ imitation & $-6.20$ & [$-8.07$, $-4.27$] & [$-15.47$, $+1.33$] \\
+\bottomrule
+\end{tabular}
+\caption{Zero-shot results on 1{,}000 2WikiMultiHopQA questions. No model was trained or tuned on this
+dataset.}
+\label{tab:ood}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{fig_tradeoff.pdf}
+\caption{Finding evidence against using it. Points are means over three seeds and bars are $\pm1$ sample
+standard deviation; the untrained model is a single run and has no bars. The two panels use different axis
+scales. Orange is imitation, blue is an RL loss, green is OAPL started from imitation, and grey is
+untrained. Imitation (all) trains on all 1{,}331 questions with at least one correct rollout.}
+\label{fig:tradeoff}
+\end{figure}
+
+This is where I was surprised a second time. Imitation doubles the untrained score, from 19.2 to 39.1, on questions
+unlike those it was trained on, and its three seeds agree to within about a point (Table~\ref{tab:ood}). OAPL's HotpotQA
+advantage is gone. It scores 1.7 points lower than imitation, and both intervals just include zero, so
+I can say only that OAPL shows no advantage here. Both are far ahead of TIS-GRPO. GGPO is unreliable: its seeds score 35.6, 22.8 and 40.2, and seed 1 returned
+an empty answer on 62.5\% of questions.
+
+Figure~\ref{fig:tradeoff} splits the score into two parts. On both datasets OAPL and GGPO sit to
+the right of imitation: they search more and find more evidence. On HotpotQA, OAPL does this without losing accuracy on the
+evidence it finds. On 2WikiMultiHopQA it finds the evidence more often than imitation (79.0\% against
+73.3\%) but uses it less well (42.9 against 45.7).
+
+\section{Conclusion and Limitations}
+
+On frozen rollouts from a 4B search agent, the choice of RL loss matters a great deal. OAPL beats
+TIS-GRPO by 7.4 points on HotpotQA and by 12.0 on 2WikiMultiHopQA. The setup matters too.
+With published values set on long math solutions, 2 of 3 OAPL and GGPO seeds fell below the untrained score.
+With length normalisation and rescaled constants, none did.
+
+For someone with a small budget and no fresh rollouts, I would start with imitation. It is simple, it
+transfers, and it needs no reference model. If the target distribution is the training distribution, a short OAPL phase on
+top of imitation gave the best score here, 47.0. I would not use GGPO without refreshing its reference, because its
+results varied too much between seeds.
+
+Several limits apply. The biggest is that v2 was designed after I had looked at v1's test outputs, and it is
+scored on the same 1{,}000 HotpotQA questions. The new constants were picked on the tuning set only, but the reuse
+could still flatter v2. The 2WikiMultiHopQA questions were not used for any decision. I also changed
+several things at once between v1 and v2, so I cannot say how much each change contributed to the stability. There
+is one model, trained only through attention LoRA adapters, and three seeds that share one set of rollouts. The
+rollouts are never regenerated and the reference is never refreshed, which the OAPL and GGPO papers both
+do. The 2WikiMultiHopQA corpus is about a seventh the size of the HotpotQA one, so evidence is easier to find
+and the retrieval numbers are not comparable across the two datasets. I did not evaluate the warm-started models
+on 2WikiMultiHopQA, so I do not know whether they keep imitation's transfer. The base model has probably seen
+both datasets' source articles in pretraining.
+
+The next experiment I would run is a refresh sweep: regenerate the rollouts every $k$ updates and
+measure how much freshness each loss needs. The second is to test the warm-started models on 2WikiMultiHopQA.
+
+Code, configurations and result files are public.\footnote{\url{https://github.com/abi2024/stale-rl-search}.
+The \texttt{main} branch holds the corrected code, the v2 and extension results, and this report. The v1 code is
+at commit \texttt{d7555b7}.}
 
 \bibliographystyle{plain}
 \bibliography{references}

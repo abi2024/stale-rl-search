@@ -3,82 +3,105 @@
 **Question.** When a search agent can only learn from a *frozen* set of its own old attempts,
 does the choice of RL loss matter, and does any RL loss beat imitating the correct attempts?
 
-Four learners see exactly the same attempts and differ only in the loss:
-
-| Arm | Loss | Source |
-|---|---|---|
-| `imit` | imitate the attempts that got the right answer | baseline |
-| `grpo` | GRPO with clipped importance weights | baseline |
-| `oapl` | OAPL squared-error loss | arXiv 2602.19362 |
-| `ggpo` | GGPO log-mean-exp loss | arXiv 2610.20814 |
-
-**Setup.** Qwen3-4B (`Qwen/Qwen3-4B-Instruct-2507`) with rank-16 LoRA. HotpotQA hard questions with
-yes/no answers removed. BM25 search over 40,257 pooled paragraphs, up to 4 searches per question,
-reward = exact match. 3,000 training, 300 tuning and 1,000 test questions. The untrained model
-wrote 16 attempts per training question once (48,000 rollouts); 672 questions had both right and
-wrong attempts and are the training set.
+**Short answer.** Yes, the loss matters a lot. The best RL loss (OAPL) beats imitation by a little on the
+dataset it was trained on, and shows no advantage on a new one. Imitation followed by a short OAPL phase
+gives the best in-domain score. The write-up is [`report/report.pdf`](report/report.pdf).
 
 ## Results
 
-Test set, 1,000 questions, three seeds per trained arm:
+The experiment ran twice. In **v1**, OAPL and GGPO tied imitation, and 2 of 3 seeds of each fell below the
+untrained score during training. An audit found that their published constants did not suit episodes of about
+40 model-written tokens. **v2** corrects this and reuses the same frozen attempts, model and test questions.
 
-| Arm | Exact match | F1 | Searches per question | All gold paragraphs found |
+### v2, HotpotQA test set (1,000 questions, 3 seeds, mean ± sample SD)
+
+| Method | Exact match | F1 | Searches | All gold evidence found |
 |---|---|---|---|---|
-| Untrained, search disabled | 12.4 | 19.0 | 0 | n/a |
-| Untrained | 33.7 | 48.5 | 1.40 | 42.7% |
-| GRPO | 37.3 ± 0.8 | 52.2 | 1.57 | 47.6% |
-| Imitation | 43.8 ± 0.8 | 57.8 | 1.69 | 48.4% |
-| OAPL | 44.5 ± 0.4 | 58.2 | 2.31 | 63.3% |
-| GGPO | 45.5 ± 4.6 | 59.0 | 2.53 | 63.6% |
+| Untrained | 33.6 | 48.5 | 1.39 | 43.2% |
+| TIS-GRPO | 38.97 ± 0.72 | 54.14 ± 0.70 | 1.67 | 50.6% |
+| Imitation, all 1,331 positive questions | 43.10 ± 0.17 | 56.28 ± 0.44 | 1.49 | 46.9% |
+| Imitation, 480 updates | 43.87 ± 0.81 | 57.56 ± 0.60 | 1.58 | 48.8% |
+| GGPO | 44.57 ± 2.76 | 56.55 ± 4.22 | 2.27 | 63.3% |
+| OAPL | 46.37 ± 1.07 | 60.24 ± 1.26 | 2.09 | 58.0% |
+| **Imitation, then OAPL** | **47.00 ± 1.31** | **60.25 ± 1.96** | 1.84 | 55.5% |
 
-Seed-averaged paired differences (bootstrap over test questions, 95% interval):
+### Zero-shot on 2WikiMultiHopQA (1,000 questions, no further training)
 
-| Comparison | Gap | Verdict |
-|---|---|---|
-| OAPL - GRPO | +7.2 [+4.9, +9.6] | OAPL better |
-| GGPO - GRPO | +8.2 [+6.0, +10.3] | GGPO better |
-| OAPL - imitation | +0.7 [-1.4, +2.9] | no detectable difference |
-| GGPO - imitation | +1.7 [-0.2, +3.5] | no detectable difference |
+| Method | Exact match | F1 | Searches | All gold evidence found |
+|---|---|---|---|---|
+| Untrained | 19.2 | 35.6 | 1.96 | 59.7% |
+| TIS-GRPO | 25.40 ± 0.95 | 41.31 ± 0.16 | 2.36 | 71.5% |
+| GGPO | 32.87 ± 9.02 | 38.50 ± 10.19 | 3.06 | 81.6% |
+| OAPL | 37.40 ± 1.37 | 47.40 ± 1.01 | 2.71 | 79.0% |
+| **Imitation, 480 updates** | **39.07 ± 0.55** | **48.95 ± 0.86** | 2.36 | 73.3% |
 
-- OAPL and GGPO beat clipped GRPO on every seed. Neither beats plain imitation.
-- Imitation and GRPO train smoothly. OAPL and GGPO peak within 60 to 120 updates and then break
-  down abruptly on some seeds (lowest tuning scores 6.3 and 0.3), so their test scores depend on
-  choosing a checkpoint with a tuning set. See `report/curves.pdf`.
-- GGPO's first seed scored 50.8; the next two scored 42.6 and 43.1.
-- Control: the untrained model told in its prompt to search at least three times scores 39.7
-  with no training, so prompting explains about 6 points and not the rest.
+### Key comparisons (exact match, 95% bootstrap intervals)
 
-Full numbers are in `results/main_runs.json`; the write-up is `report/report.pdf`.
+| Comparison | Gap | Resampling questions | Resampling seeds and questions |
+|---|---|---|---|
+| OAPL - TIS-GRPO | +7.40 | [+5.57, +9.27] | [+5.23, +9.70] |
+| OAPL - imitation | +2.50 | [+1.13, +3.93] | [+0.43, +4.63] |
+| GGPO - imitation | +0.70 | [-1.07, +2.50] | [-2.77, +3.93] |
+| Imitation then OAPL - imitation | +3.13 | [+1.83, +4.43] | [+1.03, +5.37] |
+| Imitation then OAPL - OAPL | +0.63 | [-0.70, +1.93] | [-1.60, +2.93] |
+| OAPL - imitation, 2Wiki | -1.67 | [-3.30, +0.03] | [-4.13, +0.77] |
+
+A difference had to be at least 3 points, with an interval excluding zero, to count as a win. That rule was set
+before v1. Only imitation followed by OAPL passes it against imitation.
+
+- **Stability.** No OAPL, GGPO or TIS-GRPO checkpoint fell below the untrained score in v2
+  (`report/fig_stability.pdf`). One imitation seed dipped to 32.0 at update 60 and recovered.
+- **GGPO is unreliable.** Its 2Wiki seeds score 35.6, 22.8 and 40.2, and the worst one left 62.5% of answers empty.
+- **Prompting is a strong control.** Telling the untrained model to search at least three times scored 39.7 in
+  v1, about the same as TIS-GRPO.
+
+All tables: [`results/V2_RESULTS_DOSSIER.md`](results/V2_RESULTS_DOSSIER.md). v1 numbers:
+[`results/main_runs.json`](results/main_runs.json). Audit: [`results/v1_audit_diagnostics.txt`](results/v1_audit_diagnostics.txt).
 
 ## Known weaknesses
 
-- The GRPO baseline uses PPO-style clipping; a truncated-weight variant may be stronger.
-- Imitation was still improving at 240 updates.
-- One model, one dataset; the three seeds share the same frozen data, tuning set and test set.
-- The learning-rate grid was extended twice during the check, using tuning results only.
-- The corpus is small and built around the questions; the model has probably seen HotpotQA.
+- v2 was designed after looking at v1's test outputs and is scored on the same HotpotQA questions.
+- Several things changed at once between v1 and v2, so the effect of each one is unknown.
+- One 4B model, attention-only LoRA, and three seeds that share one frozen set of attempts.
+- Attempts are never regenerated and the reference model is never refreshed.
+- The 2Wiki corpus is about a seventh the size of the HotpotQA one, so retrieval is easier there.
+- The imitation-then-OAPL models were not tested on 2Wiki.
+
+## Setup
+
+`Qwen/Qwen3-4B-Instruct-2507` in bfloat16 with rank-16 LoRA (alpha 32) on the attention projections. HotpotQA
+without yes/no questions: 3,000 training, 300 tuning and 1,000 test questions. BM25 top 3 over 40,257
+paragraphs, 80 words each, up to 4 searches. The reward is exact match. The untrained model wrote 16
+attempts per training question once (48,000 in total). 672 questions had both right and wrong attempts.
+
+| `--arm` | Loss | Source |
+|---|---|---|
+| `imit` | imitate the attempts that got the right answer | baseline |
+| `grpo` | GRPO with clipped importance weights (v1) | baseline |
+| `tis_grpo` | GRPO with truncated importance weights and a quadratic KL penalty (v2) | baseline |
+| `oapl` | squared-error loss on the log-ratio | arXiv 2602.19362 |
+| `ggpo` | log-mean-exp minus mean of KL-adjusted rewards | arXiv 2610.20814 |
+
+What changed in v2: per-token log-ratios (`--length_norm`) with `--beta2 0.5` for OAPL and `--beta 0.4` for GGPO,
+TIS-GRPO in place of clipped GRPO, uniform group sampling, a strict search limit, a cosine learning rate with
+warm-up, and 480 updates for imitation.
 
 ## How the code works
 
     sars/textnorm.py  answer normalisation, exact match, F1
     sars/env.py       the environment: BM25 search, action parsing, reward
-    sars/agent.py     the prompt and batched multi-turn rollouts
-    sars/losses.py    the four losses, each a function of one group of rollouts
+    sars/agent.py     the prompt and batched multi-turn attempts
+    sars/losses.py    the five losses, each a function of one group of attempts
     sars/trainer.py   group building, the update step, evaluation, checkpoint selection
     sars/modeling.py  model loading and LoRA
 
-- **Agent and environment are separate.** The environment owns the corpus, the search index and
-  the gold answers. The agent sees only the question and the search results.
-- **Only model-written tokens are trained on.** Each rollout records which token spans the model
-  wrote (queries and the answer). Search results are context, never targets.
-- **A training example is a group**: 8 rollouts of one question with at least one right and one
-  wrong. Each seed draws a different 8 of the 16 stored rollouts.
-- **The update is done in two passes** to fit in memory: a no-gradient pass computes the loss and
-  its gradient with respect to each token's log-probability; a second pass backpropagates that
-  through the model in micro-batches. A test checks this equals the direct gradient.
-- **Old-model probabilities** are recomputed by the trainer with the LoRA adapter switched off.
-- **Checkpoints** are scored on the tuning set every 60 updates; the best one is scored once on
-  the test set.
+- **Only model-written tokens are trained on.** Search results are context, never targets.
+- **A training example is a group** of up to 8 attempts at one question.
+- **The update runs in two passes** to save memory. The first computes the loss and its gradient with respect
+  to each token's log-probability. The second backpropagates that through the model in small batches. A test
+  checks this against the direct gradient.
+- **Reference probabilities** always come from the untrained model, including in warm-started runs.
+- **Checkpoints** are scored on the tuning set every 60 updates. The best one is scored on the test set.
 
 ## Reproduce
 
@@ -86,49 +109,37 @@ Laptop check, no GPU and no downloads (about 1 minute):
 
     pip install -r requirements.txt
     python -m pytest tests -q
+    bash scripts/smoke_v2.sh               # 2 updates of every loss on a tiny random model
 
-On a GPU with at least 48 GB (the runs used one RunPod L40S):
+Data, on a GPU with at least 48 GB. The original attempts came from the v1 code, so pass `--legacy_limit`:
 
-    export HF_HOME=/workspace/hf
-    bash scripts/run_stage.sh setup        # install, tests, build data (3,000 training questions)
-    bash scripts/run_stage.sh frozen       # 48,000 rollouts, then both baselines
-    bash scripts/run_stage.sh lrcheck      # 2e-5, 1e-4, 5e-4 for every arm, 120 updates each
-    bash scripts/run_stage.sh main         # seed 0 at the picked rates
-    bash scripts/run_stage.sh seed1
-    bash scripts/run_stage.sh seed2
-    python scripts/summarize_seeds.py      # tables above
-    python scripts/decompose.py            # where each arm's gain comes from
-    python scripts/plot_curves.py          # report/curves.pdf from results/main_runs.json
+    python scripts/prep_data.py --n_train 3000
+    python scripts/gen_rollouts.py --split train --n_per_q 16 --legacy_limit --out rollouts/part0.jsonl
+    python scripts/prep_2wiki.py
 
-`bash scripts/run_chain.sh frozen lrcheck main seed1 seed2` runs stages back to back and stops the
-pod at the end. `python scripts/status.py` prints every stage and finished run.
+v2 (these ran on 80 GB A100s; the scripts fall back to smaller batches if memory runs out, and **stop the RunPod
+pod they run on when finished**):
 
-Learning rates are picked by a rule fixed in advance (`scripts/pick_lr.py`): the rate with the
-higher best tuning-set exact match, and on a tie the lower rate. The grid started as 2e-5 and
-1e-4. 5e-4 was added for every arm when both baselines were best at the top, and imitation then
-got 2.5e-3 because it was still best at the top. Picked rates: imitation 5e-4, GRPO 1e-4,
-OAPL 2e-5, GGPO 1e-4.
+    bash scripts/pod/v2_main_chain.sh A    # untrained + OAPL;  B = GGPO, C = TIS-GRPO, D = imitation
+    bash scripts/pod/v2_ext_chain.sh E1    # 2Wiki evaluations + one all-positive imitation seed
+    bash scripts/pod/v2_ext_chain.sh E23   # two GPUs: imitation then OAPL, and the other two seeds
 
-`scripts/pod/README.md` records exactly what ran on the pod, in what order, and at which commit.
+Tables, figures and report, on CPU from the files in `results/`:
+
+    python scripts/summarize_v2.py
+    python scripts/summarize_ext.py B C    # A also needs data/test.jsonl
+    python scripts/make_v2_figures.py
+    bash scripts/build_report.sh           # needs LaTeX; edit report/report.tex.in, not report.tex
+
+**To rerun v1, check out commit `d7555b7`.** Several defaults changed in v2, so the v1 scripts on this branch
+(`run_stage.sh`, `run_chain.sh`) would not reproduce v1. `scripts/pod/README.md` records what ran in v1.
+
+Trained adapters are not in the repository.
 
 ## Measured cost
 
-| Stage | L40S time |
+| Stage | Time |
 |---|---|
-| Frozen set (0.16 s per rollout) and baselines | 2 h 13 min |
-| Learning-rate check, 13 runs of 120 updates | about 7 h |
-| Main runs, 12 runs of 240 updates | 13 h |
-| Total | about 22.7 h, about $25 at $1.10 per hour |
-
-Training takes about 13 s per update (8 groups of 8 rollouts).
-
-## Follow-up controls (Dec 21)
-
-| Control | Result |
-|---|---|
-| Untrained, told to search at least twice | test EM 36.7, 1.81 searches, gold found 53.7% |
-| Untrained, told to search at least three times | test EM 39.7 (+6.0 [+3.8, +8.3]), 2.22 searches, gold found 61.1% |
-| OAPL at 4e-6 (120 updates) | tuning EM 34.7, 38.7, 20.3: worse than 2e-5 and still unstable |
-
-A one-sentence prompt recovers most of the retrieval gain of OAPL and GGPO; imitation, OAPL and
-GGPO are still 4 to 6 points above it. OAPL's best rate is bracketed at 2e-5.
+| v1: attempts, learning-rate check, 12 runs | about 22.7 h on an L40S, about $25 |
+| v2: one 240-update run | about 63 min of training on an A100 80 GB |
+| v2: one 480-update imitation run | about 119 min of training on an A100 80 GB |

@@ -1,0 +1,85 @@
+{
+ "config": {
+  "arm": "oapl",
+  "rollouts": "rollouts/part0.jsonl",
+  "model": "Qwen/Qwen3-4B-Instruct-2507",
+  "data": "data",
+  "lr": 5e-05,
+  "seed": 0,
+  "m": 8,
+  "updates": 120,
+  "groups_per_update": 8,
+  "ckpt_every": 60,
+  "n_tune": 300,
+  "n_test": 0,
+  "lora_r": 16,
+  "lora_targets": "q_proj,k_proj,v_proj,o_proj",
+  "max_len": 2048,
+  "micro": 2,
+  "eval_batch": 64,
+  "group_sampling": "uniform",
+  "beta": null,
+  "beta1": null,
+  "beta2": 0.2,
+  "length_norm": true,
+  "tis_cap": null,
+  "clip_high": null,
+  "kl_coef": null,
+  "lr_schedule": "cosine",
+  "warmup_frac": 0.1,
+  "passage_words": 80,
+  "max_new_tokens": 64,
+  "strict_limit": true,
+  "init_adapter": "",
+  "out": "runs_v2/pilot/oapl_ln_b02_lr5e5",
+  "loss_kwargs": {
+   "beta2": 0.2,
+   "length_norm": true
+  },
+  "git_commit": "a31bacc"
+ },
+ "n_groups": 545,
+ "curve": [
+  {
+   "n": 300,
+   "em": 34.0,
+   "f1": 49.765736379864926,
+   "searches_per_q": 1.4733333333333334,
+   "zero_search_share": 1.3333333333333333,
+   "gold_found_share": 44.333333333333336,
+   "update": 0,
+   "minutes": 1.1894838174184164
+  },
+  {
+   "n": 300,
+   "em": 39.333333333333336,
+   "f1": 53.324450013923695,
+   "searches_per_q": 2.3366666666666664,
+   "zero_search_share": 0.0,
+   "gold_found_share": 61.666666666666664,
+   "update": 60,
+   "minutes": 17.99547869761785
+  },
+  {
+   "n": 300,
+   "em": 43.333333333333336,
+   "f1": 57.41386800334169,
+   "searches_per_q": 2.1166666666666667,
+   "zero_search_share": 0.0,
+   "gold_found_share": 59.666666666666664,
+   "update": 120,
+   "minutes": 32.273950274785356
+  }
+ ],
+ "best_tune": {
+  "n": 300,
+  "em": 43.333333333333336,
+  "f1": 57.41386800334169,
+  "searches_per_q": 2.1166666666666667,
+  "zero_search_share": 0.0,
+  "gold_found_share": 59.666666666666664,
+  "update": 120,
+  "minutes": 32.273950274785356
+ },
+ "train_minutes": 32.288347975413004
+}

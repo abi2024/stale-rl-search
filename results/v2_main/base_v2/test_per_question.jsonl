@@ -1,0 +1,1000 @@
+{"qid": "5a8f122955429918e830d17f", "em": 0.0, "f1": 0.0, "n_search": 4, "answer": "", "gold_found": 0, "agent_tokens": 102}
+{"qid": "5a8d09a955429941ae14df71", "em": 1.0, "f1": 1.0, "n_search": 1, "answer": "Household Words", "gold_found": 0, "agent_tokens": 38}
+{"qid": "5a7be294554299294a54ab44", "em": 0.0, "f1": 0.0, "n_search": 1, "answer": "There is no information in the provided text about Bill McCollum taking a leadership role in a Senate trial or the date it began.", "gold_found": 0, "agent_tokens": 48}
+{"qid": "5a79258a55429974737f79a8", "em": 1.0, "f1": 1.0, "n_search": 2, "answer": "1,200,000 oilbbl/d", "gold_found": 1, "agent_tokens": 50}
+{"qid": "5ab4bea15542990594ba9cae", "em": 1.0, "f1": 1.0, "n_search": 1, "answer": "Dublin", "gold_found": 1, "agent_tokens": 36}
+{"qid": "5a88a1475542997e5c09a646", "em": 1.0, "f1": 1.0, "n_search": 2, "answer": "Salvia", "gold_found": 1, "agent_tokens": 35}
+{"qid": "5a7f660555429969796c1a2e", "em": 1.0, "f1": 1.0, "n_search": 1, "answer": "Devon Bostick", "gold_found": 0, "agent_tokens": 38}
+{"qid": "5ae356045542990afbd1e10d", "em": 0.0, "f1": 0.2666666666666667, "n_search": 1, "answer": "Pago Pago", "gold_found": 0, "agent_tokens": 33}
+{"qid": "5a7d9d2b5542997cc2c47464", "em": 0.0, "f1": 0.46153846153846156, "n_search": 1, "answer": "University of Melbourne Conservatorium", "gold_found": 0, "agent_tokens": 21}
+{"qid": "5a721d5a55429971e9dc9283", "em": 0.0, "f1": 0.4444444444444445, "n_search": 1, "answer": "Ballarat Bitter", "gold_found": 0, "agent_tokens": 38}
+{"qid": "5a90b2175542990a984936ae", "em": 0.0, "f1": 0.6666666666666666, "n_search": 1, "answer": "Mariaan de Swardt is South African.", "gold_found": 1, "agent_tokens": 41}
+{"qid": "5ae077735542993d6555eb6d", "em": 0.0, "f1": 0.0, "n_search": 2, "answer": "Rusalka", "gold_found": 1, "agent_tokens": 59}
+{"qid": "5a8209845542990a1d231f1f", "em": 0.0, "f1": 0.6666666666666666, "n_search": 2, "answer": "Peabody Ducks", "gold_found": 1, "agent_tokens": 48}
+{"qid": "5a8f0a01554299458435d539", "em": 1.0, "f1": 1.0, "n_search": 1, "answer": "Indianapolis", "gold_found": 1, "agent_tokens": 24}
+{"qid": "5a7294b65542991f9a20c509", "em": 0.0, "f1": 0.0, "n_search": 3, "answer": "There is no known horror film adaptation starring Melanie Griffith's daughter as of now.", "gold_found": 0, "agent_tokens": 66}
+{"qid": "5a7b8f5e554299294a54a9f6", "em": 1.0, "f1": 1.0, "n_search": 1, "answer": "1,864", "gold_found": 1, "agent_tokens": 62}
+{"qid": "5ab4355555429942dd415ee3", "em": 0.0, "f1": 0.6, "n_search": 1, "answer": "Arthur Schnitzler's 1926 novella \"Traumnovelle\" (\"Dream Story\")", "gold_found": 0, "agent_tokens": 46}
+{"qid": "5a78abbc554299148911f90c", "em": 0.0, "f1": 0.4, "n_search": 1, "answer": "Forbes", "gold_found": 0, "agent_tokens": 35}
+{"qid": "5ab2771e554299340b5254d8", "em": 0.0, "f1": 0.0, "n_search": 1, "answer": "Said Fazal Akbar served as Governor of Kunar Province until 2006.", "gold_found": 0, "agent_tokens": 48}
+{"qid": "5a734ca85542994cef4bc51b", "em": 1.0, "f1": 1.0, "n_search": 1, "answer": "Tile-based board game", "gold_found": 1, "agent_tokens": 28}
+{"qid": "5abbf8be554299114383a0c1", "em": 0.0, "f1": 0.0, "n_search": 2, "answer": "3", "gold_found": 1, "agent_tokens": 43}
+{"qid": "5ae554ce55429960a22e02b7", "em": 0.0, "f1": 0.0, "n_search": 1, "answer": "Paulina Rubio", "gold_found": 0, "agent_tokens": 30}
+{"qid": "5a813e1b55429903bc27b958", "em": 1.0, "f1": 1.0, "n_search": 1, "answer": "Paper", "gold_found": 0, "agent_tokens": 23}
+{"qid": "5a7c67c15542990527d55498", "em": 0.0, "f1": 0.0, "n_search": 1, "answer": "Bradgate", "gold_found": 0, "agent_tokens": 32}
+{"qid": "5a85a3005542991dd0999e72", "em": 1.0, "f1": 1.0, "n_search": 1, "answer": "World War II", "gold_found": 0, "agent_tokens": 31}
+{"qid": "5a824e0b554299676cceb254", "em": 0.0, "f1": 0.0, "n_search": 1, "answer": "Winnipeg, Manitoba", "gold_found": 1, "agent_tokens": 27}
+{"qid": "5ae547f85542990ba0bbb254", "em": 0.0, "f1": 0.0, "n_search": 2, "answer": "Ringo Starr", "gold_found": 0, "agent_tokens": 60}
+{"qid": "5ab7f2d05542993667794064", "em": 0.0, "f1": 0.0, "n_search": 1, "answer": "complete heterochromia", "gold_found": 0, "agent_tokens": 32}
+{"qid": "5a7271525542997f827839d0", "em": 0.0, "f1": 0.4, "n_search": 1, "answer": "Red, white, and blue", "gold_found": 0, "agent_tokens": 35}
+{"qid": "5a8347d65542996488c2e3f6", "em": 0.0, "f1": 0.0, "n_search": 4, "answer": "Brad Holman", "gold_found": 0, "agent_tokens": 118}
+{"qid": "5ac0aa595542992a796ded5a", "em": 1.0, "f1": 1.0, "n_search": 2, "answer": "Ariel Ram\u00edrez", "gold_found": 1, "agent_tokens": 40}
+{"qid": "5a71474b5542994082a3e74f", "em": 1.0, "f1": 1.0, "n_search": 1, "answer": "The Sleaford and North Hykeham by-election", "gold_found": 1, "agent_tokens": 52}
+{"qid": "5a7cff5755429907fabef09d", "em": 0.0, "f1": 0.28571428571428575, "n_search": 1, "answer": "John of Gaunt", "gold_found": 0, "agent_tokens": 26}
+{"qid": "5ae7a8d35542994a481bbdbb", "em": 0.0, "f1": 0.28571428571428575, "n_search": 2, "answer": "International Imitation Hemingway Competition", "gold_found": 0, "agent_tokens": 60}
+{"qid": "5a8eb51655429917b4a5bdb5", "em": 0.0, "f1": 0.6666666666666666, "n_search": 1, "answer": "Graffiti art", "gold_found": 0, "agent_tokens": 27}
+{"qid": "5a7b23d355429931da12c9f1", "em": 0.0, "f1": 0.0, "n_search": 2, "answer": "", "gold_found": 0, "agent_tokens": 38}
+{"qid": "5a80b3a9554299485f5986cc", "em": 1.0, "f1": 1.0, "n_search": 1, "answer": "Fairfax County", "gold_found": 0, "agent_tokens": 25}
+{"qid": "5a82efe355429966c78a6aa1", "em": 0.0, "f1": 0.3333333333333333, "n_search": 2, "answer": "Eagle Ridge Mall", "gold_found": 1, "agent_tokens": 43}
+{"qid": "5ac24a035542992f1f2b3832", "em": 0.0, "f1": 0.0, "n_search": 4, "answer": "Roger Waters", "gold_found": 0, "agent_tokens": 122}
+{"qid": "5ae1500655429920d52343cc", "em": 0.0, "f1": 0.6666666666666666, "n_search": 1, "answer": "Melville, NY", "gold_found": 1, "agent_tokens": 25}
+{"qid": "5a86296a55429960ec39b631", "em": 0.0, "f1": 0.6666666666666666, "n_search": 1, "answer": "Teamsters leader Jimmy Hoffa", "gold_found": 0, "agent_tokens": 44}
+{"qid": "5ae034bd55429925eb1afc2a", "em": 0.0, "f1": 0.0, "n_search": 1, "answer": "Gavin Newsom", "gold_found": 0, "agent_tokens": 29}
+{"qid": "5a85597c5542997175ce1fba", "em": 1.0, "f1": 1.0, "n_search": 1, "answer": "Canadian", "gold_found": 0, "agent_tokens": 28}
+{"qid": "5a8fdd9c55429916514e73de", "em": 1.0, "f1": 1.0, "n_search": 1, "answer": "2006", "gold_found": 1, "agent_tokens": 41}
+{"qid": "5ae686535542996d980e7bdc", "em": 1.0, "f1": 1.0, "n_search": 2, "answer": "Ringo Starr", "gold_found": 1, "agent_tokens": 38}
+{"qid": "5ab28b12554299449642c8ee", "em": 0.0, "f1": 0.6666666666666666, "n_search": 1, "answer": "Northumbrian dialect", "gold_found": 0, "agent_tokens": 32}
+{"qid": "5a81d92f554299676cceb0f9", "em": 0.0, "f1": 0.07692307692307693, "n_search": 1, "answer": "The 17th Street Canal is located in New Orleans, Louisiana, and the Beaver and Erie Canal is located in Pennsylvania, running from the Ohio River to Lake Erie.", "gold_found": 1, "agent_tokens": 59}
+{"qid": "5a90692f5542990a98493625", "em": 1.0, "f1": 1.0, "n_search": 1, "answer": "Suicide Kings", "gold_found": 1, "agent_tokens": 29}
+{"qid": "5a875b2a5542993e715abf0f", "em": 0.0, "f1": 0.0, "n_search": 4, "answer": "The Wharf (Holdings) Limited", "gold_found": 0, "agent_tokens": 90}
+{"qid": "5a84f5865542991dd0999e30", "em": 1.0, "f1": 1.0, "n_search": 2, "answer": "County Louth", "gold_found": 1, "agent_tokens": 43}
+{"qid": "5a8e0b7f5542995085b373ae", "em": 0.0, "f1": 0.0, "n_search": 1, "answer": "1809", "gold_found": 0, "agent_tokens": 29}
+{"qid": "5a75357c5542996c70cfaeab", "em": 0.0, "f1": 0.17391304347826084, "n_search": 1, "answer": "Bobby Keys was born first. He was born on December 18, 1943, while Joe Cocker was born on March 17, 1944.", "gold_found": 0, "agent_tokens": 60}
+{"qid": "5ae5d82f554299546bf82f9a", "em": 0.0, "f1": 0.0, "n_search": 1, "answer": "2", "gold_found": 0, "agent_tokens": 26}
+{"qid": "5ae0ba15554299603e41844d", "em": 1.0, "f1": 1.0, "n_search": 1, "answer": "Manglietia", "gold_found": 0, "agent_tokens": 35}
+{"qid": "5ae7ed9555429952e35ea9e6", "em": 0.0, "f1": 0.15384615384615385, "n_search": 1, "answer": "After the given name, typically following a first name in Italian naming conventions.", "gold_found": 0, "agent_tokens": 34}
+{"qid": "5ab96c93554299743d22eb63", "em": 0.0, "f1": 0.1111111111111111, "n_search": 1, "answer": "Ezhou has the larger population according to the 2010 census, with 1,048,668 residents compared to Dujiangyan's 600,000 in 2003.", "gold_found": 1, "agent_tokens": 70}
+{"qid": "5ab95dd8554299743d22eb13", "em": 0.0, "f1": 0.3076923076923077, "n_search": 1, "answer": "The film \"The Strongest Man in the World\" was released in 1975, while \"Candleshoe\" was released in 1981. Therefore, \"The Strongest Man in the World\" came first.", "gold_found": 0, "agent_tokens": 74}
+{"qid": "5aded1595542995ec70e8f29", "em": 0.0, "f1": 0.8571428571428571, "n_search": 1, "answer": "14 December 1980", "gold_found": 0, "agent_tokens": 29}
+{"qid": "5ac0b6b15542996f0d89cc1e", "em": 1.0, "f1": 1.0, "n_search": 1, "answer": "Ogier the Dane", "gold_found": 1, "agent_tokens": 38}
+{"qid": "5adbf43655429947ff173864", "em": 1.0, "f1": 1.0, "n_search": 1, "answer": "Point coloration", "gold_found": 1, "agent_tokens": 30}
+{"qid": "5a7350d55542994cef4bc535", "em": 0.0, "f1": 0.25, "n_search": 2, "answer": "James and the Giant Peach used more styles of animation and filming than Tangled, as it combined stop-motion animation with live action, while Tangled used only 3D computer animation.", "gold_found": 1, "agent_tokens": 70}
+{"qid": "5ab5cdb85542997d4ad1f1e0", "em": 1.0, "f1": 1.0, "n_search": 1, "answer": "Frank Sinatra", "gold_found": 0, "agent_tokens": 37}
+{"qid": "5ac199955542994ab5c67d8c", "em": 0.0, "f1": 0.5, "n_search": 3, "answer": "Harper's Magazine", "gold_found": 0, "agent_tokens": 79}
+{"qid": "5ab6ff3a5542991d3222372a", "em": 1.0, "f1": 1.0, "n_search": 1, "answer": "Berea College", "gold_found": 0, "agent_tokens": 36}
+{"qid": "5a84c0765542991dd0999dd9", "em": 0.0, "f1": 0.0, "n_search": 1, "answer": "Martha Wainwright", "gold_found": 0, "agent_tokens": 32}
+{"qid": "5ab9d6ef5542994dbf01985b", "em": 0.0, "f1": 0.0, "n_search": 2, "answer": "United States", "gold_found": 1, "agent_tokens": 42}
+{"qid": "5a86ed6155429960ec39b6d9", "em": 0.0, "f1": 0.0, "n_search": 4, "answer": "1987", "gold_found": 0, "agent_tokens": 109}
+{"qid": "5a7b443c5542992d025e67ce", "em": 0.0, "f1": 0.0, "n_search": 2, "answer": "Beno\u00eet Jutras", "gold_found": 0, "agent_tokens": 78}
+{"qid": "5a79f6ca554299029c4b5f90", "em": 1.0, "f1": 1.0, "n_search": 1, "answer": "Aqua", "gold_found": 0, "agent_tokens": 26}
+{"qid": "5add7b0c5542992200553b39", "em": 0.0, "f1": 0.8, "n_search": 1, "answer": "Mark Helfrich", "gold_found": 1, "agent_tokens": 42}
+{"qid": "5ab7ccf455429928e1fe3910", "em": 1.0, "f1": 1.0, "n_search": 2, "answer": "5,042", "gold_found": 1, "agent_tokens": 48}
+{"qid": "5ae61351554299546bf83066", "em": 0.0, "f1": 0.0, "n_search": 1, "answer": "1983", "gold_found": 0, "agent_tokens": 32}
+{"qid": "5a90629855429916514e749e", "em": 0.0, "f1": 0.0, "n_search": 1, "answer": "One risk to Norway's financial reserve is market volatility affecting the value of its oil and gas revenues, which are the primary source of the reserve.", "gold_found": 0, "agent_tokens": 50}
+{"qid": "5a79093955429974737f794b", "em": 0.0, "f1": 0.0, "n_search": 2, "answer": "Ann-Marie MacDonald", "gold_found": 1, "agent_tokens": 85}
+{"qid": "5ae7936d5542997ec27276a7", "em": 0.0, "f1": 0.0, "n_search": 3, "answer": "5", "gold_found": 1, "agent_tokens": 75}
+{"qid": "5ac4f2235542996feb3fe995", "em": 0.0, "f1": 0.0, "n_search": 1, "answer": "Liesl", "gold_found": 1, "agent_tokens": 31}
+{"qid": "5a85f5115542991dd0999ed9", "em": 0.0, "f1": 0.33333333333333337, "n_search": 2, "answer": "Motor ships named Kronprins Harald, after Harald V of Norway", "gold_found": 1, "agent_tokens": 64}
+{"qid": "5ac1d4ad5542994d76dccef7", "em": 1.0, "f1": 1.0, "n_search": 1, "answer": "Figaro", "gold_found": 1, "agent_tokens": 40}
+{"qid": "5a78f8e555429970f5fffe01", "em": 0.0, "f1": 0.3333333333333333, "n_search": 1, "answer": "10 metre platform", "gold_found": 0, "agent_tokens": 32}
+{"qid": "5ab30f9a554299233954fef2", "em": 1.0, "f1": 1.0, "n_search": 2, "answer": "Daniel Radcliffe", "gold_found": 1, "agent_tokens": 43}
+{"qid": "5ab6973f554299110f219a25", "em": 0.0, "f1": 0.4, "n_search": 1, "answer": "Security Management", "gold_found": 0, "agent_tokens": 27}
+{"qid": "5a8838635542997e5c09a5a9", "em": 0.0, "f1": 0.0, "n_search": 1, "answer": "April 28, 2002", "gold_found": 0, "agent_tokens": 41}
+{"qid": "5ab960d6554299743d22eb21", "em": 0.0, "f1": 0.0, "n_search": 1, "answer": "Thomas Francis Murphy did not have a role in a 2008 comedy film.", "gold_found": 0, "agent_tokens": 39}
+{"qid": "5a75d00a5542992db94736d1", "em": 0.0, "f1": 0.0, "n_search": 2, "answer": "Zimbabwe", "gold_found": 1, "agent_tokens": 55}
+{"qid": "5ab8eabb5542991b5579f03d", "em": 0.0, "f1": 0.0, "n_search": 2, "answer": "Campbell Soup Company", "gold_found": 0, "agent_tokens": 60}
+{"qid": "5a80cddd554299260e20a169", "em": 1.0, "f1": 1.0, "n_search": 1, "answer": "Stephen King", "gold_found": 0, "agent_tokens": 31}
+{"qid": "5ac173295542994ab5c67d45", "em": 0.0, "f1": 0.6666666666666666, "n_search": 1, "answer": "Director", "gold_found": 0, "agent_tokens": 31}
+{"qid": "5ab5c6e55542997d4ad1f1db", "em": 1.0, "f1": 1.0, "n_search": 1, "answer": "Nan Britton", "gold_found": 1, "agent_tokens": 42}
+{"qid": "5a8849ac5542996e4f308932", "em": 1.0, "f1": 1.0, "n_search": 1, "answer": "Furniture", "gold_found": 0, "agent_tokens": 25}
+{"qid": "5a860d09554299211dda2a53", "em": 1.0, "f1": 1.0, "n_search": 1, "answer": "1000 Elm Street", "gold_found": 1, "agent_tokens": 44}
+{"qid": "5adca8375542990d50227cd4", "em": 0.0, "f1": 0.0, "n_search": 2, "answer": "2010", "gold_found": 0, "agent_tokens": 43}
+{"qid": "5a7b24fe55429931da12c9f7", "em": 1.0, "f1": 1.0, "n_search": 1, "answer": "German Spitz", "gold_found": 0, "agent_tokens": 30}
+{"qid": "5ae1f48d554299234fd0436b", "em": 1.0, "f1": 1.0, "n_search": 1, "answer": "House of Borromeo", "gold_found": 1, "agent_tokens": 36}
+{"qid": "5a7e1bae55429965cec5ea6f", "em": 0.0, "f1": 0.0, "n_search": 1, "answer": "Samhain Publishing", "gold_found": 0, "agent_tokens": 29}
+{"qid": "5ae608c15542992663a4f246", "em": 1.0, "f1": 1.0, "n_search": 1, "answer": "The New Yorker", "gold_found": 1, "agent_tokens": 27}
+{"qid": "5a760faa5542994ccc9186a8", "em": 1.0, "f1": 1.0, "n_search": 1, "answer": "Love Streams", "gold_found": 0, "agent_tokens": 23}
+{"qid": "5ab42d6055429942dd415eb0", "em": 1.0, "f1": 1.0, "n_search": 1, "answer": "Mike Holmgren", "gold_found": 0, "agent_tokens": 31}
+{"qid": "5ae56fb85542993aec5ec1a9", "em": 0.0, "f1": 0.8, "n_search": 1, "answer": "Delphine Software", "gold_found": 1, "agent_tokens": 31}
+{"qid": "5a8d5f16554299585d9e37c5", "em": 1.0, "f1": 1.0, "n_search": 1, "answer": "Lev Yashin", "gold_found": 1, "agent_tokens": 34}
+{"qid": "5a76f22055429972597f13fa", "em": 0.0, "f1": 0.05882352941176471, "n_search": 1, "answer": "Neither Christopher Amott nor Johnny Edwards held a position in common in their bands. Christopher Amott was a guitarist and vocalist, while Johnny Edwards was a singer. There is no shared position listed in the provided information.", "gold_found": 1, "agent_tokens": 69}
+{"qid": "5abd0553554299700f9d7963", "em": 0.0, "f1": 0.6666666666666666, "n_search": 1, "answer": "Marks & Spencer", "gold_found": 1, "agent_tokens": 29}
+{"qid": "5adc02905542994650320c50", "em": 0.0, "f1": 0.4, "n_search": 1, "answer": "King George III", "gold_found": 0, "agent_tokens": 23}
+{"qid": "5ac23ff0554299636651994d", "em": 1.0, "f1": 1.0, "n_search": 1, "answer": "2000", "gold_found": 0, "agent_tokens": 30}
+{"qid": "5ae7739c5542997b22f6a775", "em": 0.0, "f1": 0.4444444444444445, "n_search": 1, "answer": "Anna Freud was rigorous about Morita therapy.", "gold_found": 0, "agent_tokens": 33}
+{"qid": "5ae1925a554299492dc91b48", "em": 0.0, "f1": 0.4, "n_search": 2, "answer": "Lady Charlotte Elliot", "gold_found": 1, "agent_tokens": 60}
+{"qid": "5a77d2d25542992a6e59dfe2", "em": 1.0, "f1": 1.0, "n_search": 1, "answer": "Lonely", "gold_found": 1, "agent_tokens": 28}
+{"qid": "5ae666d35542991bbc9760cc", "em": 0.0, "f1": 0.6666666666666666, "n_search": 2, "answer": "95", "gold_found": 1, "agent_tokens": 45}
+{"qid": "5ab2909a5542993be8fa994f", "em": 0.0, "f1": 0.6666666666666666, "n_search": 1, "answer": "clay", "gold_found": 1, "agent_tokens": 31}
+{"qid": "5a7344e95542991f9a20c6ce", "em": 0.0, "f1": 0.0, "n_search": 2, "answer": "For What It's Worth", "gold_found": 0, "agent_tokens": 77}
+{"qid": "5a7b60605542995eb53be931", "em": 0.0, "f1": 0.0, "n_search": 2, "answer": "2003", "gold_found": 1, "agent_tokens": 37}
+{"qid": "5a81549055429938b6142338", "em": 0.0, "f1": 0.6666666666666666, "n_search": 1, "answer": "public house", "gold_found": 1, "agent_tokens": 27}
+{"qid": "5a733c925542991f9a20c6b7", "em": 0.0, "f1": 0.0, "n_search": 1, "answer": "children's books", "gold_found": 0, "agent_tokens": 26}
+{"qid": "5ae178a155429901ffe4ae92", "em": 0.0, "f1": 0.0, "n_search": 3, "answer": "Moon Embracing the Sun", "gold_found": 0, "agent_tokens": 132}
+{"qid": "5a72a0be5542992359bc3143", "em": 1.0, "f1": 1.0, "n_search": 1, "answer": "Oedipus Rex", "gold_found": 0, "agent_tokens": 29}
+{"qid": "5a8b04df55429950cd6afc49", "em": 0.0, "f1": 0.0, "n_search": 1, "answer": "Ziggy's", "gold_found": 0, "agent_tokens": 33}
+{"qid": "5a724a2b5542990c210a40bc", "em": 0.0, "f1": 0.5, "n_search": 1, "answer": "University of Oklahoma Sooners", "gold_found": 0, "agent_tokens": 26}
+{"qid": "5a737fff554299623ed4abb9", "em": 1.0, "f1": 1.0, "n_search": 1, "answer": "Scotiabank Saddledome", "gold_found": 1, "agent_tokens": 37}
+{"qid": "5ae254565542992decbdccbb", "em": 1.0, "f1": 1.0, "n_search": 2, "answer": "1959", "gold_found": 1, "agent_tokens": 39}
+{"qid": "5abee69c5542993fe9a41d8b", "em": 0.0, "f1": 0.7499999999999999, "n_search": 1, "answer": "West Bromwich Albion", "gold_found": 0, "agent_tokens": 32}
+{"qid": "5ae141a65542997b2ef7d18a", "em": 0.0, "f1": 0.0, "n_search": 1, "answer": "Wing Chun", "gold_found": 0, "agent_tokens": 24}
+{"qid": "5a76fda05542994aec3b71b0", "em": 0.0, "f1": 0.0, "n_search": 1, "answer": "Both Martin Flavin and Peter Benchley were authors.", "gold_found": 1, "agent_tokens": 35}
+{"qid": "5a7dbc175542995ed0d1666b", "em": 0.0, "f1": 0.8, "n_search": 1, "answer": "Anatoly Lunacharsky", "gold_found": 1, "agent_tokens": 38}
+{"qid": "5a7c988755429935c91b524d", "em": 0.0, "f1": 0.0, "n_search": 1, "answer": "A Journal of the Plague Year", "gold_found": 0, "agent_tokens": 41}
+{"qid": "5a7d052255429909bec768fd", "em": 0.0, "f1": 0.0, "n_search": 1, "answer": "There is no world's oldest shopping mall near Piazza San Fedele.", "gold_found": 0, "agent_tokens": 37}
+{"qid": "5ae45b6b55429970de88d943", "em": 1.0, "f1": 1.0, "n_search": 1, "answer": "Elijah Wood", "gold_found": 0, "agent_tokens": 27}
+{"qid": "5ab2b7c1554299166977406a", "em": 1.0, "f1": 1.0, "n_search": 1, "answer": "John M. Dowd", "gold_found": 0, "agent_tokens": 33}
+{"qid": "5a8ac38855429970aeb70300", "em": 1.0, "f1": 1.0, "n_search": 1, "answer": "1620", "gold_found": 0, "agent_tokens": 22}
+{"qid": "5a7716ee55429937353601cc", "em": 0.0, "f1": 0.28571428571428575, "n_search": 1, "answer": "Chezley Sullenberger", "gold_found": 1, "agent_tokens": 25}
+{"qid": "5a8ec4875542995a26add508", "em": 0.0, "f1": 0.5, "n_search": 1, "answer": "Montana", "gold_found": 0, "agent_tokens": 24}
+{"qid": "5ab3c48755429969a97a81b8", "em": 1.0, "f1": 1.0, "n_search": 1, "answer": "Argentine cuisine", "gold_found": 0, "agent_tokens": 35}
+{"qid": "5a8f08c2554299458435d531", "em": 1.0, "f1": 1.0, "n_search": 1, "answer": "Clara Petacci", "gold_found": 1, "agent_tokens": 39}
+{"qid": "5a77dbaf5542997042120b5b", "em": 0.0, "f1": 0.0, "n_search": 2, "answer": "progressive rock", "gold_found": 1, "agent_tokens": 40}
+{"qid": "5a8d0e305542994ba4e3dbbe", "em": 0.0, "f1": 0.0, "n_search": 1, "answer": "Port Jefferson", "gold_found": 0, "agent_tokens": 28}
+{"qid": "5ab78edc5542995dae37e95c", "em": 0.0, "f1": 0.6, "n_search": 1, "answer": "Olathe East High School in Kansas", "gold_found": 0, "agent_tokens": 31}
+{"qid": "5a825f2155429954d2e2eb1b", "em": 0.0, "f1": 0.0, "n_search": 1, "answer": "Chuck Schumer", "gold_found": 0, "agent_tokens": 26}
+{"qid": "5ae509f655429908b63264ef", "em": 1.0, "f1": 1.0, "n_search": 2, "answer": "Championship and NBA Finals Most Valuable Player Award", "gold_found": 1, "agent_tokens": 53}
+{"qid": "5ae37ca55542992f92d822d5", "em": 0.0, "f1": 0.0, "n_search": 1, "answer": "Las Vegas", "gold_found": 0, "agent_tokens": 23}
+{"qid": "5a8a09565542992d82986e66", "em": 0.0, "f1": 0.5, "n_search": 2, "answer": "Sunyani", "gold_found": 1, "agent_tokens": 55}
+{"qid": "5adfed45554299603e4183c5", "em": 0.0, "f1": 0.0, "n_search": 1, "answer": "Both Sidney Lumet and Albert Ward were film directors and screenwriters.", "gold_found": 0, "agent_tokens": 37}
+{"qid": "5ac313a0554299741d48a1b0", "em": 0.0, "f1": 0.0, "n_search": 2, "answer": "Capgemini", "gold_found": 0, "agent_tokens": 35}
+{"qid": "5ae364285542991a06ce99b3", "em": 1.0, "f1": 1.0, "n_search": 1, "answer": "Brazilian Jiu-Jitsu", "gold_found": 1, "agent_tokens": 33}
+{"qid": "5ab5f75e554299637185c64b", "em": 0.0, "f1": 0.0, "n_search": 1, "answer": "Neapolitan pizza", "gold_found": 1, "agent_tokens": 35}
+{"qid": "5a81418455429903bc27b95f", "em": 1.0, "f1": 1.0, "n_search": 2, "answer": "Barbara Bush", "gold_found": 1, "agent_tokens": 41}
+{"qid": "5ab44ab25542991779162c58", "em": 0.0, "f1": 0.2, "n_search": 1, "answer": "Both Camel Up and Outrage! are board games.", "gold_found": 0, "agent_tokens": 31}
+{"qid": "5ae552bb55429908b63265d9", "em": 0.0, "f1": 0.0, "n_search": 1, "answer": "1995", "gold_found": 0, "agent_tokens": 32}
+{"qid": "5ac02c6b554299294b218f38", "em": 0.0, "f1": 0.4, "n_search": 1, "answer": "Andr\u00e9 3000", "gold_found": 1, "agent_tokens": 34}
+{"qid": "5abd83775542993062266cb7", "em": 1.0, "f1": 1.0, "n_search": 1, "answer": "The Snowman", "gold_found": 0, "agent_tokens": 39}
+{"qid": "5a871e265542991e771816d1", "em": 1.0, "f1": 1.0, "n_search": 2, "answer": "Jack Kilby", "gold_found": 0, "agent_tokens": 81}
+{"qid": "5a8d8abf5542994ba4e3dca1", "em": 1.0, "f1": 1.0, "n_search": 1, "answer": "Andy Cohen", "gold_found": 0, "agent_tokens": 37}
+{"qid": "5adf62d05542992d7e9f932d", "em": 0.0, "f1": 0.0, "n_search": 0, "answer": "Michael Steele is not known for any number-one single.", "gold_found": 0, "agent_tokens": 16}
+{"qid": "5ab3acc5554299233954ff7e", "em": 0.0, "f1": 0.6666666666666666, "n_search": 1, "answer": "the 1990 \"French & Saunders\" sketch", "gold_found": 1, "agent_tokens": 46}
+{"qid": "5ae7ad385542993210983ef0", "em": 0.0, "f1": 0.6666666666666666, "n_search": 1, "answer": "Steve Gaines", "gold_found": 1, "agent_tokens": 45}
+{"qid": "5ae4cf975542990ba0bbb151", "em": 0.0, "f1": 0.0, "n_search": 1, "answer": "Batman", "gold_found": 0, "agent_tokens": 27}
+{"qid": "5a7f732d5542992e7d278d02", "em": 0.0, "f1": 0.0, "n_search": 2, "answer": "", "gold_found": 1, "agent_tokens": 28}
+{"qid": "5a762f4755429976ec32bd44", "em": 0.0, "f1": 0.0, "n_search": 4, "answer": "", "gold_found": 0, "agent_tokens": 70}
+{"qid": "5adcfc135542990d50227d87", "em": 0.0, "f1": 0.8, "n_search": 1, "answer": "His Magic Band", "gold_found": 0, "agent_tokens": 22}
+{"qid": "5ae5621655429908b63265fc", "em": 0.0, "f1": 0.0, "n_search": 1, "answer": "Rappers", "gold_found": 1, "agent_tokens": 24}
+{"qid": "5a7c54eb554299683c1c62e8", "em": 1.0, "f1": 1.0, "n_search": 1, "answer": "Heather Langenkamp", "gold_found": 0, "agent_tokens": 45}
+{"qid": "5a7b68a75542997c3ec97153", "em": 0.0, "f1": 0.6666666666666666, "n_search": 2, "answer": "9 vertical feet", "gold_found": 1, "agent_tokens": 50}
+{"qid": "5a865cac55429960ec39b675", "em": 0.0, "f1": 0.125, "n_search": 1, "answer": "Euryanthe was performed first, on 25 October 1823, while Tha\u00efs premiered on 16 March 1894.", "gold_found": 1, "agent_tokens": 61}
+{"qid": "5a778ce55542995d831811c0", "em": 0.0, "f1": 0.0, "n_search": 1, "answer": "Kalamazoo, Michigan", "gold_found": 0, "agent_tokens": 27}
+{"qid": "5ae5e62455429929b0807a07", "em": 1.0, "f1": 1.0, "n_search": 1, "answer": "Italian", "gold_found": 0, "agent_tokens": 21}
+{"qid": "5ae20e265542994d89d5b325", "em": 1.0, "f1": 1.0, "n_search": 1, "answer": "James G. Kiernan", "gold_found": 0, "agent_tokens": 40}
+{"qid": "5add43335542995b365faae1", "em": 0.0, "f1": 0.0, "n_search": 2, "answer": "There is no specific term mentioned in the provided information to disparage rivals in the North-west Derby.", "gold_found": 0, "agent_tokens": 72}
+{"qid": "5a89a02955429946c8d6e975", "em": 0.0, "f1": 0.23529411764705882, "n_search": 1, "answer": "Voice of Iraq was released first, in 2004, while The Climb was released in 2007.", "gold_found": 1, "agent_tokens": 48}
+{"qid": "5a7db62d5542997cc2c4747c", "em": 1.0, "f1": 1.0, "n_search": 2, "answer": "Baden-W\u00fcrttemberg", "gold_found": 0, "agent_tokens": 43}
+{"qid": "5a90984f55429933b8a20578", "em": 0.0, "f1": 0.0, "n_search": 1, "answer": "0", "gold_found": 0, "agent_tokens": 24}
+{"qid": "5ae414d855429970de88d8ec", "em": 1.0, "f1": 1.0, "n_search": 2, "answer": "1903", "gold_found": 1, "agent_tokens": 47}
+{"qid": "5a7c43c65542990527d5547e", "em": 0.0, "f1": 0.4444444444444445, "n_search": 1, "answer": "Gustavo Kuerten is older than Mary Pierce.", "gold_found": 0, "agent_tokens": 33}
+{"qid": "5a8f1adc554299458435d577", "em": 0.0, "f1": 0.0, "n_search": 1, "answer": "Pendleton Ward", "gold_found": 0, "agent_tokens": 32}
+{"qid": "5ae60426554299546bf83019", "em": 0.0, "f1": 0.0, "n_search": 1, "answer": "COPS (animated TV series)", "gold_found": 0, "agent_tokens": 29}
+{"qid": "5a74fd6d5542993748c8977d", "em": 0.0, "f1": 0.0, "n_search": 1, "answer": "Monday", "gold_found": 1, "agent_tokens": 36}
+{"qid": "5a7f296f55429934daa2fd10", "em": 1.0, "f1": 1.0, "n_search": 2, "answer": "1974", "gold_found": 1, "agent_tokens": 35}
+{"qid": "5ae13b085542997b2ef7d146", "em": 0.0, "f1": 0.0, "n_search": 2, "answer": "The Combs\u2013Hehl Bridge encloses an area of over 1,000 acres.", "gold_found": 0, "agent_tokens": 58}
+{"qid": "5ab42b24554299753aec5a43", "em": 0.0, "f1": 0.0, "n_search": 1, "answer": "1919", "gold_found": 0, "agent_tokens": 38}
+{"qid": "5ab43b755542991779162c21", "em": 0.0, "f1": 0.0, "n_search": 3, "answer": "Eimsb\u00fctteler TV", "gold_found": 0, "agent_tokens": 82}
+{"qid": "5ab9535a5542996be202047e", "em": 0.0, "f1": 0.0, "n_search": 1, "answer": "10", "gold_found": 1, "agent_tokens": 36}
+{"qid": "5adbfbd555429947ff173893", "em": 0.0, "f1": 0.8, "n_search": 1, "answer": "Kelly Osbourne", "gold_found": 0, "agent_tokens": 26}
+{"qid": "5a772c395542993735360207", "em": 0.0, "f1": 0.4615384615384615, "n_search": 1, "answer": "Baghdad was known as the \"City of Peace\" during the Abbasid Caliphate.", "gold_found": 0, "agent_tokens": 43}
+{"qid": "5ae788fa55429952e35ea964", "em": 0.0, "f1": 0.0, "n_search": 1, "answer": "Harmonica-driven jam band sound", "gold_found": 0, "agent_tokens": 36}
+{"qid": "5ab6d04c554299710c8d1f70", "em": 0.0, "f1": 0.25, "n_search": 1, "answer": "Lardizabalaceae", "gold_found": 1, "agent_tokens": 35}
+{"qid": "5a7f5da85542992097ad2f3e", "em": 0.0, "f1": 0.8, "n_search": 1, "answer": "Yubin and Yeeun", "gold_found": 0, "agent_tokens": 45}
+{"qid": "5adca5a45542994d58a2f692", "em": 1.0, "f1": 1.0, "n_search": 1, "answer": "Mary Magdalene", "gold_found": 1, "agent_tokens": 28}
+{"qid": "5a82fcbd55429954d2e2ebe8", "em": 1.0, "f1": 1.0, "n_search": 1, "answer": "Maria Szraiber", "gold_found": 1, "agent_tokens": 36}
+{"qid": "5a81fa59554299676cceb1b0", "em": 1.0, "f1": 1.0, "n_search": 1, "answer": "Actor", "gold_found": 0, "agent_tokens": 20}
+{"qid": "5a7912f655429974737f796c", "em": 0.0, "f1": 0.0, "n_search": 3, "answer": "", "gold_found": 1, "agent_tokens": 61}
+{"qid": "5a7ef6b35542994959419a94", "em": 0.0, "f1": 0.0, "n_search": 1, "answer": "Bologna", "gold_found": 0, "agent_tokens": 20}
+{"qid": "5a7cdc54554299683c1c63a5", "em": 1.0, "f1": 1.0, "n_search": 1, "answer": "The Vanishing", "gold_found": 0, "agent_tokens": 32}
+{"qid": "5a8e03375542995a26add458", "em": 1.0, "f1": 1.0, "n_search": 1, "answer": "1858", "gold_found": 0, "agent_tokens": 28}
+{"qid": "5ae2136d5542997283cd23b6", "em": 1.0, "f1": 1.0, "n_search": 1, "answer": "Daqing", "gold_found": 1, "agent_tokens": 37}
+{"qid": "5a8c9641554299585d9e36f5", "em": 0.0, "f1": 0.0, "n_search": 2, "answer": "Season 3", "gold_found": 1, "agent_tokens": 49}
+{"qid": "5a734bb65542994cef4bc50f", "em": 0.0, "f1": 0.4, "n_search": 1, "answer": "Vince Guaraldi", "gold_found": 0, "agent_tokens": 33}
+{"qid": "5a8f2fed55429918e830d1c7", "em": 1.0, "f1": 1.0, "n_search": 3, "answer": "Rock and roll", "gold_found": 0, "agent_tokens": 52}
+{"qid": "5ab596d95542992aa134a371", "em": 0.0, "f1": 0.09523809523809523, "n_search": 1, "answer": "Sanming is in western Fujian province, China, while Jiutai District is in Jilin province, China. They are in different provinces.", "gold_found": 1, "agent_tokens": 50}
+{"qid": "5a8b50475542997f31a41cd4", "em": 1.0, "f1": 1.0, "n_search": 1, "answer": "World Wushu Tournament", "gold_found": 1, "agent_tokens": 39}
+{"qid": "5abe9c1a5542993f32c2a183", "em": 1.0, "f1": 1.0, "n_search": 1, "answer": "Robert FitzRoy", "gold_found": 0, "agent_tokens": 32}
+{"qid": "5a75639255429916b01642f7", "em": 0.0, "f1": 0.15384615384615385, "n_search": 2, "answer": "Ben Keaton played the role of a priest in the British film East Is East.", "gold_found": 1, "agent_tokens": 66}
+{"qid": "5ab4774d5542991751b4d781", "em": 0.0, "f1": 0.19999999999999998, "n_search": 1, "answer": "Brag", "gold_found": 1, "agent_tokens": 30}
+{"qid": "5ac4e476554299076e296e34", "em": 1.0, "f1": 1.0, "n_search": 1, "answer": "FAI Junior Cup", "gold_found": 0, "agent_tokens": 33}
+{"qid": "5ae1f079554299234fd04343", "em": 0.0, "f1": 0.8, "n_search": 1, "answer": "Oldham County", "gold_found": 0, "agent_tokens": 26}
+{"qid": "5ade1ddf55429939a52fe827", "em": 0.0, "f1": 0.5, "n_search": 2, "answer": "Kirkwall Castle", "gold_found": 0, "agent_tokens": 53}
+{"qid": "5a7f7e3a5542992097ad2f89", "em": 0.0, "f1": 0.4, "n_search": 1, "answer": "Eddie Albert", "gold_found": 0, "agent_tokens": 45}
+{"qid": "5a714f6f5542994082a3e7b3", "em": 1.0, "f1": 1.0, "n_search": 1, "answer": "321,520", "gold_found": 1, "agent_tokens": 29}
+{"qid": "5ae3cd685542990afbd1e1de", "em": 0.0, "f1": 0.04761904761904762, "n_search": 1, "answer": "French people use the term \"banlieues\" to refer to suburban areas, often associated with communities having high unemployment, crime rates, and a significant proportion of residents of foreign origin, particularly from former French African colonies, including Berbers, Blacks, and Arabs.", "gold_found": 0, "agent_tokens": 76}
+{"qid": "5a71380c5542994082a3e68b", "em": 1.0, "f1": 1.0, "n_search": 1, "answer": "USS Monitor", "gold_found": 1, "agent_tokens": 34}
+{"qid": "5a7f6fd75542992e7d278cfa", "em": 1.0, "f1": 1.0, "n_search": 1, "answer": "Rush", "gold_found": 0, "agent_tokens": 35}
+{"qid": "5a775bab5542994aec3b72a8", "em": 0.0, "f1": 0.7499999999999999, "n_search": 2, "answer": "Bujanovac and Pre\u0161evo", "gold_found": 1, "agent_tokens": 59}
+{"qid": "5adeffa85542992d7e9f926f", "em": 1.0, "f1": 1.0, "n_search": 2, "answer": "Rock", "gold_found": 1, "agent_tokens": 45}
+{"qid": "5a746abf55429929fddd8417", "em": 1.0, "f1": 1.0, "n_search": 1, "answer": "Macy's", "gold_found": 0, "agent_tokens": 37}
+{"qid": "5ae4885e55429970de88d99d", "em": 0.0, "f1": 0.0, "n_search": 4, "answer": "Unknown", "gold_found": 0, "agent_tokens": 74}
+{"qid": "5ac0aab35542992a796ded5c", "em": 1.0, "f1": 1.0, "n_search": 1, "answer": "Julian McMahon", "gold_found": 0, "agent_tokens": 31}
+{"qid": "5a827ce155429940e5e1a8d7", "em": 0.0, "f1": 0.42857142857142855, "n_search": 2, "answer": "Billie Jean King won more Grand Slam titles than Kevin Ullyett.", "gold_found": 1, "agent_tokens": 46}
+{"qid": "5a72df275542992359bc31b3", "em": 0.0, "f1": 0.3636363636363636, "n_search": 1, "answer": "Brotherly Leader", "gold_found": 0, "agent_tokens": 34}
+{"qid": "5a7f62405542992e7d278cf0", "em": 0.0, "f1": 0.0, "n_search": 1, "answer": "Peacock Press", "gold_found": 0, "agent_tokens": 30}
+{"qid": "5a84a97f5542992a431d1a87", "em": 1.0, "f1": 1.0, "n_search": 1, "answer": "D. Napier & Son", "gold_found": 1, "agent_tokens": 26}
+{"qid": "5ae1b01b5542997283cd2237", "em": 0.0, "f1": 0.8, "n_search": 1, "answer": "romantic comedy", "gold_found": 0, "agent_tokens": 26}
+{"qid": "5ae336495542990afbd1e0e1", "em": 1.0, "f1": 1.0, "n_search": 1, "answer": "Alexander Lippisch", "gold_found": 1, "agent_tokens": 25}
+{"qid": "5a8324815542990548d0b184", "em": 0.0, "f1": 0.0, "n_search": 1, "answer": "Dead but Rising is not a song by a band formed in 2001; it is a song by Volbeat, a Danish band formed in Aarhus, Denmark.", "gold_found": 0, "agent_tokens": 61}
+{"qid": "5a72f74a55429901807daf59", "em": 1.0, "f1": 1.0, "n_search": 1, "answer": "Rosie O'Donnell", "gold_found": 1, "agent_tokens": 44}
+{"qid": "5a7299465542992359bc3131", "em": 0.0, "f1": 0.0, "n_search": 1, "answer": "Fiat S.p.A.", "gold_found": 1, "agent_tokens": 40}
+{"qid": "5a8ec7cc5542995a26add518", "em": 0.0, "f1": 0.07407407407407407, "n_search": 1, "answer": "Girlfriends was published more frequently than Popular Science, as it was published monthly, while Popular Science is not specified as having a fixed frequency in the provided information.", "gold_found": 0, "agent_tokens": 55}
+{"qid": "5a8bbfb15542995e66a474f6", "em": 0.0, "f1": 0.28571428571428575, "n_search": 1, "answer": "Both Peter Curtis and Scott Draper are former professional tennis players.", "gold_found": 1, "agent_tokens": 32}
+{"qid": "5a7fa08d55429969796c1af7", "em": 0.0, "f1": 0.0, "n_search": 2, "answer": "", "gold_found": 1, "agent_tokens": 69}
+{"qid": "5a7f46115542994857a766d9", "em": 0.0, "f1": 0.0, "n_search": 1, "answer": "", "gold_found": 0, "agent_tokens": 85}
+{"qid": "5a7b22f8554299042af8f6ff", "em": 1.0, "f1": 1.0, "n_search": 2, "answer": "The Dutch Empire", "gold_found": 1, "agent_tokens": 59}
+{"qid": "5a86eee85542994775f60787", "em": 0.0, "f1": 0.125, "n_search": 2, "answer": "The White Sulphur Springs and Yellowstone Park Railway operated from 1905 to 1930.", "gold_found": 0, "agent_tokens": 63}
+{"qid": "5a7d158155429909bec76947", "em": 1.0, "f1": 1.0, "n_search": 2, "answer": "1916", "gold_found": 1, "agent_tokens": 41}
+{"qid": "5a7b3f4d5542992d025e67bb", "em": 0.0, "f1": 0.5714285714285715, "n_search": 1, "answer": "Benj Pasek and Justin Paul", "gold_found": 0, "agent_tokens": 36}
+{"qid": "5a711ef85542994082a3e5ac", "em": 1.0, "f1": 1.0, "n_search": 1, "answer": "Howard University Hospital", "gold_found": 0, "agent_tokens": 24}
+{"qid": "5ab32256554299233954ff22", "em": 1.0, "f1": 1.0, "n_search": 1, "answer": "Chief Strategy Officer", "gold_found": 1, "agent_tokens": 23}
+{"qid": "5a7a014a5542996c55b2dccf", "em": 1.0, "f1": 1.0, "n_search": 1, "answer": "Bismarck", "gold_found": 1, "agent_tokens": 32}
+{"qid": "5a8d50fb55429941ae14dfa2", "em": 0.0, "f1": 0.5, "n_search": 1, "answer": "75 miles", "gold_found": 1, "agent_tokens": 36}
+{"qid": "5ae4563e5542996836b02c7f", "em": 0.0, "f1": 0.5, "n_search": 1, "answer": "600", "gold_found": 1, "agent_tokens": 41}
+{"qid": "5abe7f695542993f32c2a12d", "em": 0.0, "f1": 0.0, "n_search": 3, "answer": "Nolan North has not played Superboy in any movie.", "gold_found": 0, "agent_tokens": 61}
+{"qid": "5a8af11a55429950cd6afc21", "em": 0.0, "f1": 0.0, "n_search": 4, "answer": "Carl Reinecke", "gold_found": 0, "agent_tokens": 117}
+{"qid": "5a7a1cd85542990783324e65", "em": 0.0, "f1": 0.3529411764705882, "n_search": 1, "answer": "The 58th quadrennial American presidential election was held on November 8, 2016.", "gold_found": 0, "agent_tokens": 50}
+{"qid": "5a7a93115542995eb53be86f", "em": 1.0, "f1": 1.0, "n_search": 1, "answer": "Sinngedichte", "gold_found": 0, "agent_tokens": 38}
+{"qid": "5a8de02b554299068b959e13", "em": 0.0, "f1": 0.0, "n_search": 4, "answer": "", "gold_found": 1, "agent_tokens": 61}
+{"qid": "5ae172c155429920d52343de", "em": 1.0, "f1": 1.0, "n_search": 1, "answer": "Parliament", "gold_found": 1, "agent_tokens": 27}
+{"qid": "5a776f8555429972597f1534", "em": 0.0, "f1": 0.0, "n_search": 3, "answer": "There is no specific politician representing a city on the Flathead Indian Reservation in the provided information.", "gold_found": 0, "agent_tokens": 79}
+{"qid": "5a77aa8655429949eeb29f22", "em": 1.0, "f1": 1.0, "n_search": 1, "answer": "Emilia Fox", "gold_found": 0, "agent_tokens": 37}
+{"qid": "5a75d35d5542992d0ec05ffe", "em": 0.0, "f1": 0.19999999999999998, "n_search": 1, "answer": "Toppers Pizza opened first, as it was founded in 1991, while America's Incredible Pizza Company opened in 2002.", "gold_found": 1, "agent_tokens": 56}
+{"qid": "5ac257fe55429951e9e68562", "em": 0.0, "f1": 0.06666666666666667, "n_search": 2, "answer": "Angelina Jolie has a broader scope of profession, as she is an actress, producer, director, and humanitarian, while Bob Fosse was primarily known as a choreographer, director, and stage producer.", "gold_found": 0, "agent_tokens": 72}
+{"qid": "5addd6045542997dc7907049", "em": 1.0, "f1": 1.0, "n_search": 2, "answer": "Riddler's Revenge", "gold_found": 1, "agent_tokens": 49}
+{"qid": "5a774e415542994aec3b7280", "em": 1.0, "f1": 1.0, "n_search": 1, "answer": "Kait Parker", "gold_found": 1, "agent_tokens": 31}
+{"qid": "5adc6f6255429947ff173961", "em": 0.0, "f1": 0.0, "n_search": 2, "answer": "Rothmannia", "gold_found": 1, "agent_tokens": 36}
+{"qid": "5a81d0515542990a1d231ed4", "em": 0.0, "f1": 0.4444444444444444, "n_search": 2, "answer": "Flamingo Las Vegas", "gold_found": 0, "agent_tokens": 39}
+{"qid": "5a7c6ed3554299683c1c6306", "em": 0.0, "f1": 0.0, "n_search": 1, "answer": "Brazil", "gold_found": 0, "agent_tokens": 22}
+{"qid": "5add2b435542990d50227e11", "em": 1.0, "f1": 1.0, "n_search": 1, "answer": "Saoirse Ronan", "gold_found": 1, "agent_tokens": 34}
+{"qid": "5a72224755429971e9dc92be", "em": 0.0, "f1": 0.0, "n_search": 2, "answer": "", "gold_found": 1, "agent_tokens": 80}
+{"qid": "5a7a103b5542990783324e27", "em": 0.0, "f1": 0.0, "n_search": 1, "answer": "Damn", "gold_found": 0, "agent_tokens": 28}
+{"qid": "5ac09da45542996f0d89cc1d", "em": 1.0, "f1": 1.0, "n_search": 1, "answer": "orange", "gold_found": 1, "agent_tokens": 30}
+{"qid": "5a78f3d255429970f5fffdf1", "em": 0.0, "f1": 0.19999999999999998, "n_search": 1, "answer": "The National Council meets in the Federal Palace in Bern, Switzerland.", "gold_found": 1, "agent_tokens": 33}
+{"qid": "5ae55a4e5542990ba0bbb285", "em": 0.0, "f1": 0.0, "n_search": 2, "answer": "Gold", "gold_found": 0, "agent_tokens": 50}
+{"qid": "5abe044d5542991f661060a7", "em": 1.0, "f1": 1.0, "n_search": 1, "answer": "NAACP", "gold_found": 0, "agent_tokens": 38}
+{"qid": "5ac04a265542997d642959f1", "em": 1.0, "f1": 1.0, "n_search": 1, "answer": "Royal Navy", "gold_found": 1, "agent_tokens": 24}
+{"qid": "5a90213255429933b8a20482", "em": 0.0, "f1": 0.0, "n_search": 3, "answer": "Blake Shelton", "gold_found": 1, "agent_tokens": 75}
+{"qid": "5a81d69055429903bc27b9de", "em": 0.0, "f1": 0.0, "n_search": 1, "answer": "May 14, 2013", "gold_found": 0, "agent_tokens": 37}
+{"qid": "5a77ddb855429967ab1052d8", "em": 0.0, "f1": 0.5714285714285715, "n_search": 1, "answer": "Cyndi Lauper", "gold_found": 1, "agent_tokens": 34}
+{"qid": "5ae759b25542991e8301cc6b", "em": 1.0, "f1": 1.0, "n_search": 1, "answer": "1994", "gold_found": 1, "agent_tokens": 31}
+{"qid": "5a78e86f55429974737f78fb", "em": 0.0, "f1": 0.3076923076923077, "n_search": 2, "answer": "The Japanese imperial year (k\u014dki) emphasizes the long history of Japan and the Imperial dynasty, beginning with the legendary accession of Emperor Jimmu in 660 BC.", "gold_found": 1, "agent_tokens": 72}
+{"qid": "5ae358c05542990afbd1e10f", "em": 0.0, "f1": 0.125, "n_search": 1, "answer": "Romas Kalanta's self-immolation and the prohibition of his funeral sparked the 1972 unrest in Lithuanian SSR.", "gold_found": 0, "agent_tokens": 52}
+{"qid": "5a77137455429972597f142a", "em": 0.0, "f1": 0.2758620689655173, "n_search": 1, "answer": "Ferdinand Anton Ernst Porsche died on 27 March 1998, while Ferdinand Porsche died on 3 October 1951. Therefore, Ferdinand Anton Ernst Porsche died more recently.", "gold_found": 0, "agent_tokens": 63}
+{"qid": "5ae00de055429906c02daab5", "em": 1.0, "f1": 1.0, "n_search": 1, "answer": "Philip K. Dick", "gold_found": 0, "agent_tokens": 36}
+{"qid": "5a753c8c55429916b01642ab", "em": 0.0, "f1": 0.0, "n_search": 1, "answer": "Pinball Wizard", "gold_found": 0, "agent_tokens": 49}
+{"qid": "5ae30aa05542992decbdcdd7", "em": 0.0, "f1": 0.0, "n_search": 1, "answer": "Rogue Trader", "gold_found": 1, "agent_tokens": 25}
+{"qid": "5ae75a5a5542991bbc9761f3", "em": 0.0, "f1": 0.0, "n_search": 1, "answer": "Heropanti", "gold_found": 1, "agent_tokens": 36}
+{"qid": "5a79cd395542994bb94570be", "em": 1.0, "f1": 1.0, "n_search": 2, "answer": "1986", "gold_found": 1, "agent_tokens": 44}
+{"qid": "5a7a3a2a5542996c55b2dd41", "em": 0.0, "f1": 0.0, "n_search": 1, "answer": "The author of Some Other Rainbow, John McCarthy, has no known birth date provided in the given information.", "gold_found": 0, "agent_tokens": 43}
+{"qid": "5ab804305542995dae37ea14", "em": 0.0, "f1": 0.07407407407407407, "n_search": 1, "answer": "Many of Hirsute Pursuit's songs are considered controversial due to their explicit themes of homosexuality, gay sex, and the gay bear subculture.", "gold_found": 0, "agent_tokens": 52}
+{"qid": "5a8361f35542996488c2e431", "em": 1.0, "f1": 1.0, "n_search": 2, "answer": "1940s and 1950s", "gold_found": 1, "agent_tokens": 52}
+{"qid": "5a7fa0d55542995d8a8dded3", "em": 1.0, "f1": 1.0, "n_search": 1, "answer": "Musician", "gold_found": 0, "agent_tokens": 28}
+{"qid": "5ab85b1755429916710eb041", "em": 0.0, "f1": 0.8, "n_search": 2, "answer": "Askold Khovanskii", "gold_found": 1, "agent_tokens": 41}
+{"qid": "5a7e1a5455429965cec5ea5f", "em": 0.0, "f1": 0.0, "n_search": 2, "answer": "Mick St. John", "gold_found": 0, "agent_tokens": 48}
+{"qid": "5adfa451554299025d62a319", "em": 0.0, "f1": 0.28571428571428575, "n_search": 1, "answer": "Roe v. Wade", "gold_found": 0, "agent_tokens": 38}
+{"qid": "5ab463da5542990594ba9c0d", "em": 1.0, "f1": 1.0, "n_search": 1, "answer": "The Walking Dead", "gold_found": 1, "agent_tokens": 25}
+{"qid": "5ac017f4554299012d1db5a2", "em": 0.0, "f1": 0.0, "n_search": 1, "answer": "Amazing Stories", "gold_found": 0, "agent_tokens": 21}
+{"qid": "5a8aa1685542992d82986f32", "em": 1.0, "f1": 1.0, "n_search": 3, "answer": "Beijing Dance Academy", "gold_found": 1, "agent_tokens": 58}
+{"qid": "5addeb685542992200553bb1", "em": 0.0, "f1": 0.6666666666666666, "n_search": 1, "answer": "Dizzy", "gold_found": 0, "agent_tokens": 18}
+{"qid": "5abd8c295542992ac4f382ab", "em": 1.0, "f1": 1.0, "n_search": 2, "answer": "1874", "gold_found": 1, "agent_tokens": 45}
+{"qid": "5abbe4c0554299642a094bc0", "em": 0.0, "f1": 0.0, "n_search": 1, "answer": "River Welland", "gold_found": 0, "agent_tokens": 27}
+{"qid": "5a898872554299669944a540", "em": 1.0, "f1": 1.0, "n_search": 1, "answer": "Anandji Virji Shah", "gold_found": 0, "agent_tokens": 38}
+{"qid": "5abc030e554299642a094bdc", "em": 0.0, "f1": 0.5, "n_search": 1, "answer": "1945", "gold_found": 0, "agent_tokens": 29}
+{"qid": "5addcfd65542997dc790703e", "em": 0.0, "f1": 0.7499999999999999, "n_search": 1, "answer": "The Walt Disney Company", "gold_found": 1, "agent_tokens": 36}
+{"qid": "5a84be095542992a431d1a97", "em": 0.0, "f1": 0.25, "n_search": 2, "answer": "Barnes v. Glen Theatre, Inc. came first, as it was decided in 1991, while Diamond v. Chakrabarty was decided in 1980.", "gold_found": 1, "agent_tokens": 78}
+{"qid": "5ab984a2554299131ca4235a", "em": 1.0, "f1": 1.0, "n_search": 1, "answer": "Gabriel Iglesias", "gold_found": 0, "agent_tokens": 43}
+{"qid": "5a860642554299211dda2a3e", "em": 0.0, "f1": 0.0, "n_search": 1, "answer": "Deputy Vice-Chancellor (Academic)", "gold_found": 1, "agent_tokens": 41}
+{"qid": "5abfe2a15542997d6429591c", "em": 0.0, "f1": 0.3333333333333333, "n_search": 1, "answer": "A cooperative of grape growers", "gold_found": 0, "agent_tokens": 25}
+{"qid": "5a8f536c5542992414482a4e", "em": 0.0, "f1": 0.0, "n_search": 1, "answer": "Sydney", "gold_found": 0, "agent_tokens": 19}
+{"qid": "5ab33ef955429969a97a810e", "em": 0.0, "f1": 0.0, "n_search": 1, "answer": "Texas", "gold_found": 0, "agent_tokens": 20}
+{"qid": "5ae20cd25542997283cd2376", "em": 0.0, "f1": 0.0, "n_search": 1, "answer": "International Space Station", "gold_found": 0, "agent_tokens": 27}
+{"qid": "5ade0e115542995b365fabf3", "em": 0.0, "f1": 0.0, "n_search": 3, "answer": "Tyler, The Creator", "gold_found": 0, "agent_tokens": 77}
+{"qid": "5ac3e01d5542997ea680c969", "em": 0.0, "f1": 0.0, "n_search": 1, "answer": "There is no 1968 federal proclamation with a Dianne Hiles as a candidate. The question contains inaccuracies or misunderstandings.", "gold_found": 0, "agent_tokens": 56}
+{"qid": "5a8ff6635542995651fb5086", "em": 0.0, "f1": 0.3636363636363636, "n_search": 1, "answer": "Bearno's has more store locations than Patxi's Chicago Pizza.", "gold_found": 1, "agent_tokens": 39}
+{"qid": "5adddb415542992200553b61", "em": 0.0, "f1": 0.19999999999999998, "n_search": 1, "answer": "Both Jack Rabbit and Leap-The-Dips are wooden roller coasters.", "gold_found": 1, "agent_tokens": 36}
+{"qid": "5ab3010455429976abd1bc15", "em": 0.0, "f1": 0.0, "n_search": 1, "answer": "documentary filmmakers", "gold_found": 1, "agent_tokens": 27}
+{"qid": "5abdb4a755429965af743df0", "em": 1.0, "f1": 1.0, "n_search": 2, "answer": "Czech Republic", "gold_found": 1, "agent_tokens": 45}
+{"qid": "5ae2c6bf554299492dc91c6c", "em": 1.0, "f1": 1.0, "n_search": 1, "answer": "Karl Kraus", "gold_found": 0, "agent_tokens": 29}
+{"qid": "5ab48a7c5542991751b4d7ab", "em": 1.0, "f1": 1.0, "n_search": 1, "answer": "Aircraft", "gold_found": 0, "agent_tokens": 35}
+{"qid": "5ae7793c554299540e5a55c2", "em": 0.0, "f1": 0.0, "n_search": 1, "answer": "Universal's Volcano Bay", "gold_found": 0, "agent_tokens": 34}
+{"qid": "5ae164685542997b2ef7d1cb", "em": 0.0, "f1": 0.0, "n_search": 1, "answer": "Fred Seibert", "gold_found": 0, "agent_tokens": 44}
+{"qid": "5ae4c2b95542995dadf243ef", "em": 0.0, "f1": 0.0, "n_search": 4, "answer": "", "gold_found": 0, "agent_tokens": 109}
+{"qid": "5adcbc645542994d58a2f6b6", "em": 1.0, "f1": 1.0, "n_search": 2, "answer": "1933", "gold_found": 1, "agent_tokens": 48}
+{"qid": "5a828c3355429940e5e1a8f0", "em": 1.0, "f1": 1.0, "n_search": 1, "answer": "Naruto Uzumaki", "gold_found": 0, "agent_tokens": 29}
+{"qid": "5abb02fe554299232ef4a39f", "em": 1.0, "f1": 1.0, "n_search": 1, "answer": "Bolshoi Theatre", "gold_found": 0, "agent_tokens": 30}
+{"qid": "5ac3165c5542995ef918c10a", "em": 1.0, "f1": 1.0, "n_search": 1, "answer": "John Waters", "gold_found": 0, "agent_tokens": 30}
+{"qid": "5a7cd72055429909bec7683b", "em": 0.0, "f1": 0.6666666666666666, "n_search": 1, "answer": "2012 to 2015", "gold_found": 0, "agent_tokens": 39}
+{"qid": "5a7c99705542990527d554de", "em": 0.0, "f1": 0.0, "n_search": 1, "answer": "Manalapan", "gold_found": 0, "agent_tokens": 24}
+{"qid": "5ab8338155429919ba4e2260", "em": 0.0, "f1": 0.4, "n_search": 1, "answer": "Ian Brayshaw", "gold_found": 0, "agent_tokens": 49}
+{"qid": "5ac2bbd0554299218029db09", "em": 0.0, "f1": 0.0, "n_search": 4, "answer": "British", "gold_found": 0, "agent_tokens": 65}
+{"qid": "5a7a96b055429941d65f26d7", "em": 1.0, "f1": 1.0, "n_search": 1, "answer": "Council of Forty-four", "gold_found": 1, "agent_tokens": 35}
+{"qid": "5abcf70b55429959677d6b7e", "em": 1.0, "f1": 1.0, "n_search": 1, "answer": "Diamond Rio", "gold_found": 0, "agent_tokens": 28}
+{"qid": "5a8518a75542994c784ddaf7", "em": 0.0, "f1": 0.0, "n_search": 2, "answer": "Skyscrapers", "gold_found": 1, "agent_tokens": 64}
+{"qid": "5a7b1d3b5542992d025e677a", "em": 0.0, "f1": 0.8, "n_search": 1, "answer": "Dodge Park", "gold_found": 0, "agent_tokens": 30}
+{"qid": "5a8488f45542992a431d1a47", "em": 1.0, "f1": 1.0, "n_search": 1, "answer": "Peter Hall", "gold_found": 0, "agent_tokens": 29}
+{"qid": "5a8eed625542995085b374b9", "em": 1.0, "f1": 1.0, "n_search": 1, "answer": "Westminster system", "gold_found": 0, "agent_tokens": 28}
+{"qid": "5a7d2aa05542995f4f40221f", "em": 0.0, "f1": 0.0, "n_search": 1, "answer": "UFC 50", "gold_found": 0, "agent_tokens": 33}
+{"qid": "5abd420f55429933744ab75c", "em": 0.0, "f1": 0.27777777777777773, "n_search": 3, "answer": "The play All's Well That Ends Well was written by William Shakespeare between 1604 and 1605, while Voyager 2 imaged scarps on celestial bodies in January 1986. Therefore, the play was written first.", "gold_found": 1, "agent_tokens": 105}
+{"qid": "5a80abec5542996402f6a5e1", "em": 1.0, "f1": 1.0, "n_search": 1, "answer": "Squam Lake", "gold_found": 1, "agent_tokens": 34}
+{"qid": "5a7afdc85542992d025e672e", "em": 0.0, "f1": 0.0, "n_search": 3, "answer": "None found", "gold_found": 0, "agent_tokens": 83}
+{"qid": "5ac1682855429964131be1d2", "em": 1.0, "f1": 1.0, "n_search": 2, "answer": "Washington, D.C.", "gold_found": 0, "agent_tokens": 50}
+{"qid": "5a88d7fc5542993b751ca879", "em": 1.0, "f1": 1.0, "n_search": 1, "answer": "David Villa", "gold_found": 0, "agent_tokens": 31}
+{"qid": "5abb23655542992ccd8e7f25", "em": 1.0, "f1": 1.0, "n_search": 1, "answer": "1858", "gold_found": 1, "agent_tokens": 32}
+{"qid": "5adf58f15542993a75d264d2", "em": 0.0, "f1": 0.0, "n_search": 1, "answer": "Bottom", "gold_found": 0, "agent_tokens": 27}
+{"qid": "5a89d36e554299515336132a", "em": 1.0, "f1": 1.0, "n_search": 1, "answer": "Franc Roddam", "gold_found": 1, "agent_tokens": 29}
+{"qid": "5ae5fa38554299546bf82ff1", "em": 1.0, "f1": 1.0, "n_search": 1, "answer": "Jean-Marc Vall\u00e9e", "gold_found": 1, "agent_tokens": 51}
+{"qid": "5ae54b6355429908b63265cc", "em": 0.0, "f1": 0.6666666666666666, "n_search": 1, "answer": "grass family", "gold_found": 1, "agent_tokens": 27}
+{"qid": "5a81a2705542990a1d231e30", "em": 0.0, "f1": 0.13333333333333333, "n_search": 4, "answer": "Wynantskill, New York is farther north than Hannaford Brothers Company stores in New York.", "gold_found": 1, "agent_tokens": 96}
+{"qid": "5a882d9a5542997e5c09a599", "em": 1.0, "f1": 1.0, "n_search": 1, "answer": "Francis", "gold_found": 1, "agent_tokens": 27}
+{"qid": "5a77a41a5542997042120ab9", "em": 0.0, "f1": 0.0, "n_search": 1, "answer": "Christopher Nolan has not made a magic-themed drama.", "gold_found": 0, "agent_tokens": 29}
+{"qid": "5ab6ecd85542991d322236cf", "em": 1.0, "f1": 1.0, "n_search": 1, "answer": "Latin American culture", "gold_found": 0, "agent_tokens": 24}
+{"qid": "5ab60aec554299110f2199c3", "em": 0.0, "f1": 0.4, "n_search": 1, "answer": "Mystery and science fiction", "gold_found": 1, "agent_tokens": 32}
+{"qid": "5ab67cf455429954757d3302", "em": 1.0, "f1": 1.0, "n_search": 1, "answer": "Neymar", "gold_found": 0, "agent_tokens": 28}
+{"qid": "5a7bd25a554299294a54ab13", "em": 0.0, "f1": 0.4444444444444445, "n_search": 1, "answer": "Lowell Sherman lived longer than Jonathan Kaplan.", "gold_found": 0, "agent_tokens": 28}
+{"qid": "5a81ed345542995ce29dcc85", "em": 0.0, "f1": 0.0, "n_search": 4, "answer": "", "gold_found": 1, "agent_tokens": 84}
+{"qid": "5a87bd4e5542996432c57279", "em": 0.0, "f1": 0.0, "n_search": 1, "answer": "Reverend Lovejoy", "gold_found": 1, "agent_tokens": 32}
+{"qid": "5ab5ec2a5542992aa134a3e3", "em": 0.0, "f1": 0.4, "n_search": 1, "answer": "Hard rock/progressive metal band", "gold_found": 1, "agent_tokens": 35}
+{"qid": "5adf68ac5542993344016c79", "em": 1.0, "f1": 1.0, "n_search": 1, "answer": "Stoneware", "gold_found": 1, "agent_tokens": 24}
+{"qid": "5ab23d8a55429970612095c9", "em": 0.0, "f1": 0.6666666666666666, "n_search": 1, "answer": "Hollywood", "gold_found": 0, "agent_tokens": 22}
+{"qid": "5a84edf65542994c784dda8d", "em": 1.0, "f1": 1.0, "n_search": 1, "answer": "M2M", "gold_found": 0, "agent_tokens": 32}
+{"qid": "5a807ceb554299485f598616", "em": 0.0, "f1": 0.0, "n_search": 1, "answer": "None of the listed individuals are identified as the \"Splitting Image\" voice artist who provided testimony. The information provided does not specify such a person.", "gold_found": 0, "agent_tokens": 61}
+{"qid": "5a822a5e55429926c1cdae43", "em": 0.0, "f1": 0.7499999999999999, "n_search": 2, "answer": "Director, writer, producer", "gold_found": 1, "agent_tokens": 43}
+{"qid": "5abb66c05542992ccd8e7f3e", "em": 1.0, "f1": 1.0, "n_search": 1, "answer": "Spot-fixing", "gold_found": 1, "agent_tokens": 41}
+{"qid": "5adbe75455429944faac23af", "em": 1.0, "f1": 1.0, "n_search": 1, "answer": "Blackheart Records", "gold_found": 0, "agent_tokens": 29}
+{"qid": "5a835a265542992ef85e2281", "em": 0.0, "f1": 0.8571428571428571, "n_search": 2, "answer": "Theater and film industry", "gold_found": 1, "agent_tokens": 32}
+{"qid": "5ae618535542995703ce8af7", "em": 0.0, "f1": 0.14285714285714288, "n_search": 1, "answer": "Grade I listed buildings", "gold_found": 0, "agent_tokens": 40}
+{"qid": "5ae528ed5542993aec5ec16e", "em": 1.0, "f1": 1.0, "n_search": 1, "answer": "Revengers Tragedy", "gold_found": 0, "agent_tokens": 38}
+{"qid": "5a7456ec55429979e288290f", "em": 0.0, "f1": 0.5, "n_search": 1, "answer": "Fun and Fancy Free came out first, released on September 27, 1947.", "gold_found": 0, "agent_tokens": 42}
+{"qid": "5a79c8945542994bb945709e", "em": 0.0, "f1": 0.0, "n_search": 1, "answer": "1995", "gold_found": 0, "agent_tokens": 26}
+{"qid": "5ae1d1995542997283cd226c", "em": 0.0, "f1": 0.0, "n_search": 1, "answer": "India", "gold_found": 0, "agent_tokens": 25}
+{"qid": "5a8c52685542995e66a475bb", "em": 0.0, "f1": 0.5, "n_search": 1, "answer": "Ohio's 15th congressional district", "gold_found": 0, "agent_tokens": 31}
+{"qid": "5a8d08ee55429941ae14df70", "em": 0.0, "f1": 0.3333333333333333, "n_search": 1, "answer": "Both are research universities.", "gold_found": 1, "agent_tokens": 32}
+{"qid": "5a81a84e5542990a1d231e4e", "em": 0.0, "f1": 0.0, "n_search": 2, "answer": "1945", "gold_found": 0, "agent_tokens": 49}
+{"qid": "5ae3ac665542994393b9e73f", "em": 0.0, "f1": 0.0, "n_search": 1, "answer": "Bisexuality", "gold_found": 1, "agent_tokens": 30}
+{"qid": "5ae4183f5542996836b02c40", "em": 0.0, "f1": 0.1, "n_search": 1, "answer": "To capture the essence of American life and culture through authentic, documentary-style photography.", "gold_found": 0, "agent_tokens": 45}
+{"qid": "5a8e7c095542990e94052b22", "em": 0.0, "f1": 0.4444444444444444, "n_search": 1, "answer": "1944 to 1971", "gold_found": 1, "agent_tokens": 34}
+{"qid": "5ab2123155429970612095b9", "em": 0.0, "f1": 0.15384615384615385, "n_search": 1, "answer": "It became a historic house museum dedicated to the life of Mustafa Kemal Atat\u00fcrk.", "gold_found": 0, "agent_tokens": 48}
+{"qid": "5ae721c15542996d980e7cbc", "em": 0.0, "f1": 0.8571428571428571, "n_search": 1, "answer": "1954 FIFA World Cup", "gold_found": 0, "agent_tokens": 39}
+{"qid": "5a8b77705542995d1e6f13aa", "em": 0.0, "f1": 0.8, "n_search": 1, "answer": "Sirius XM", "gold_found": 0, "agent_tokens": 23}
+{"qid": "5a7133565542994082a3e65c", "em": 1.0, "f1": 1.0, "n_search": 1, "answer": "Oldham County", "gold_found": 1, "agent_tokens": 36}
+{"qid": "5a8389445542996488c2e450", "em": 0.0, "f1": 0.6666666666666666, "n_search": 1, "answer": "Tennessee\u2013Tombigbee Waterway is longer", "gold_found": 1, "agent_tokens": 39}
+{"qid": "5a8545ba5542997b5ce3ffdd", "em": 0.0, "f1": 0.0, "n_search": 1, "answer": "The homotopy analysis method uses a homotopy-Maclaurin series to represent a function, enabling convergent solutions for nonlinear differential equations.", "gold_found": 0, "agent_tokens": 55}
+{"qid": "5a75c02f5542992db94736b4", "em": 0.0, "f1": 0.25, "n_search": 1, "answer": "Himalchuli is higher than Tongshanjiabu. The highest peak of Himalchuli is 7,893 m, while Tongshanjiabu is 7,207 m.", "gold_found": 1, "agent_tokens": 68}
+{"qid": "5ab29caa554299545a2cf9d3", "em": 1.0, "f1": 1.0, "n_search": 1, "answer": "PlayStation 4", "gold_found": 0, "agent_tokens": 32}
+{"qid": "5a79eef75542996c55b2dca6", "em": 1.0, "f1": 1.0, "n_search": 1, "answer": "Daniel Craig", "gold_found": 0, "agent_tokens": 28}
+{"qid": "5ab94fa25542996be2020474", "em": 0.0, "f1": 0.0, "n_search": 4, "answer": "", "gold_found": 1, "agent_tokens": 127}
+{"qid": "5ac279345542990b17b153b0", "em": 0.0, "f1": 0.0, "n_search": 2, "answer": "4 June 1790", "gold_found": 0, "agent_tokens": 55}
+{"qid": "5ae707a25542991bbc9761a7", "em": 0.0, "f1": 0.0, "n_search": 1, "answer": "0", "gold_found": 0, "agent_tokens": 25}
+{"qid": "5abea9a35542990832d3a07e", "em": 0.0, "f1": 0.6666666666666666, "n_search": 1, "answer": "42.5 km", "gold_found": 0, "agent_tokens": 38}
+{"qid": "5a72120e55429971e9dc923f", "em": 0.0, "f1": 0.0, "n_search": 1, "answer": "Gateway Transit Center", "gold_found": 0, "agent_tokens": 27}
+{"qid": "5a80ddc555429938b6142224", "em": 1.0, "f1": 1.0, "n_search": 1, "answer": "Stephen Sondheim", "gold_found": 1, "agent_tokens": 27}
+{"qid": "5ae2a9c6554299492dc91c42", "em": 0.0, "f1": 0.5, "n_search": 1, "answer": "Tumi", "gold_found": 1, "agent_tokens": 36}
+{"qid": "5a7da0915542990b8f5039d4", "em": 0.0, "f1": 0.0, "n_search": 1, "answer": "Daniel Boone, the pioneer, is famous for his role in exploring and settling the American frontier, particularly in the Appalachian region.", "gold_found": 0, "agent_tokens": 57}
+{"qid": "5a7a88e455429941d65f268c", "em": 0.0, "f1": 0.0, "n_search": 1, "answer": "The Palace of Versailles", "gold_found": 0, "agent_tokens": 31}
+{"qid": "5ab2be71554299166977408c", "em": 0.0, "f1": 0.0, "n_search": 1, "answer": "Albion College", "gold_found": 1, "agent_tokens": 36}
+{"qid": "5a7a5ea15542994f819ef1c7", "em": 0.0, "f1": 0.5, "n_search": 1, "answer": "G. Stanley Hall was born earlier than Lewis Terman.", "gold_found": 1, "agent_tokens": 34}
+{"qid": "5a77685e5542993569682d83", "em": 0.0, "f1": 0.2727272727272727, "n_search": 2, "answer": "The Battle of Antietam came first, fought on September 17, 1862, while the Battle of Guam (1941) occurred in December 1941.", "gold_found": 1, "agent_tokens": 76}
+{"qid": "5adffd4755429906c02daa9b", "em": 0.0, "f1": 0.0, "n_search": 1, "answer": "Atlanta, Georgia", "gold_found": 0, "agent_tokens": 28}
+{"qid": "5ae4a3265542995ad6573de5", "em": 0.0, "f1": 0.0, "n_search": 1, "answer": "Japan", "gold_found": 0, "agent_tokens": 20}
+{"qid": "5ae37b4d5542991a06ce99ce", "em": 1.0, "f1": 1.0, "n_search": 2, "answer": "1754", "gold_found": 1, "agent_tokens": 39}
+{"qid": "5ac507825542994611c8b32b", "em": 0.0, "f1": 0.8571428571428571, "n_search": 1, "answer": "\"I Am Furious (Yellow)\"", "gold_found": 1, "agent_tokens": 37}
+{"qid": "5a78a862554299148911f8fe", "em": 1.0, "f1": 1.0, "n_search": 3, "answer": "Buff-tipped skipper", "gold_found": 0, "agent_tokens": 56}
+{"qid": "5a72a47d55429901807daf1f", "em": 0.0, "f1": 0.5, "n_search": 1, "answer": "English Civil War between the Parliamentarians and the Royalists", "gold_found": 0, "agent_tokens": 33}
+{"qid": "5a8ced46554299441c6b9f82", "em": 1.0, "f1": 1.0, "n_search": 2, "answer": "June 13, 1960", "gold_found": 1, "agent_tokens": 53}
+{"qid": "5a88d7875542993b751ca876", "em": 0.0, "f1": 0.30769230769230765, "n_search": 1, "answer": "Rick Mears won the 1981 CART PPG Indy Car World Series.", "gold_found": 0, "agent_tokens": 50}
+{"qid": "5ab9d7e4554299232ef4a21f", "em": 0.0, "f1": 0.0588235294117647, "n_search": 1, "answer": "There was no need to diverge from the Chinese ritual uniting spouses by pre-arrangement; romantic love and individual choice were not the norm in traditional Chinese marriage, which was primarily family-arranged.", "gold_found": 0, "agent_tokens": 71}
+{"qid": "5ae5429355429908b63265c5", "em": 1.0, "f1": 1.0, "n_search": 2, "answer": "1872", "gold_found": 1, "agent_tokens": 41}
+{"qid": "5ae61e7555429929b0807adf", "em": 0.0, "f1": 0.0, "n_search": 4, "answer": "None", "gold_found": 1, "agent_tokens": 79}
+{"qid": "5ae268f35542994d89d5b416", "em": 0.0, "f1": 0.5, "n_search": 2, "answer": "Director and producer", "gold_found": 1, "agent_tokens": 35}
+{"qid": "5ab916e155429919ba4e23a4", "em": 0.0, "f1": 0.0, "n_search": 1, "answer": "Michael Fassbender", "gold_found": 0, "agent_tokens": 36}
+{"qid": "5a74524455429979e28828f6", "em": 0.0, "f1": 0.5, "n_search": 1, "answer": "Park Seo-joon", "gold_found": 0, "agent_tokens": 44}
+{"qid": "5abbda84554299642a094b5b", "em": 0.0, "f1": 0.6666666666666666, "n_search": 1, "answer": "Mach 2", "gold_found": 1, "agent_tokens": 37}
+{"qid": "5adf33965542993344016c20", "em": 1.0, "f1": 1.0, "n_search": 1, "answer": "KWCH-DT", "gold_found": 1, "agent_tokens": 38}
+{"qid": "5a7ccb3655429909bec7680b", "em": 0.0, "f1": 0.6666666666666666, "n_search": 3, "answer": "Toyotomi Hideyoshi", "gold_found": 1, "agent_tokens": 84}
+{"qid": "5a738225554299623ed4abc3", "em": 0.0, "f1": 0.5, "n_search": 2, "answer": "Bedknobs and Broomsticks is older than The Muppet Christmas Carol.", "gold_found": 1, "agent_tokens": 51}
+{"qid": "5ae4be5455429960a22e019c", "em": 1.0, "f1": 1.0, "n_search": 2, "answer": "Mimosa", "gold_found": 0, "agent_tokens": 34}
+{"qid": "5a721bbc55429971e9dc9279", "em": 0.0, "f1": 0.0, "n_search": 1, "answer": "Drive", "gold_found": 0, "agent_tokens": 27}
+{"qid": "5ac27d2555429963665199dc", "em": 0.0, "f1": 0.0, "n_search": 1, "answer": "Dalcroze Eurhythmics", "gold_found": 0, "agent_tokens": 33}
+{"qid": "5a7331705542991f9a20c67a", "em": 1.0, "f1": 1.0, "n_search": 1, "answer": "Emad Hashim", "gold_found": 0, "agent_tokens": 32}
+{"qid": "5adf2d375542993344016c0d", "em": 0.0, "f1": 0.0, "n_search": 2, "answer": "Leonard Logsdail is a bespoke tailor and has not appeared in any films. The reference to \"The Good Shepherd\" is about a religious image, not a film in which he appeared.", "gold_found": 0, "agent_tokens": 89}
+{"qid": "5a87c13f5542996e4f30890c", "em": 0.0, "f1": 0.0, "n_search": 3, "answer": "Paris", "gold_found": 0, "agent_tokens": 65}
+{"qid": "5adc985e5542990d50227cb7", "em": 0.0, "f1": 0.4, "n_search": 1, "answer": "High school", "gold_found": 0, "agent_tokens": 25}
+{"qid": "5abfa5fb5542990832d3a183", "em": 0.0, "f1": 0.0, "n_search": 1, "answer": "Ferrara", "gold_found": 0, "agent_tokens": 38}
+{"qid": "5ae2ad6b5542996483e64a3d", "em": 1.0, "f1": 1.0, "n_search": 1, "answer": "King Duncan", "gold_found": 0, "agent_tokens": 28}
+{"qid": "5a8f6a025542992414482ab8", "em": 1.0, "f1": 1.0, "n_search": 2, "answer": "Ron Cowen and Daniel Lipman", "gold_found": 1, "agent_tokens": 60}
+{"qid": "5ac00de75542996f0d89cb13", "em": 1.0, "f1": 1.0, "n_search": 1, "answer": "KlingStubbins", "gold_found": 1, "agent_tokens": 24}
+{"qid": "5a8abb115542992d82986f66", "em": 0.0, "f1": 0.0, "n_search": 2, "answer": "", "gold_found": 1, "agent_tokens": 100}
+{"qid": "5ae657d55542995703ce8b5b", "em": 0.0, "f1": 0.6666666666666666, "n_search": 2, "answer": "81,000", "gold_found": 1, "agent_tokens": 57}
+{"qid": "5ae4a75a55429913cc2044bc", "em": 0.0, "f1": 0.19999999999999998, "n_search": 2, "answer": "Le roi malgr\u00e9 lui has more acts than Louise.", "gold_found": 0, "agent_tokens": 56}
+{"qid": "5a8e0cb85542995085b373b2", "em": 0.0, "f1": 0.23529411764705882, "n_search": 2, "answer": "The Celluloid Closet was released first, in 1995, while Station to Station was released in 2014.", "gold_found": 1, "agent_tokens": 59}
+{"qid": "5a7796e05542992a6e59df0f", "em": 1.0, "f1": 1.0, "n_search": 1, "answer": "Netherlands", "gold_found": 1, "agent_tokens": 25}
+{"qid": "5ae826675542997ec2727733", "em": 0.0, "f1": 0.0, "n_search": 2, "answer": "Carolina in the Pines", "gold_found": 1, "agent_tokens": 52}
+{"qid": "5ab6d9b25542995eadef00c8", "em": 0.0, "f1": 0.3636363636363636, "n_search": 1, "answer": "Don Quichotte has more acts (five) than Tosca (three).", "gold_found": 1, "agent_tokens": 38}
+{"qid": "5a81f49c5542995ce29dcc9a", "em": 0.0, "f1": 0.0, "n_search": 2, "answer": "1919", "gold_found": 0, "agent_tokens": 56}
+{"qid": "5abe49765542991f6610611f", "em": 0.0, "f1": 0.0, "n_search": 3, "answer": "6'6\"", "gold_found": 0, "agent_tokens": 68}
+{"qid": "5abce2fc5542993a06baf994", "em": 0.0, "f1": 0.0, "n_search": 2, "answer": "David Geffen", "gold_found": 0, "agent_tokens": 36}
+{"qid": "5a7329a15542991f9a20c65f", "em": 0.0, "f1": 0.34782608695652173, "n_search": 2, "answer": "The record that officially started in 1519 in Texas is the recorded history of Texas, beginning with the arrival of Spanish conquistadors.", "gold_found": 1, "agent_tokens": 82}
+{"qid": "5ac264195542992f1f2b38a5", "em": 1.0, "f1": 1.0, "n_search": 1, "answer": "Loch Lomond", "gold_found": 1, "agent_tokens": 38}
+{"qid": "5ae3f2895542995ad6573cc9", "em": 0.0, "f1": 0.0, "n_search": 1, "answer": "None of the listed groups use the letter \u00c5. The letter \u00c5 is not part of any Upper German dialects.", "gold_found": 0, "agent_tokens": 43}
+{"qid": "5abaa32655429955dce3eeaa", "em": 1.0, "f1": 1.0, "n_search": 1, "answer": "Illinois", "gold_found": 0, "agent_tokens": 27}
+{"qid": "5a88abf75542997e5c09a6a1", "em": 0.0, "f1": 0.0, "n_search": 4, "answer": "", "gold_found": 0, "agent_tokens": 80}
+{"qid": "5abe6f8455429965af743f03", "em": 0.0, "f1": 0.0, "n_search": 1, "answer": "France", "gold_found": 1, "agent_tokens": 20}
+{"qid": "5a7dc3275542997cc2c4749c", "em": 0.0, "f1": 0.4, "n_search": 4, "answer": "Arrowhead Stadium", "gold_found": 0, "agent_tokens": 77}
+{"qid": "5a7a51b95542990783324f0f", "em": 0.0, "f1": 0.2222222222222222, "n_search": 1, "answer": "Liam Cunningham (the actor, born 2 June 1961) was born before Michael Fassbender (born 11 June 1977).", "gold_found": 0, "agent_tokens": 59}
+{"qid": "5a83c56d5542996488c2e4c3", "em": 1.0, "f1": 1.0, "n_search": 1, "answer": "Mayfair", "gold_found": 1, "agent_tokens": 30}
+{"qid": "5a78d70b55429974737f78d1", "em": 0.0, "f1": 0.7272727272727273, "n_search": 1, "answer": "Reich Minister of Armaments and War Production", "gold_found": 1, "agent_tokens": 38}
+{"qid": "5ae237cf5542992decbdcc78", "em": 1.0, "f1": 1.0, "n_search": 1, "answer": "Mika H\u00e4kkinen", "gold_found": 0, "agent_tokens": 29}
+{"qid": "5ae32e125542991a06ce9946", "em": 0.0, "f1": 0.0, "n_search": 1, "answer": "273", "gold_found": 0, "agent_tokens": 38}
+{"qid": "5ab56b3a554299637185c585", "em": 1.0, "f1": 1.0, "n_search": 1, "answer": "Point Place", "gold_found": 1, "agent_tokens": 22}
+{"qid": "5a747a9a55429929fddd8444", "em": 0.0, "f1": 0.4444444444444445, "n_search": 1, "answer": "Paul Hindemith lived longer than Maurice Ravel.", "gold_found": 0, "agent_tokens": 34}
+{"qid": "5a80993d5542996402f6a589", "em": 0.0, "f1": 0.0, "n_search": 1, "answer": "Charlie Kaufman", "gold_found": 0, "agent_tokens": 31}
+{"qid": "5a7a1b845542990783324e5f", "em": 0.0, "f1": 0.0, "n_search": 1, "answer": "Paris, France", "gold_found": 0, "agent_tokens": 31}
+{"qid": "5a85c41a5542994c784ddb7a", "em": 1.0, "f1": 1.0, "n_search": 1, "answer": "Novel", "gold_found": 0, "agent_tokens": 28}
+{"qid": "5a7b695f5542997c3ec97156", "em": 1.0, "f1": 1.0, "n_search": 1, "answer": "Plasma", "gold_found": 0, "agent_tokens": 34}
+{"qid": "5a79102a554299148911f9da", "em": 0.0, "f1": 0.0, "n_search": 1, "answer": "UNLV Rebels", "gold_found": 1, "agent_tokens": 32}
+{"qid": "5a7625c7554299109176e668", "em": 0.0, "f1": 0.0, "n_search": 2, "answer": "There is no information indicating that the chief executive officer of Nerdist Industries, Peter Levin, was a guest on any podcast.", "gold_found": 0, "agent_tokens": 59}
+{"qid": "5a80735b554299485f5985f3", "em": 0.0, "f1": 0.0, "n_search": 1, "answer": "Charing Cross Music Hall", "gold_found": 0, "agent_tokens": 31}
+{"qid": "5abd69ce5542993062266c7f", "em": 0.0, "f1": 0.18181818181818182, "n_search": 1, "answer": "Kids", "gold_found": 1, "agent_tokens": 27}
+{"qid": "5a8f5273554299458435d5b1", "em": 1.0, "f1": 1.0, "n_search": 2, "answer": "Polk County", "gold_found": 1, "agent_tokens": 32}
+{"qid": "5a8d0940554299585d9e379e", "em": 1.0, "f1": 1.0, "n_search": 1, "answer": "Lawton Chiles", "gold_found": 1, "agent_tokens": 45}
+{"qid": "5ae5559c55429960a22e02ba", "em": 0.0, "f1": 0.0, "n_search": 1, "answer": "Canada", "gold_found": 0, "agent_tokens": 22}
+{"qid": "5a7cb84a554299683c1c6350", "em": 0.0, "f1": 0.0, "n_search": 1, "answer": "March 2012", "gold_found": 1, "agent_tokens": 48}
+{"qid": "5ae78f3b554299540e5a5608", "em": 0.0, "f1": 0.0, "n_search": 1, "answer": "The CW", "gold_found": 0, "agent_tokens": 25}
+{"qid": "5ac322c95542995ef918c117", "em": 0.0, "f1": 0.2222222222222222, "n_search": 2, "answer": "Watercolor Artist had more previous names than The General.", "gold_found": 1, "agent_tokens": 41}
+{"qid": "5ae37d265542994393b9e6e7", "em": 1.0, "f1": 1.0, "n_search": 1, "answer": "Tamara Ecclestone", "gold_found": 1, "agent_tokens": 32}
+{"qid": "5ab626d555429953192ad279", "em": 0.0, "f1": 0.0, "n_search": 2, "answer": "Rocky Mount, North Carolina", "gold_found": 0, "agent_tokens": 36}
+{"qid": "5ae0bc185542993d6555ec29", "em": 0.0, "f1": 0.0, "n_search": 1, "answer": "Todd Bridges", "gold_found": 0, "agent_tokens": 26}
+{"qid": "5a738fb4554299623ed4abf9", "em": 0.0, "f1": 0.0, "n_search": 4, "answer": "", "gold_found": 1, "agent_tokens": 95}
+{"qid": "5ac23f98554299636651994b", "em": 0.0, "f1": 0.5, "n_search": 1, "answer": "Shock cavalry", "gold_found": 0, "agent_tokens": 23}
+{"qid": "5a7ad9865542995eb53be8aa", "em": 0.0, "f1": 0.5, "n_search": 1, "answer": "Honda Vigor", "gold_found": 0, "agent_tokens": 33}
+{"qid": "5a79c9395542994bb94570a2", "em": 0.0, "f1": 0.8, "n_search": 1, "answer": "singer and songwriter", "gold_found": 0, "agent_tokens": 27}
+{"qid": "5a78a84d554299148911f8fd", "em": 0.0, "f1": 0.0, "n_search": 4, "answer": "", "gold_found": 0, "agent_tokens": 144}
+{"qid": "5a88bd1d554299206df2b357", "em": 0.0, "f1": 0.0, "n_search": 1, "answer": "Dr. Jackson Avery debuted on Grey's Anatomy in 2005.", "gold_found": 0, "agent_tokens": 38}
+{"qid": "5a74af7e55429916b01641d2", "em": 0.0, "f1": 0.17391304347826084, "n_search": 1, "answer": "Johan Leysen was born first. He was born on 19 February 1950, while George Clooney was born on 5 May 1961.", "gold_found": 0, "agent_tokens": 61}
+{"qid": "5ab3bacc55429969a97a8197", "em": 0.0, "f1": 0.5, "n_search": 1, "answer": "Liam Gallagher", "gold_found": 0, "agent_tokens": 37}
+{"qid": "5ae5da8d55429929b08079d1", "em": 1.0, "f1": 1.0, "n_search": 1, "answer": "Eli Manning", "gold_found": 0, "agent_tokens": 36}
+{"qid": "5a809b575542996402f6a59c", "em": 0.0, "f1": 0.0, "n_search": 1, "answer": "Mack Brown", "gold_found": 0, "agent_tokens": 28}
+{"qid": "5a89217455429938390d4039", "em": 0.0, "f1": 0.0, "n_search": 1, "answer": "There is no known British acceptance or perception of the Maruti Suzuki Dzire, as it is primarily marketed in India and not widely recognized in the UK.", "gold_found": 0, "agent_tokens": 56}
+{"qid": "5ae603a65542996de7b71af3", "em": 1.0, "f1": 1.0, "n_search": 1, "answer": "5 February 1976", "gold_found": 1, "agent_tokens": 63}
+{"qid": "5ab6f39c554299110f219a79", "em": 0.0, "f1": 0.0, "n_search": 1, "answer": "Israel", "gold_found": 0, "agent_tokens": 22}
+{"qid": "5a8c78a8554299585d9e36bc", "em": 0.0, "f1": 0.08695652173913043, "n_search": 4, "answer": "The phrase \"the Hundred Days\" was first used by the French press to describe Napoleon's return from Elba to Paris in 1815.", "gold_found": 1, "agent_tokens": 166}
+{"qid": "5a8c06bb5542995e66a47530", "em": 1.0, "f1": 1.0, "n_search": 1, "answer": "Rich Girl", "gold_found": 0, "agent_tokens": 41}
+{"qid": "5a89a74e554299669944a562", "em": 1.0, "f1": 1.0, "n_search": 1, "answer": "Oliver Parker", "gold_found": 1, "agent_tokens": 45}
+{"qid": "5ac3a364554299391541385d", "em": 0.0, "f1": 0.0625, "n_search": 1, "answer": "The National Space Olympiad is conducted in India in remembrance of Kalpana Chawla, an Indian-American astronaut who was the first woman of Indian origin in space and died in the 2003 Space Shuttle Columbia disaster.", "gold_found": 1, "agent_tokens": 71}
+{"qid": "5a886c0c55429938390d3f51", "em": 1.0, "f1": 1.0, "n_search": 2, "answer": "Amazon.com", "gold_found": 1, "agent_tokens": 34}
+{"qid": "5ab9625e55429970cfb8eaa9", "em": 1.0, "f1": 1.0, "n_search": 1, "answer": "Hennepin County", "gold_found": 1, "agent_tokens": 24}
+{"qid": "5ae7316e554299572ea5477e", "em": 0.0, "f1": 0.28571428571428575, "n_search": 1, "answer": "Band-e-Amir Lakes are located in the Band-e-Amir National Park in Afghanistan.", "gold_found": 0, "agent_tokens": 37}
+{"qid": "5a756dd65542996c70cfaef9", "em": 0.0, "f1": 0.23529411764705882, "n_search": 1, "answer": "The Saimaa Gesture was produced first, in 1981, while Eclipse of Reason was released in 1987.", "gold_found": 1, "agent_tokens": 54}
+{"qid": "5a710a1e5542994082a3e4fd", "em": 1.0, "f1": 1.0, "n_search": 1, "answer": "Flavivirus", "gold_found": 0, "agent_tokens": 32}
+{"qid": "5a81ee385542995ce29dcc88", "em": 0.0, "f1": 0.0, "n_search": 2, "answer": "Viscount", "gold_found": 0, "agent_tokens": 44}
+{"qid": "5ae680cc5542996d980e7ba5", "em": 0.0, "f1": 0.0, "n_search": 1, "answer": "Hugh Hamilton", "gold_found": 0, "agent_tokens": 35}
+{"qid": "5ab46a0f5542990594ba9c1b", "em": 1.0, "f1": 1.0, "n_search": 2, "answer": "University of Mississippi", "gold_found": 1, "agent_tokens": 41}
+{"qid": "5ae340a85542994393b9e668", "em": 0.0, "f1": 0.0, "n_search": 1, "answer": "Lisbon", "gold_found": 0, "agent_tokens": 19}
+{"qid": "5ab1ebff5542993be8fa9882", "em": 0.0, "f1": 0.0, "n_search": 1, "answer": "Myrtus", "gold_found": 0, "agent_tokens": 25}
+{"qid": "5a8a793555429930ff3c0de7", "em": 0.0, "f1": 0.0, "n_search": 1, "answer": "No", "gold_found": 1, "agent_tokens": 26}
+{"qid": "5a7787b655429949eeb29ed3", "em": 0.0, "f1": 0.3333333333333333, "n_search": 1, "answer": "Mistress of the Empire", "gold_found": 0, "agent_tokens": 27}
+{"qid": "5a8760e75542996e4f3087af", "em": 0.0, "f1": 0.0, "n_search": 1, "answer": "CBS Block Party", "gold_found": 0, "agent_tokens": 30}
+{"qid": "5a7cd7f055429909bec7683e", "em": 1.0, "f1": 1.0, "n_search": 2, "answer": "Juilliard School", "gold_found": 1, "agent_tokens": 45}
+{"qid": "5a88e2f35542993b751ca8ad", "em": 1.0, "f1": 1.0, "n_search": 1, "answer": "No. 3", "gold_found": 0, "agent_tokens": 41}
+{"qid": "5a86f204554299211dda2b60", "em": 0.0, "f1": 0.0, "n_search": 4, "answer": "The Horse Whisperer", "gold_found": 0, "agent_tokens": 77}
+{"qid": "5abb07e95542992ccd8e7ec4", "em": 0.0, "f1": 0.0, "n_search": 2, "answer": "The word count of Sir Arthur Conan Doyle's 1894 novelette \"The Parasite\" is not available in the provided sources.", "gold_found": 0, "agent_tokens": 82}
+{"qid": "5ab93262554299131ca422b6", "em": 0.0, "f1": 0.0, "n_search": 1, "answer": "", "gold_found": 0, "agent_tokens": 32}
+{"qid": "5a7f85505542995d8a8dde95", "em": 1.0, "f1": 1.0, "n_search": 1, "answer": "Point of Entry", "gold_found": 1, "agent_tokens": 34}
+{"qid": "5a79118755429974737f7962", "em": 0.0, "f1": 0.3076923076923077, "n_search": 2, "answer": "Foo Fighters formed first, in 1994, while Awolnation formed in 2010.", "gold_found": 1, "agent_tokens": 57}
+{"qid": "5ade27e05542997c77aded7d", "em": 1.0, "f1": 1.0, "n_search": 1, "answer": "August 17, 2017", "gold_found": 0, "agent_tokens": 36}
+{"qid": "5adc861c5542994d58a2f62c", "em": 0.0, "f1": 0.8571428571428571, "n_search": 1, "answer": "Comodoro Arturo Merino Ben\u00edtez International Airport, Santiago, Chile", "gold_found": 0, "agent_tokens": 42}
+{"qid": "5ab707d65542991d32223761", "em": 1.0, "f1": 1.0, "n_search": 1, "answer": "Pennsylvania's 18th congressional district", "gold_found": 0, "agent_tokens": 28}
+{"qid": "5a8e17ce554299653c1aa169", "em": 0.0, "f1": 0.0, "n_search": 1, "answer": "The father of Benthesikyme, Poseidon, was venerated as a chief deity in the island of Cyprus.", "gold_found": 0, "agent_tokens": 47}
+{"qid": "5a8843cd5542994846c1ce75", "em": 0.0, "f1": 0.0, "n_search": 1, "answer": "There is no mention of a specific river in the provided text that a large African bovine is seen bathing in at Mwabvi Wildlife Reserve. The text describes habitats like riverine areas but does not name the river.", "gold_found": 0, "agent_tokens": 69}
+{"qid": "5a89df265542992e4fca840d", "em": 0.0, "f1": 0.6, "n_search": 1, "answer": "Dick Smith Super-80 Computer was developed first", "gold_found": 1, "agent_tokens": 39}
+{"qid": "5a776a805542993735360269", "em": 0.0, "f1": 0.8, "n_search": 2, "answer": "Double Agent (1987)", "gold_found": 1, "agent_tokens": 49}
+{"qid": "5a831fc955429954d2e2ec28", "em": 1.0, "f1": 1.0, "n_search": 2, "answer": "Sydney", "gold_found": 1, "agent_tokens": 52}
+{"qid": "5a737dc455429908901be2c9", "em": 1.0, "f1": 1.0, "n_search": 1, "answer": "Olimpiyskiy National Sports Complex", "gold_found": 0, "agent_tokens": 41}
+{"qid": "5a7481d755429974ef308c12", "em": 1.0, "f1": 1.0, "n_search": 1, "answer": "CBS", "gold_found": 0, "agent_tokens": 22}
+{"qid": "5ab875bd55429916710eb062", "em": 1.0, "f1": 1.0, "n_search": 1, "answer": "New York Islanders", "gold_found": 1, "agent_tokens": 21}
+{"qid": "5a8b20b85542996c9b8d5fb5", "em": 0.0, "f1": 0.0, "n_search": 1, "answer": "Christian III", "gold_found": 0, "agent_tokens": 36}
+{"qid": "5a80870d5542992bc0c4a752", "em": 0.0, "f1": 0.0, "n_search": 1, "answer": "Stephen A. Smith", "gold_found": 1, "agent_tokens": 39}
+{"qid": "5ab553e2554299494045ef81", "em": 0.0, "f1": 0.0, "n_search": 1, "answer": "David Spade", "gold_found": 0, "agent_tokens": 40}
+{"qid": "5addf6135542990dbb2f7f23", "em": 1.0, "f1": 1.0, "n_search": 1, "answer": "Genderqueer", "gold_found": 0, "agent_tokens": 28}
+{"qid": "5ab2ce27554299545a2cfa98", "em": 0.0, "f1": 0.0, "n_search": 1, "answer": "1990", "gold_found": 0, "agent_tokens": 30}
+{"qid": "5ac23f9555429951e9e684db", "em": 0.0, "f1": 0.33333333333333337, "n_search": 2, "answer": "Harry Morgan played Seldom Jackson, a former jockey, in \"Kentucky Jones\".", "gold_found": 1, "agent_tokens": 58}
+{"qid": "5ae30d4b55429928c42395cc", "em": 0.0, "f1": 0.28571428571428575, "n_search": 1, "answer": "Marian Mercer was also a singer.", "gold_found": 1, "agent_tokens": 32}
+{"qid": "5a81a2055542990a1d231e2d", "em": 1.0, "f1": 1.0, "n_search": 1, "answer": "Odysseus", "gold_found": 1, "agent_tokens": 32}
+{"qid": "5a7d003b55429907fabef0a1", "em": 0.0, "f1": 0.0, "n_search": 4, "answer": "", "gold_found": 0, "agent_tokens": 107}
+{"qid": "5a75404a55429916b01642be", "em": 0.0, "f1": 0.4, "n_search": 1, "answer": "University of Vermont", "gold_found": 0, "agent_tokens": 33}
+{"qid": "5ac4d314554299076e296e02", "em": 0.0, "f1": 0.6666666666666666, "n_search": 1, "answer": "Magic Johnson", "gold_found": 0, "agent_tokens": 44}
+{"qid": "5a7a2ec35542990783324eae", "em": 0.0, "f1": 0.5, "n_search": 1, "answer": "Musashino, Tokyo, Japan", "gold_found": 1, "agent_tokens": 33}
+{"qid": "5abab36455429955dce3eed1", "em": 0.0, "f1": 0.4, "n_search": 1, "answer": "Ryan Babel contributed rap parts to the song \"Wij Zijn Ajax\" by AFC Ajax.", "gold_found": 1, "agent_tokens": 49}
+{"qid": "5a8aad0d5542992d82986f55", "em": 0.0, "f1": 0.0, "n_search": 1, "answer": "Sci-fi action", "gold_found": 0, "agent_tokens": 38}
+{"qid": "5a7a48c45542994f819ef1b7", "em": 1.0, "f1": 1.0, "n_search": 2, "answer": "Oksana Grishuk", "gold_found": 1, "agent_tokens": 51}
+{"qid": "5ac0d1555542997d64295a5d", "em": 1.0, "f1": 1.0, "n_search": 1, "answer": "Kurt Gerron", "gold_found": 0, "agent_tokens": 27}
+{"qid": "5ae4890a5542995ad6573d60", "em": 0.0, "f1": 0.7272727272727273, "n_search": 2, "answer": "Executive search, board consulting, and leadership strategy", "gold_found": 1, "agent_tokens": 52}
+{"qid": "5adf74075542992d7e9f937c", "em": 0.0, "f1": 0.4, "n_search": 1, "answer": "Indian Army", "gold_found": 0, "agent_tokens": 24}
+{"qid": "5ab266b5554299340b5254b4", "em": 0.0, "f1": 0.0, "n_search": 2, "answer": "None of the provided options identify the first chairman of the Moneybomb PAC. The term \"Moneybomb\" refers to a fundraising event, not a PAC. Therefore, the question contains a factual error or misstatement.", "gold_found": 0, "agent_tokens": 80}
+{"qid": "5a84574455429933447460e6", "em": 1.0, "f1": 1.0, "n_search": 2, "answer": "2015", "gold_found": 0, "agent_tokens": 39}
+{"qid": "5ab6fcf55542991d32223718", "em": 0.0, "f1": 0.0, "n_search": 1, "answer": "None of the provided options indicate a movie produced by Esta Malka Charkham that starred a woman as the lead. The information does not support a clear answer to the question.", "gold_found": 0, "agent_tokens": 68}
+{"qid": "5a77aa095542995d83181260", "em": 0.0, "f1": 0.0, "n_search": 1, "answer": "F111 engine", "gold_found": 0, "agent_tokens": 35}
+{"qid": "5a74bc1555429929fddd84dd", "em": 0.0, "f1": 0.0, "n_search": 2, "answer": "Fantastic Mr. Fox was released first", "gold_found": 1, "agent_tokens": 40}
+{"qid": "5abae3205542996cc5e49edc", "em": 0.0, "f1": 0.5714285714285715, "n_search": 1, "answer": "Booker Prize", "gold_found": 0, "agent_tokens": 35}
+{"qid": "5ade9c9c5542997c77adee8c", "em": 0.0, "f1": 0.0, "n_search": 1, "answer": "Storm Over the Nile", "gold_found": 0, "agent_tokens": 31}
+{"qid": "5abdf72055429976d4830a37", "em": 1.0, "f1": 1.0, "n_search": 3, "answer": "June", "gold_found": 1, "agent_tokens": 76}
+{"qid": "5a75e05c55429976ec32bc5f", "em": 0.0, "f1": 0.0, "n_search": 2, "answer": "2931000", "gold_found": 0, "agent_tokens": 35}
+{"qid": "5a84b2995542994c784dda11", "em": 0.0, "f1": 0.6666666666666666, "n_search": 2, "answer": "Black Mass, The Other Boleyn Girl, Wild Child, Atonement, Maleficent, The Three Musketeers, The Dark Knight Rises, Magic Magic, One Percent More Humid", "gold_found": 1, "agent_tokens": 68}
+{"qid": "5a7c78c955429935c91b51d2", "em": 1.0, "f1": 1.0, "n_search": 2, "answer": "631,486", "gold_found": 1, "agent_tokens": 44}
+{"qid": "5a8b7dab5542997f31a41d4c", "em": 0.0, "f1": 0.5714285714285715, "n_search": 1, "answer": "Arrowhead Stadium and Kauffman Stadium", "gold_found": 0, "agent_tokens": 41}
+{"qid": "5ac11201554299294b21908c", "em": 0.0, "f1": 0.0, "n_search": 1, "answer": "Rochester Hills, Michigan", "gold_found": 0, "agent_tokens": 23}
+{"qid": "5add00775542992c1e3a2503", "em": 1.0, "f1": 1.0, "n_search": 2, "answer": "Nathan Rothschild", "gold_found": 1, "agent_tokens": 51}
+{"qid": "5ae141475542997b2ef7d185", "em": 0.0, "f1": 0.0, "n_search": 4, "answer": "comedy", "gold_found": 0, "agent_tokens": 140}
+{"qid": "5adce2ee5542992c1e3a2461", "em": 1.0, "f1": 1.0, "n_search": 1, "answer": "Tampa", "gold_found": 0, "agent_tokens": 24}
+{"qid": "5a83b1e75542990548d0b220", "em": 1.0, "f1": 1.0, "n_search": 1, "answer": "Screenwriter", "gold_found": 1, "agent_tokens": 25}
+{"qid": "5ac4e03f5542995c82c4ad75", "em": 0.0, "f1": 0.2222222222222222, "n_search": 1, "answer": "The stars of the 2008 South Korean movie \"The Chaser\" were Lee Min-ki and Kim Soo-hyun.", "gold_found": 0, "agent_tokens": 73}
+{"qid": "5ac02edb554299294b218f41", "em": 1.0, "f1": 1.0, "n_search": 1, "answer": "Phil Collins", "gold_found": 1, "agent_tokens": 30}
+{"qid": "5ae083b75542993d6555eb85", "em": 1.0, "f1": 1.0, "n_search": 1, "answer": "Jean Acker", "gold_found": 1, "agent_tokens": 39}
+{"qid": "5ac2455e55429951e9e68512", "em": 1.0, "f1": 1.0, "n_search": 2, "answer": "Microcachrys", "gold_found": 1, "agent_tokens": 44}
+{"qid": "5a8f8e4d55429918e830d260", "em": 0.0, "f1": 0.2727272727272727, "n_search": 1, "answer": "The setting for the animated sitcom \"Family Guy\" is a fictional suburb of Massachusetts, specifically the fictional town of Quahog.", "gold_found": 0, "agent_tokens": 50}
+{"qid": "5ae0504055429942ec259c6a", "em": 1.0, "f1": 1.0, "n_search": 2, "answer": "Syzygium", "gold_found": 1, "agent_tokens": 36}
+{"qid": "5ae35b6b5542990afbd1e116", "em": 1.0, "f1": 1.0, "n_search": 1, "answer": "Rebirth", "gold_found": 0, "agent_tokens": 31}
+{"qid": "5a7e0c045542995f4f4023c5", "em": 0.0, "f1": 0.1818181818181818, "n_search": 1, "answer": "Saul Metzstein was born first, on December 30, 1970, while Doug Liman was born on July 24, 1965.", "gold_found": 1, "agent_tokens": 61}
+{"qid": "5ae6940e5542991bbc97613f", "em": 0.0, "f1": 0.6666666666666666, "n_search": 2, "answer": "River Pedieos", "gold_found": 1, "agent_tokens": 39}
+{"qid": "5add596f5542990dbb2f7e4d", "em": 0.0, "f1": 0.0, "n_search": 1, "answer": "Monsieur Roger LeClerc", "gold_found": 0, "agent_tokens": 33}
+{"qid": "5a7283365542991f9a20c4b2", "em": 1.0, "f1": 1.0, "n_search": 1, "answer": "Rule of three", "gold_found": 1, "agent_tokens": 28}
+{"qid": "5a8682755542996432c571cf", "em": 0.0, "f1": 0.5, "n_search": 1, "answer": "Morocco", "gold_found": 0, "agent_tokens": 22}
+{"qid": "5ab6c4e055429953192ad386", "em": 0.0, "f1": 0.6153846153846153, "n_search": 2, "answer": "Emmy Award for co-directing the 2002 Winter Olympics opening ceremony", "gold_found": 0, "agent_tokens": 87}
+{"qid": "5a7dbf4e5542990b8f503a68", "em": 1.0, "f1": 1.0, "n_search": 2, "answer": "Chris Hemsworth", "gold_found": 1, "agent_tokens": 54}
+{"qid": "5ae21ef35542994d89d5b35d", "em": 1.0, "f1": 1.0, "n_search": 2, "answer": "Washington Huskies", "gold_found": 1, "agent_tokens": 74}
+{"qid": "5adf03b35542993a75d263d3", "em": 0.0, "f1": 0.0, "n_search": 1, "answer": "Paris", "gold_found": 0, "agent_tokens": 21}
+{"qid": "5a8ba3ff55429971feec4744", "em": 0.0, "f1": 0.2, "n_search": 1, "answer": "President of the United States", "gold_found": 0, "agent_tokens": 24}
+{"qid": "5a907bf05542995651fb5164", "em": 0.0, "f1": 0.6666666666666666, "n_search": 1, "answer": "1522 miles", "gold_found": 1, "agent_tokens": 32}
+{"qid": "5a8c65a1554299585d9e3680", "em": 1.0, "f1": 1.0, "n_search": 1, "answer": "French Canadians", "gold_found": 1, "agent_tokens": 44}
+{"qid": "5abc219655429959677d6a1d", "em": 0.0, "f1": 0.0, "n_search": 2, "answer": "Star Crossed", "gold_found": 0, "agent_tokens": 43}
+{"qid": "5ab915ad55429919ba4e239c", "em": 1.0, "f1": 1.0, "n_search": 1, "answer": "Jimmy Ellis", "gold_found": 0, "agent_tokens": 32}
+{"qid": "5a75e814554299109176e5c7", "em": 1.0, "f1": 1.0, "n_search": 1, "answer": "Gregg Harper", "gold_found": 0, "agent_tokens": 27}
+{"qid": "5a7b1a225542992d025e6770", "em": 0.0, "f1": 0.0, "n_search": 1, "answer": "", "gold_found": 0, "agent_tokens": 91}
+{"qid": "5a7f35015542992e7d278c8a", "em": 1.0, "f1": 1.0, "n_search": 2, "answer": "1754", "gold_found": 1, "agent_tokens": 42}
+{"qid": "5ac5382c5542996feb3fea43", "em": 1.0, "f1": 1.0, "n_search": 2, "answer": "1986", "gold_found": 1, "agent_tokens": 35}
+{"qid": "5a881ea055429938390d3ef3", "em": 1.0, "f1": 1.0, "n_search": 1, "answer": "Albany High School", "gold_found": 0, "agent_tokens": 29}
+{"qid": "5adfff0755429925eb1afbce", "em": 0.0, "f1": 0.0, "n_search": 1, "answer": "Papoose Lake", "gold_found": 0, "agent_tokens": 26}
+{"qid": "5a7717635542994aec3b71e3", "em": 0.0, "f1": 0.0, "n_search": 1, "answer": "Dan Schneider", "gold_found": 0, "agent_tokens": 31}
+{"qid": "5a7f5e0455429969796c1a12", "em": 0.0, "f1": 0.0, "n_search": 2, "answer": "None of the provided sources mention a specific movie that Spill.com gave a final review to or the director of such a movie. Therefore, the question cannot be answered with the given information.", "gold_found": 0, "agent_tokens": 81}
+{"qid": "5ae1e11c554299234fd04335", "em": 0.0, "f1": 0.15384615384615385, "n_search": 2, "answer": "Both Neijiang and Weifang are classified as prefecture-level cities in China.", "gold_found": 0, "agent_tokens": 63}
+{"qid": "5a71299e5542994082a3e5fe", "em": 0.0, "f1": 0.5, "n_search": 1, "answer": "Blood pudding", "gold_found": 1, "agent_tokens": 31}
+{"qid": "5a801e845542992097ad2fd9", "em": 0.0, "f1": 0.3636363636363636, "n_search": 1, "answer": "TV Guide produces more print editions yearly than Nautilus.", "gold_found": 1, "agent_tokens": 35}
+{"qid": "5a81ff62554299676cceb1c4", "em": 0.0, "f1": 0.0, "n_search": 1, "answer": "Film production and direction", "gold_found": 1, "agent_tokens": 37}
+{"qid": "5a875154554299211dda2be7", "em": 1.0, "f1": 1.0, "n_search": 2, "answer": "Mickey Gilley", "gold_found": 1, "agent_tokens": 34}
+{"qid": "5ae73d505542991e8301cc2c", "em": 1.0, "f1": 1.0, "n_search": 1, "answer": "Mathieu Kassovitz", "gold_found": 1, "agent_tokens": 34}
+{"qid": "5a778d7855429967ab1051fa", "em": 1.0, "f1": 1.0, "n_search": 1, "answer": "Pyotr Ilyich Tchaikovsky", "gold_found": 1, "agent_tokens": 50}
+{"qid": "5a81778355429926c1cdad2e", "em": 1.0, "f1": 1.0, "n_search": 1, "answer": "Lake Wallace", "gold_found": 0, "agent_tokens": 24}
+{"qid": "5ab262e2554299722f9b4cfd", "em": 1.0, "f1": 1.0, "n_search": 1, "answer": "45,698", "gold_found": 1, "agent_tokens": 38}
+{"qid": "5ab72a025542992aa3b8c7b8", "em": 1.0, "f1": 1.0, "n_search": 1, "answer": "documentary", "gold_found": 0, "agent_tokens": 31}
+{"qid": "5ab5a7f45542997d4ad1f1a5", "em": 0.0, "f1": 0.0, "n_search": 1, "answer": "NASA Astrobiology Institute (NAI)", "gold_found": 0, "agent_tokens": 29}
+{"qid": "5ade286e5542997c77aded81", "em": 0.0, "f1": 0.19999999999999998, "n_search": 2, "answer": "Catfish and the Bottlemen have been around longer than The Lumineers.", "gold_found": 1, "agent_tokens": 56}
+{"qid": "5a8463545542990548d0b2a3", "em": 1.0, "f1": 1.0, "n_search": 2, "answer": "Supervisor of the royal works", "gold_found": 1, "agent_tokens": 67}
+{"qid": "5add95035542990dbb2f7e77", "em": 0.0, "f1": 0.0, "n_search": 1, "answer": "Cherie Currie and Steve Augeri were both musicians.", "gold_found": 0, "agent_tokens": 32}
+{"qid": "5a8c7232554299585d9e36a6", "em": 1.0, "f1": 1.0, "n_search": 1, "answer": "Malta", "gold_found": 0, "agent_tokens": 50}
+{"qid": "5a8b63fa55429950cd6afcd7", "em": 0.0, "f1": 0.0, "n_search": 1, "answer": "Bangor", "gold_found": 0, "agent_tokens": 22}
+{"qid": "5a728f745542991f9a20c4e6", "em": 0.0, "f1": 0.15384615384615385, "n_search": 1, "answer": "Elle was founded first, in 1945, while Diva was launched in 1994.", "gold_found": 1, "agent_tokens": 45}
+{"qid": "5a7f669a5542994857a76729", "em": 0.0, "f1": 0.0, "n_search": 1, "answer": "Sam Stone", "gold_found": 0, "agent_tokens": 39}
+{"qid": "5abd68b45542993062266c77", "em": 0.0, "f1": 0.0, "n_search": 4, "answer": "", "gold_found": 0, "agent_tokens": 110}
+{"qid": "5a890b895542995153361278", "em": 0.0, "f1": 0.6666666666666666, "n_search": 1, "answer": "Fridtjof Nansen", "gold_found": 1, "agent_tokens": 32}
+{"qid": "5a792ad055429907847277d1", "em": 0.0, "f1": 0.0, "n_search": 4, "answer": "It's not possible to determine the correct 4-D film attraction based on the provided information.", "gold_found": 0, "agent_tokens": 132}
+{"qid": "5a74ce9655429974ef308c6c", "em": 0.0, "f1": 0.6666666666666666, "n_search": 1, "answer": "Lush", "gold_found": 1, "agent_tokens": 28}
+{"qid": "5a84b5975542991dd0999da3", "em": 1.0, "f1": 1.0, "n_search": 2, "answer": "Province of Canterbury", "gold_found": 0, "agent_tokens": 40}
+{"qid": "5ac35a7e554299741d48a257", "em": 0.0, "f1": 0.6666666666666666, "n_search": 1, "answer": "Norwegian", "gold_found": 0, "agent_tokens": 29}
+{"qid": "5abd9b5255429924427fd06a", "em": 0.0, "f1": 0.0, "n_search": 1, "answer": "Woodsy Owl", "gold_found": 1, "agent_tokens": 25}
+{"qid": "5a8b91d25542995d1e6f13fc", "em": 0.0, "f1": 0.8, "n_search": 1, "answer": "Tennis player", "gold_found": 1, "agent_tokens": 28}
+{"qid": "5a72f0e25542991f9a20c5cf", "em": 0.0, "f1": 0.4, "n_search": 0, "answer": "Anne of Green Gables", "gold_found": 0, "agent_tokens": 11}
+{"qid": "5a90ba1b55429933b8a205c6", "em": 0.0, "f1": 0.33333333333333337, "n_search": 1, "answer": "Fabio Fognini has a better career-high singles ranking than Daniel Vacek.", "gold_found": 1, "agent_tokens": 43}
+{"qid": "5ac1c4e85542994ab5c67e0c", "em": 0.0, "f1": 0.0, "n_search": 4, "answer": "Team USA cover of NBA 2K16 features LeBron James", "gold_found": 0, "agent_tokens": 111}
+{"qid": "5ac033495542996f0d89cb59", "em": 0.0, "f1": 0.33333333333333337, "n_search": 1, "answer": "four", "gold_found": 1, "agent_tokens": 28}
+{"qid": "5abeebe25542993fe9a41d9c", "em": 1.0, "f1": 1.0, "n_search": 1, "answer": "Joseph Conrad", "gold_found": 1, "agent_tokens": 31}
+{"qid": "5a7d2ecc5542995ed0d16629", "em": 1.0, "f1": 1.0, "n_search": 1, "answer": "It's Always Sunny in Philadelphia", "gold_found": 1, "agent_tokens": 25}
+{"qid": "5a7f924c55429969796c1aba", "em": 0.0, "f1": 0.0, "n_search": 1, "answer": "Shaun Micallef", "gold_found": 0, "agent_tokens": 51}
+{"qid": "5a8763475542996e4f3087c0", "em": 0.0, "f1": 0.0, "n_search": 3, "answer": "IndyCar Series", "gold_found": 0, "agent_tokens": 74}
+{"qid": "5ae4e2ca55429908b63264aa", "em": 0.0, "f1": 0.5, "n_search": 1, "answer": "John May", "gold_found": 0, "agent_tokens": 26}
+{"qid": "5ae6638555429908198fa5ba", "em": 0.0, "f1": 0.0, "n_search": 1, "answer": "Mid-American Conference", "gold_found": 0, "agent_tokens": 27}
+{"qid": "5adcca7f5542994ed6169c06", "em": 0.0, "f1": 0.0, "n_search": 4, "answer": "2005", "gold_found": 0, "agent_tokens": 99}
+{"qid": "5a7782b95542995d8318117f", "em": 1.0, "f1": 1.0, "n_search": 1, "answer": "Travelers", "gold_found": 0, "agent_tokens": 28}
+{"qid": "5a7a45425542990783324ee2", "em": 0.0, "f1": 0.6666666666666666, "n_search": 1, "answer": "Landry's, Inc.", "gold_found": 0, "agent_tokens": 22}
+{"qid": "5ab83f9f5542990e739ec891", "em": 1.0, "f1": 1.0, "n_search": 1, "answer": "North America", "gold_found": 0, "agent_tokens": 29}
+{"qid": "5ae1d4e75542997f29b3c143", "em": 0.0, "f1": 0.0, "n_search": 1, "answer": "None of the listed individuals are members of Northern Kings.", "gold_found": 0, "agent_tokens": 40}
+{"qid": "5ae4606c5542996836b02c91", "em": 0.0, "f1": 0.16666666666666669, "n_search": 2, "answer": "Fourth-largest media group in the world in terms of revenue in 2014", "gold_found": 1, "agent_tokens": 62}
+{"qid": "5adf4ba65542992d7e9f931c", "em": 0.0, "f1": 0.0, "n_search": 1, "answer": "The Rescuers Down Under", "gold_found": 0, "agent_tokens": 31}
+{"qid": "5ab2eff05542991669774140", "em": 1.0, "f1": 1.0, "n_search": 1, "answer": "Greater Rochester International Airport", "gold_found": 0, "agent_tokens": 30}
+{"qid": "5ae0e0125542993d6555ec79", "em": 0.0, "f1": 0.6666666666666666, "n_search": 1, "answer": "Pierre Boulez", "gold_found": 1, "agent_tokens": 34}
+{"qid": "5a8b6ac055429949d91db5a5", "em": 1.0, "f1": 1.0, "n_search": 1, "answer": "Donald Sterling", "gold_found": 1, "agent_tokens": 36}
+{"qid": "5ab70c41554299110f219a9d", "em": 1.0, "f1": 1.0, "n_search": 1, "answer": "John Snow", "gold_found": 0, "agent_tokens": 32}
+{"qid": "5a8318955542990548d0b177", "em": 0.0, "f1": 0.0, "n_search": 2, "answer": "2", "gold_found": 1, "agent_tokens": 47}
+{"qid": "5ab9560855429970cfb8ea73", "em": 0.0, "f1": 0.6666666666666666, "n_search": 2, "answer": "13", "gold_found": 1, "agent_tokens": 59}
+{"qid": "5a8434445542996488c2e517", "em": 0.0, "f1": 0.23529411764705882, "n_search": 2, "answer": "Ozzy Osbourne has released more solo albums than Curt Smith (11 vs. 4).", "gold_found": 1, "agent_tokens": 55}
+{"qid": "5a72b3335542994cef4bc3dc", "em": 0.0, "f1": 0.0, "n_search": 1, "answer": "Irish Parliamentary Party", "gold_found": 1, "agent_tokens": 25}
+{"qid": "5a7c221f554299683c1c62d2", "em": 0.0, "f1": 0.0, "n_search": 1, "answer": "West Chesterfield", "gold_found": 0, "agent_tokens": 49}
+{"qid": "5a7bb2595542995eb53be99b", "em": 0.0, "f1": 0.0, "n_search": 2, "answer": "", "gold_found": 1, "agent_tokens": 85}
+{"qid": "5ae73acb5542991e8301cc07", "em": 1.0, "f1": 1.0, "n_search": 1, "answer": "Drifting", "gold_found": 0, "agent_tokens": 26}
+{"qid": "5abe34095542993f32c2a088", "em": 0.0, "f1": 0.0, "n_search": 1, "answer": "20 years", "gold_found": 0, "agent_tokens": 24}
+{"qid": "5adc6ded55429947ff17395d", "em": 0.0, "f1": 0.0, "n_search": 1, "answer": "Avianca", "gold_found": 0, "agent_tokens": 28}
+{"qid": "5a8a5bd355429970aeb702b9", "em": 1.0, "f1": 1.0, "n_search": 2, "answer": "Lithuania", "gold_found": 1, "agent_tokens": 34}
+{"qid": "5a7a4f405542994f819ef1c0", "em": 0.0, "f1": 0.0, "n_search": 1, "answer": "Carlos Knight", "gold_found": 0, "agent_tokens": 25}
+{"qid": "5ae4932855429970de88d9b8", "em": 0.0, "f1": 0.8, "n_search": 1, "answer": "Panera Bread", "gold_found": 1, "agent_tokens": 35}
+{"qid": "5abce87e5542993a06baf9a5", "em": 0.0, "f1": 0.09523809523809523, "n_search": 1, "answer": "William Herschel, who discovered NGC 3610, had no known military role before reaching Britain; he was an astronomer.", "gold_found": 0, "agent_tokens": 63}
+{"qid": "5ae4d2a55542990ba0bbb161", "em": 0.0, "f1": 0.0, "n_search": 1, "answer": "Candombl\u00e9", "gold_found": 0, "agent_tokens": 23}
+{"qid": "5a771de05542993569682cc8", "em": 1.0, "f1": 1.0, "n_search": 1, "answer": "Sadar Bazaar", "gold_found": 1, "agent_tokens": 27}
+{"qid": "5ae1c90e554299234fd042f7", "em": 0.0, "f1": 0.0, "n_search": 1, "answer": "None of the listed individuals were CEOs of FedEx who becked Value America. Value America was a separate dot-com company founded by Craig Winn and Rex Scatena, not affiliated with FedEx.", "gold_found": 0, "agent_tokens": 60}
+{"qid": "5a881d2355429938390d3eeb", "em": 0.0, "f1": 0.0, "n_search": 1, "answer": "Phil Stacey", "gold_found": 0, "agent_tokens": 29}
+{"qid": "5ac283f7554299677310254a", "em": 0.0, "f1": 0.47058823529411764, "n_search": 2, "answer": "Xinghua, Jiangsu is a county-level city; Baiyin is a prefecture-level city and not a county-level city.", "gold_found": 1, "agent_tokens": 63}
+{"qid": "5adfc35755429906c02daa30", "em": 1.0, "f1": 1.0, "n_search": 1, "answer": "Bill Ponsford", "gold_found": 1, "agent_tokens": 26}
+{"qid": "5ab42b8955429942dd415ea6", "em": 1.0, "f1": 1.0, "n_search": 1, "answer": "Bourbon County", "gold_found": 1, "agent_tokens": 31}
+{"qid": "5a85f4425542994775f606c4", "em": 0.0, "f1": 0.6666666666666666, "n_search": 1, "answer": "Nature documentary", "gold_found": 0, "agent_tokens": 30}
+{"qid": "5ab43b9d5542990594ba9bc3", "em": 0.0, "f1": 0.8, "n_search": 1, "answer": "Richard Bong", "gold_found": 0, "agent_tokens": 30}
+{"qid": "5ae1091055429920d523429b", "em": 1.0, "f1": 1.0, "n_search": 4, "answer": "Polihale State Park", "gold_found": 1, "agent_tokens": 70}
+{"qid": "5a7ab1e955429931da12c95d", "em": 0.0, "f1": 0.0, "n_search": 2, "answer": "Manoa, Hawaii", "gold_found": 1, "agent_tokens": 51}
+{"qid": "5ae0968955429924de1b7105", "em": 0.0, "f1": 0.34782608695652173, "n_search": 1, "answer": "The band that changed its name from Pre-Creedence to Creedence Clearwater Revival was active in the late 1960s and early 1970s.", "gold_found": 1, "agent_tokens": 62}
+{"qid": "5ab819065542995dae37ea3c", "em": 0.0, "f1": 0.18181818181818182, "n_search": 2, "answer": "Mike Muir has worked with more bands than Paul Di'Anno.", "gold_found": 1, "agent_tokens": 44}
+{"qid": "5ab4028555429976abd1bd2b", "em": 0.0, "f1": 0.0, "n_search": 4, "answer": "", "gold_found": 0, "agent_tokens": 76}
+{"qid": "5a7f5c9f55429969796c1a0f", "em": 1.0, "f1": 1.0, "n_search": 1, "answer": "Spring City", "gold_found": 0, "agent_tokens": 29}
+{"qid": "5ac2eaab5542990b17b154a4", "em": 1.0, "f1": 1.0, "n_search": 1, "answer": "Ant-Man", "gold_found": 1, "agent_tokens": 31}
+{"qid": "5abe79c755429976d4830b2a", "em": 0.0, "f1": 0.0, "n_search": 1, "answer": "1453", "gold_found": 0, "agent_tokens": 30}
+{"qid": "5a8787305542996e4f30882d", "em": 0.0, "f1": 0.0, "n_search": 1, "answer": "Anne Fletcher is known for directing other romantic comedies such as \"The Holiday\" (2006) and \"The Break-Up\" (2006), as well as films like \"The Princess Diaries\" series.", "gold_found": 0, "agent_tokens": 78}
+{"qid": "5a7f392b55429934daa2fd26", "em": 0.0, "f1": 0.8, "n_search": 1, "answer": "Maccabi Tel Aviv", "gold_found": 1, "agent_tokens": 32}
+{"qid": "5a90b43455429916514e7523", "em": 0.0, "f1": 0.8, "n_search": 1, "answer": "Sun Valley", "gold_found": 0, "agent_tokens": 25}
+{"qid": "5a81b2505542995ce29dcc32", "em": 1.0, "f1": 1.0, "n_search": 1, "answer": "Riviera", "gold_found": 1, "agent_tokens": 46}
+{"qid": "5abdf8c45542993f32c2a072", "em": 0.0, "f1": 0.5, "n_search": 2, "answer": "Hawaiian coast", "gold_found": 0, "agent_tokens": 47}
+{"qid": "5a89cde555429946c8d6e9c4", "em": 1.0, "f1": 1.0, "n_search": 1, "answer": "Jallianwala Bagh massacre", "gold_found": 0, "agent_tokens": 35}
+{"qid": "5ab1d6545542997061209588", "em": 0.0, "f1": 0.5714285714285714, "n_search": 1, "answer": "Andrea Bocelli, the singer of Cieli di Toscana, became blind at the age of 16.", "gold_found": 0, "agent_tokens": 56}
+{"qid": "5a73c958554299623ed4ac5c", "em": 0.0, "f1": 0.4, "n_search": 2, "answer": "Madrid", "gold_found": 1, "agent_tokens": 36}
+{"qid": "5ae694a15542991bbc976141", "em": 0.0, "f1": 0.0, "n_search": 1, "answer": "Minister Pool is not mentioned in the provided information, so its importance to the Black Country and West Midlands cannot be determined from these sources.", "gold_found": 0, "agent_tokens": 53}
+{"qid": "5ab938db5542996be2020454", "em": 1.0, "f1": 1.0, "n_search": 2, "answer": "Michael Tippett", "gold_found": 1, "agent_tokens": 47}
+{"qid": "5adc9b7a5542994d58a2f679", "em": 0.0, "f1": 0.0, "n_search": 1, "answer": "United States", "gold_found": 0, "agent_tokens": 26}
+{"qid": "5adccdab5542994d58a2f6db", "em": 1.0, "f1": 1.0, "n_search": 1, "answer": "2009", "gold_found": 1, "agent_tokens": 38}
+{"qid": "5adcf83855429947343537e1", "em": 0.0, "f1": 0.0, "n_search": 1, "answer": "The 2012 Olympic event featuring Katsuaki Susa was held at the London Olympic Park in Stratford, East London.", "gold_found": 0, "agent_tokens": 61}
+{"qid": "5a85f98e5542996432c57152", "em": 0.0, "f1": 0.25, "n_search": 1, "answer": "Robert J. Van de Graaff taught at Princeton University.", "gold_found": 0, "agent_tokens": 36}
+{"qid": "5addb0335542995b365fab5e", "em": 0.0, "f1": 0.0, "n_search": 1, "answer": "Netherlands", "gold_found": 1, "agent_tokens": 36}
+{"qid": "5a85eed75542996432c5713b", "em": 0.0, "f1": 0.0, "n_search": 1, "answer": "Oklahoma", "gold_found": 0, "agent_tokens": 32}
+{"qid": "5a7365b155429901807db02a", "em": 1.0, "f1": 1.0, "n_search": 1, "answer": "World War I", "gold_found": 1, "agent_tokens": 31}
+{"qid": "5a7b9fac554299294a54aa2f", "em": 0.0, "f1": 0.0, "n_search": 2, "answer": "", "gold_found": 1, "agent_tokens": 42}
+{"qid": "5ae36ee05542992f92d822c4", "em": 0.0, "f1": 0.0, "n_search": 1, "answer": "August 9, 2017", "gold_found": 0, "agent_tokens": 37}
+{"qid": "5ab1c2bf5542997061209558", "em": 1.0, "f1": 1.0, "n_search": 1, "answer": "University of Missouri", "gold_found": 0, "agent_tokens": 33}
+{"qid": "5a7b086a5542992d025e673a", "em": 0.0, "f1": 0.6666666666666666, "n_search": 1, "answer": "Heinkel", "gold_found": 0, "agent_tokens": 34}
+{"qid": "5abcce3355429965836004a5", "em": 1.0, "f1": 1.0, "n_search": 2, "answer": "1843", "gold_found": 0, "agent_tokens": 75}
+{"qid": "5ae33cf55542992f92d82268", "em": 0.0, "f1": 0.0, "n_search": 1, "answer": "Wanda Jackson", "gold_found": 0, "agent_tokens": 30}
+{"qid": "5ac31129554299741d48a1a2", "em": 0.0, "f1": 0.0, "n_search": 1, "answer": "952", "gold_found": 1, "agent_tokens": 31}
+{"qid": "5abb14a55542992ccd8e7f06", "em": 0.0, "f1": 0.0, "n_search": 1, "answer": "Greg Gianforte's district, Montana's at-large congressional district, has approximately 390,000 constituents.", "gold_found": 0, "agent_tokens": 48}
+{"qid": "5a81a4335542990a1d231e38", "em": 1.0, "f1": 1.0, "n_search": 1, "answer": "Clarence Nash", "gold_found": 0, "agent_tokens": 32}
+{"qid": "5a7293655542991f9a20c4ff", "em": 0.0, "f1": 0.08695652173913043, "n_search": 1, "answer": "There is no 1996 book written by the founder of Media Matters for America, David Brock, based on the provided information.", "gold_found": 0, "agent_tokens": 60}
+{"qid": "5adf39295542992d7e9f92df", "em": 0.0, "f1": 0.2857142857142857, "n_search": 2, "answer": "Apium has more species than Elodea", "gold_found": 1, "agent_tokens": 42}
+{"qid": "5add559e5542992ae4cec511", "em": 0.0, "f1": 0.0, "n_search": 3, "answer": "Mighty Mouse debuted in 1932 with \"Mighty Mouse in the Great Escape\"", "gold_found": 0, "agent_tokens": 70}
+{"qid": "5a8c6ebd5542996e8ac88aa9", "em": 0.0, "f1": 0.0, "n_search": 1, "answer": "Pohang", "gold_found": 0, "agent_tokens": 23}
+{"qid": "5ac4d2cd5542995c82c4ad73", "em": 1.0, "f1": 1.0, "n_search": 1, "answer": "Tampa Bay Lightning", "gold_found": 0, "agent_tokens": 43}
+{"qid": "5a732aaa5542992359bc325a", "em": 0.0, "f1": 0.5, "n_search": 1, "answer": "Tenant management", "gold_found": 0, "agent_tokens": 29}
+{"qid": "5ab2ac3d55429929539467ce", "em": 0.0, "f1": 0.0, "n_search": 1, "answer": "Netherlands", "gold_found": 0, "agent_tokens": 22}
+{"qid": "5a7a96555542990198eaf159", "em": 0.0, "f1": 0.30769230769230765, "n_search": 3, "answer": "Elizabeth Taylor starred in more films than Margaret Landon.", "gold_found": 0, "agent_tokens": 62}
+{"qid": "5a78e3b955429974737f78f1", "em": 0.0, "f1": 0.5714285714285715, "n_search": 1, "answer": "Sherwood Stewart was born first", "gold_found": 1, "agent_tokens": 29}
+{"qid": "5a81e89d5542995ce29dcc72", "em": 0.0, "f1": 0.42857142857142855, "n_search": 1, "answer": "Sergio Ramos captains Real Madrid and Paris Saint-Germain", "gold_found": 0, "agent_tokens": 34}
+{"qid": "5ae5366e5542990ba0bbb22b", "em": 1.0, "f1": 1.0, "n_search": 1, "answer": "Anglo-Saxon Chronicle", "gold_found": 0, "agent_tokens": 36}
+{"qid": "5ae4d15255429908b6326483", "em": 1.0, "f1": 1.0, "n_search": 1, "answer": "Scribner", "gold_found": 1, "agent_tokens": 25}
+{"qid": "5adea83b55429975fa854f53", "em": 0.0, "f1": 0.0, "n_search": 1, "answer": "Nagapattinam", "gold_found": 0, "agent_tokens": 27}
+{"qid": "5ae07c6255429924de1b70d6", "em": 0.0, "f1": 0.5, "n_search": 2, "answer": "70 mph", "gold_found": 1, "agent_tokens": 48}
+{"qid": "5ab2f4c95542991669774155", "em": 0.0, "f1": 0.8571428571428571, "n_search": 1, "answer": "Alfred von Schlieffen", "gold_found": 1, "agent_tokens": 29}
+{"qid": "5ae2120c5542997283cd23ac", "em": 0.0, "f1": 0.5, "n_search": 4, "answer": "Arbors Records", "gold_found": 1, "agent_tokens": 84}
+{"qid": "5adbfaa655429947ff173888", "em": 0.0, "f1": 0.24242424242424246, "n_search": 1, "answer": "Adena Friedman was formerly the managing director and CFO of The Carlyle Group, which specializes in private equity, real estate, infrastructure, and alternative investments.", "gold_found": 0, "agent_tokens": 53}
+{"qid": "5a7b85c4554299294a54a9d7", "em": 0.0, "f1": 0.6666666666666666, "n_search": 1, "answer": "Class A motorhome", "gold_found": 1, "agent_tokens": 34}
+{"qid": "5ade09a15542995b365fabdf", "em": 0.0, "f1": 0.0, "n_search": 0, "answer": "There is no record of a Naperville Central High School quarterback becoming the 1988 starting quarterback for the Leicester Panthers. This appears to be a factual error or confusion.", "gold_found": 0, "agent_tokens": 41}
+{"qid": "5a8836445542997e5c09a5a5", "em": 0.0, "f1": 0.0, "n_search": 1, "answer": "Private", "gold_found": 0, "agent_tokens": 28}
+{"qid": "5ac3908e554299741d48a297", "em": 0.0, "f1": 0.0, "n_search": 4, "answer": "Light Heavyweight division", "gold_found": 0, "agent_tokens": 78}
+{"qid": "5a739d8755429978a71e9048", "em": 0.0, "f1": 0.23529411764705882, "n_search": 1, "answer": "Stanford Chaparral is older, as it began in 1899, while Dime Magazine started in 2001.", "gold_found": 1, "agent_tokens": 53}
+{"qid": "5ac29cf8554299218029dac2", "em": 0.0, "f1": 0.0, "n_search": 4, "answer": "There is no known collaboration between Sabrina Carpenter and another American actress on the song \"Take On The World.\" The song is not attributed to such a performance in available records.", "gold_found": 0, "agent_tokens": 112}
+{"qid": "5ae5ead6554299546bf82fd0", "em": 1.0, "f1": 1.0, "n_search": 1, "answer": "Towards the Sun", "gold_found": 1, "agent_tokens": 38}
+{"qid": "5ae20c245542997283cd2367", "em": 0.0, "f1": 0.21428571428571427, "n_search": 1, "answer": "Hina is derived from the dye prepared in areas where the Lawsonia inermis plant grows, such as parts of India, the Middle East, and North Africa.", "gold_found": 0, "agent_tokens": 49}
+{"qid": "5ae6c7b35542992ae0d1639c", "em": 0.0, "f1": 0.0, "n_search": 1, "answer": "Rolling Stone", "gold_found": 0, "agent_tokens": 44}
+{"qid": "5abd6cb955429933744ab7cd", "em": 0.0, "f1": 0.6666666666666666, "n_search": 1, "answer": "Norse mythology", "gold_found": 0, "agent_tokens": 26}
+{"qid": "5ac009bf5542997d642959a7", "em": 0.0, "f1": 0.0, "n_search": 1, "answer": "Washington State University is named after Washington, the state, and the city of Pullman is its location; it is not named after a person.", "gold_found": 0, "agent_tokens": 48}
+{"qid": "5a7a633a55429941d65f2609", "em": 0.0, "f1": 0.5714285714285715, "n_search": 1, "answer": "Jang Hyun-seung was born last.", "gold_found": 1, "agent_tokens": 35}
+{"qid": "5abb6ece5542992ccd8e7f40", "em": 0.0, "f1": 0.19999999999999998, "n_search": 1, "answer": "InStyle was founded more recently than Godey's Lady's Book.", "gold_found": 0, "agent_tokens": 30}
+{"qid": "5ae0aaf455429945ae959401", "em": 0.0, "f1": 0.09523809523809523, "n_search": 1, "answer": "None of the provided sources indicate Chris Williams' last club in the National League North. Further information is needed.", "gold_found": 0, "agent_tokens": 41}
+{"qid": "5ab446875542990594ba9bea", "em": 0.0, "f1": 0.6666666666666666, "n_search": 2, "answer": "Veyyil (2006)", "gold_found": 1, "agent_tokens": 51}
+{"qid": "5a77c15f5542997042120b1c", "em": 1.0, "f1": 1.0, "n_search": 1, "answer": "Leafcutter John", "gold_found": 0, "agent_tokens": 28}
+{"qid": "5a8e1577554299068b959e54", "em": 0.0, "f1": 0.4, "n_search": 1, "answer": "Film director and producer", "gold_found": 1, "agent_tokens": 28}
+{"qid": "5ab926bc554299131ca42285", "em": 0.0, "f1": 0.8235294117647058, "n_search": 1, "answer": "win world titles in all four of the lowest weight classes", "gold_found": 0, "agent_tokens": 36}
+{"qid": "5a726ba35542997f827839c0", "em": 0.0, "f1": 0.0, "n_search": 1, "answer": "None of the listed drivers born in 1937 participated in the 1971 Canadian Grand Prix.", "gold_found": 0, "agent_tokens": 60}
+{"qid": "5add61d65542995b365fab21", "em": 0.0, "f1": 0.0, "n_search": 2, "answer": "World Summit of Nobel Peace Laureates", "gold_found": 1, "agent_tokens": 45}
+{"qid": "5ae0a09a5542993d6555ebc9", "em": 0.0, "f1": 0.12121212121212122, "n_search": 2, "answer": "Eugene Onegin had more contributions from friends of the composer (Tchaikovsky), such as Konstantin Shilovsky, compared to The Devil and Kate, which had no notable contributions from friends of Dvo\u0159\u00e1k in the provided sources.", "gold_found": 1, "agent_tokens": 94}
+{"qid": "5ae04ea555429924de1b709e", "em": 0.0, "f1": 0.0, "n_search": 1, "answer": "The neighborhood is named after General John A. Rawlins, a U.S. Army general and former Secretary of War.", "gold_found": 0, "agent_tokens": 43}
+{"qid": "5abe36745542991f66106101", "em": 1.0, "f1": 1.0, "n_search": 2, "answer": "North Greenwich Arena", "gold_found": 1, "agent_tokens": 65}
+{"qid": "5ae764a85542997b22f6a720", "em": 0.0, "f1": 0.4444444444444444, "n_search": 2, "answer": "Chaminade High School in New York", "gold_found": 0, "agent_tokens": 42}
+{"qid": "5a89dd4d554299669944a5e3", "em": 1.0, "f1": 1.0, "n_search": 1, "answer": "Blue Grass Airport", "gold_found": 0, "agent_tokens": 25}
+{"qid": "5a8a203c55429970aeb7026d", "em": 1.0, "f1": 1.0, "n_search": 1, "answer": "Dutch Shepherd", "gold_found": 1, "agent_tokens": 32}
+{"qid": "5ab44cd555429942dd415f10", "em": 0.0, "f1": 0.0, "n_search": 1, "answer": "Tigres UANL", "gold_found": 0, "agent_tokens": 31}
+{"qid": "5a84f5195542994c784dda9d", "em": 0.0, "f1": 0.5714285714285715, "n_search": 2, "answer": "Israeli Ambassador to the United States", "gold_found": 1, "agent_tokens": 47}
+{"qid": "5a7fc21455429969796c1b4b", "em": 1.0, "f1": 1.0, "n_search": 2, "answer": "Stephen Mangan", "gold_found": 1, "agent_tokens": 50}
+{"qid": "5a7335b55542992359bc3290", "em": 0.0, "f1": 0.0, "n_search": 1, "answer": "The Gaslight Anthem released the 2012 record \"Hold You Up\" on red vinyl.", "gold_found": 0, "agent_tokens": 41}
+{"qid": "5ab3f8c25542992ade7c6f02", "em": 0.0, "f1": 0.6666666666666666, "n_search": 2, "answer": "Marcel Duchamp", "gold_found": 1, "agent_tokens": 35}
+{"qid": "5a8a07af55429970aeb70222", "em": 0.0, "f1": 0.5454545454545454, "n_search": 1, "answer": "Orlando International Airport served more people in 2015.", "gold_found": 1, "agent_tokens": 45}
+{"qid": "5a77ca3955429967ab1052a3", "em": 0.0, "f1": 0.2857142857142857, "n_search": 1, "answer": "Splendor is newer than Power Grid.", "gold_found": 1, "agent_tokens": 30}
+{"qid": "5a77c60255429967ab105285", "em": 0.0, "f1": 0.3333333333333333, "n_search": 1, "answer": "Emil Wolf advanced theories in physical optics, including diffraction, coherence properties of optical fields, and scattering theory.", "gold_found": 1, "agent_tokens": 43}
+{"qid": "5a88db445542993b751ca88a", "em": 1.0, "f1": 1.0, "n_search": 1, "answer": "Antonio Salieri", "gold_found": 0, "agent_tokens": 50}
+{"qid": "5a7ab51055429927d897bef6", "em": 0.0, "f1": 0.0, "n_search": 2, "answer": "1992", "gold_found": 0, "agent_tokens": 38}
+{"qid": "5ac4ecea55429919431739fd", "em": 0.0, "f1": 0.4, "n_search": 1, "answer": "NBA", "gold_found": 0, "agent_tokens": 24}
+{"qid": "5a8e8bed5542990e94052b47", "em": 0.0, "f1": 0.0, "n_search": 1, "answer": "John Major", "gold_found": 0, "agent_tokens": 36}
+{"qid": "5a8078d85542995d8a8ddf78", "em": 1.0, "f1": 1.0, "n_search": 1, "answer": "Kill Hannah", "gold_found": 1, "agent_tokens": 26}
+{"qid": "5a79f37a5542996a35c17045", "em": 0.0, "f1": 0.13333333333333333, "n_search": 1, "answer": "Butautas attempted to depose his uncle Algirdas between 1370 and 1380.", "gold_found": 0, "agent_tokens": 49}
+{"qid": "5a84e21d5542997b5ce3ff7c", "em": 1.0, "f1": 1.0, "n_search": 1, "answer": "Glee", "gold_found": 1, "agent_tokens": 22}
+{"qid": "5ab91e3255429916710eb117", "em": 0.0, "f1": 0.0, "n_search": 3, "answer": "The WD Weatherford Award in 1998 was won by Denise Giardina for her novel \"Saints and Villains,\" which is set in the Appalachian South.", "gold_found": 0, "agent_tokens": 110}
+{"qid": "5a7e14a65542995ed0d16686", "em": 0.0, "f1": 0.6, "n_search": 3, "answer": "Symphony in Black: A Rhapsody of Negro Life", "gold_found": 1, "agent_tokens": 59}
+{"qid": "5adce3b95542990d50227d56", "em": 1.0, "f1": 1.0, "n_search": 1, "answer": "Film director", "gold_found": 1, "agent_tokens": 27}
+{"qid": "5ae12a4b55429920d52342df", "em": 0.0, "f1": 0.0, "n_search": 1, "answer": "Kabul", "gold_found": 0, "agent_tokens": 21}
+{"qid": "5a8b770f5542995d1e6f13a7", "em": 0.0, "f1": 0.0, "n_search": 4, "answer": "Unknown", "gold_found": 0, "agent_tokens": 55}
+{"qid": "5ae5b81d5542990ba0bbb2c2", "em": 0.0, "f1": 0.0, "n_search": 1, "answer": "Stephanie Kalesavich Buono", "gold_found": 0, "agent_tokens": 40}
+{"qid": "5ab5ceb65542997d4ad1f1e2", "em": 0.0, "f1": 0.0, "n_search": 1, "answer": "Both Tui Flower and Julia Child were known for being pioneering food writers.", "gold_found": 0, "agent_tokens": 33}
+{"qid": "5ade51515542992fa25da745", "em": 0.0, "f1": 0.18181818181818182, "n_search": 1, "answer": "Rudolf Hess stopped serving Hitler in 1941 because he flew solo to Scotland in an attempt to negotiate a peace agreement with the United Kingdom without Hitler's authorization.", "gold_found": 1, "agent_tokens": 58}
+{"qid": "5ab310bb554299233954fef9", "em": 1.0, "f1": 1.0, "n_search": 2, "answer": "John le Carr\u00e9", "gold_found": 1, "agent_tokens": 42}
+{"qid": "5abaee665542992ccd8e7e5f", "em": 0.0, "f1": 0.4, "n_search": 1, "answer": "Saint Benedict", "gold_found": 0, "agent_tokens": 31}
+{"qid": "5ae1faf15542997f29b3c1e3", "em": 1.0, "f1": 1.0, "n_search": 1, "answer": "1919", "gold_found": 1, "agent_tokens": 36}
+{"qid": "5a776cfa5542993735360274", "em": 1.0, "f1": 1.0, "n_search": 1, "answer": "North Dakota", "gold_found": 0, "agent_tokens": 23}
+{"qid": "5a7b735c5542997c3ec9718a", "em": 0.0, "f1": 0.28571428571428575, "n_search": 1, "answer": "off-road trucks", "gold_found": 0, "agent_tokens": 31}
+{"qid": "5a7f68365542994857a7672e", "em": 0.0, "f1": 0.19999999999999998, "n_search": 1, "answer": "Jon Spencer Blues Explosion was formed earlier, in 1991, compared to Unwritten Law, which was formed in 1994.", "gold_found": 0, "agent_tokens": 55}
+{"qid": "5a86265f55429960ec39b625", "em": 0.0, "f1": 0.0, "n_search": 1, "answer": "The region gets its name from Galicia, a region spanning southeastern Poland and western Ukraine.", "gold_found": 0, "agent_tokens": 51}
+{"qid": "5a72d3525542991f9a20c5ab", "em": 1.0, "f1": 1.0, "n_search": 2, "answer": "1905", "gold_found": 1, "agent_tokens": 36}
+{"qid": "5ab474135542991751b4d77b", "em": 1.0, "f1": 1.0, "n_search": 1, "answer": "Best Alternative Music Album", "gold_found": 0, "agent_tokens": 34}
+{"qid": "5ac2070755429964131be2bd", "em": 0.0, "f1": 0.0, "n_search": 1, "answer": "174", "gold_found": 0, "agent_tokens": 29}
+{"qid": "5ade126355429939a52fe7ea", "em": 0.0, "f1": 0.0, "n_search": 1, "answer": "There is no film based on \"Boston Strong\" that features Alex McKenna.", "gold_found": 0, "agent_tokens": 36}
+{"qid": "5a7a59d15542996c55b2dd67", "em": 0.0, "f1": 0.8571428571428571, "n_search": 1, "answer": "Diamond, Eve, and Trina", "gold_found": 1, "agent_tokens": 39}
+{"qid": "5a7ed5af5542994959419a84", "em": 0.0, "f1": 0.42857142857142855, "n_search": 2, "answer": "Kitchens of Distinction has more members (3) than Royal Blood (2).", "gold_found": 1, "agent_tokens": 50}
+{"qid": "5ab828f25542992aa3b8c8a3", "em": 1.0, "f1": 1.0, "n_search": 1, "answer": "Bruce Grobbelaar", "gold_found": 1, "agent_tokens": 50}
+{"qid": "5abd0b9a5542996e802b46b7", "em": 1.0, "f1": 1.0, "n_search": 2, "answer": "Ted", "gold_found": 1, "agent_tokens": 38}
+{"qid": "5a7b537555429927d897bf90", "em": 0.0, "f1": 0.06060606060606061, "n_search": 2, "answer": "European culture: The Little Brown Stein is derived from German culture, as \"stein\" means \"stone\" or \"mug\" in German, and the tradition of using mugs or steins as trophies is rooted in German customs.", "gold_found": 0, "agent_tokens": 110}
+{"qid": "5a90945755429933b8a2056c", "em": 1.0, "f1": 1.0, "n_search": 2, "answer": "Pinellas County", "gold_found": 1, "agent_tokens": 45}
+{"qid": "5adc0644554299438c868d08", "em": 1.0, "f1": 1.0, "n_search": 2, "answer": "1999", "gold_found": 0, "agent_tokens": 40}
+{"qid": "5ae6b6065542991bbc976168", "em": 1.0, "f1": 1.0, "n_search": 1, "answer": "Scott Adkins", "gold_found": 1, "agent_tokens": 48}
+{"qid": "5ae7b40e5542994a481bbdbd", "em": 0.0, "f1": 0.0, "n_search": 1, "answer": "Cliff Richard", "gold_found": 0, "agent_tokens": 31}
+{"qid": "5a869e845542991e7718166f", "em": 1.0, "f1": 1.0, "n_search": 1, "answer": "Jay Park", "gold_found": 1, "agent_tokens": 37}
+{"qid": "5ae7eefd554299540e5a56b6", "em": 0.0, "f1": 0.8, "n_search": 1, "answer": "Leon Uris", "gold_found": 0, "agent_tokens": 28}
+{"qid": "5a7da3a95542990b8f5039e6", "em": 0.0, "f1": 0.0, "n_search": 4, "answer": "Outfielder", "gold_found": 0, "agent_tokens": 111}
+{"qid": "5ab965bb554299743d22eb56", "em": 1.0, "f1": 1.0, "n_search": 1, "answer": "Bangkok", "gold_found": 1, "agent_tokens": 23}
+{"qid": "5ae489ab5542995ad6573d62", "em": 1.0, "f1": 1.0, "n_search": 1, "answer": "Mookie Blaylock", "gold_found": 1, "agent_tokens": 50}
+{"qid": "5a8b42be55429949d91db515", "em": 0.0, "f1": 0.0, "n_search": 1, "answer": "They are both science fiction and fantasy writers.", "gold_found": 0, "agent_tokens": 34}
+{"qid": "5a88c92d5542993b751ca84e", "em": 0.0, "f1": 0.25, "n_search": 1, "answer": "Both the Basset Bleu de Gascogne and the Beagle are hound breeds.", "gold_found": 0, "agent_tokens": 47}
+{"qid": "5ae0380955429925eb1afc2e", "em": 1.0, "f1": 1.0, "n_search": 1, "answer": "Love", "gold_found": 1, "agent_tokens": 26}
+{"qid": "5ac2a55b55429921a00ab018", "em": 0.0, "f1": 0.6, "n_search": 2, "answer": "The Mikoyan design bureau developed the MiG-29 jet fighter.", "gold_found": 1, "agent_tokens": 64}
+{"qid": "5ae0345855429924de1b705f", "em": 0.0, "f1": 0.0, "n_search": 1, "answer": "The Venetian Macao", "gold_found": 0, "agent_tokens": 31}
+{"qid": "5a7f9cb55542995d8a8ddec1", "em": 0.0, "f1": 0.0, "n_search": 1, "answer": "Neither Franz Ferdinand nor Sunrise Avenue were formed in the same year. Franz Ferdinand was formed in 2001, and Sunrise Avenue was formed in 1992 (originally as Sunrise). There is no year when both were formed.", "gold_found": 0, "agent_tokens": 72}
+{"qid": "5ab32fc355429969a97a80fa", "em": 0.0, "f1": 0.25, "n_search": 1, "answer": "Emory University was founded first, in 1836, while Vanderbilt University was founded in 1873.", "gold_found": 1, "agent_tokens": 49}
+{"qid": "5abc2e1c554299700f9d7806", "em": 0.0, "f1": 0.0, "n_search": 1, "answer": "0 months", "gold_found": 1, "agent_tokens": 29}
+{"qid": "5ac524e55542994611c8b3d0", "em": 1.0, "f1": 1.0, "n_search": 1, "answer": "Final Fantasy XII", "gold_found": 1, "agent_tokens": 36}
+{"qid": "5a74bfa55542996c70cfadcf", "em": 0.0, "f1": 0.0, "n_search": 1, "answer": "None of the stars of the 1986 movie \"Castaway\" are mentioned as owning a Panther De Ville in the provided information.", "gold_found": 0, "agent_tokens": 58}
+{"qid": "5ab482815542990594ba9c3d", "em": 0.0, "f1": 0.8, "n_search": 1, "answer": "Kiernan Shipka", "gold_found": 1, "agent_tokens": 26}
+{"qid": "5ab5d6155542997d4ad1f1fa", "em": 0.0, "f1": 0.0, "n_search": 1, "answer": "Red Hot Chili Peppers", "gold_found": 0, "agent_tokens": 41}
+{"qid": "5ac434ed554299204fd21f09", "em": 0.0, "f1": 0.0, "n_search": 1, "answer": "2016", "gold_found": 0, "agent_tokens": 33}
+{"qid": "5a807181554299485f5985ec", "em": 1.0, "f1": 1.0, "n_search": 1, "answer": "Morning Edition", "gold_found": 1, "agent_tokens": 35}
+{"qid": "5ab862b35542990e739ec8db", "em": 1.0, "f1": 1.0, "n_search": 1, "answer": "Kill Your Darlings", "gold_found": 0, "agent_tokens": 35}
+{"qid": "5ab27389554299722f9b4d2f", "em": 0.0, "f1": 0.4, "n_search": 1, "answer": "Pete Sell", "gold_found": 0, "agent_tokens": 35}
+{"qid": "5a7b192855429927d897bf39", "em": 0.0, "f1": 0.4, "n_search": 1, "answer": "Stan Brakhage", "gold_found": 1, "agent_tokens": 32}
+{"qid": "5ac027005542996f0d89cb3d", "em": 0.0, "f1": 0.0, "n_search": 3, "answer": "There is no known actress who debuted in Friday Night Lights and starred in The River Why.", "gold_found": 0, "agent_tokens": 85}
+{"qid": "5a75642c5542996c70cfaeed", "em": 0.0, "f1": 0.0, "n_search": 1, "answer": "Oxford, UK", "gold_found": 0, "agent_tokens": 32}
+{"qid": "5a823fbf55429903bc27ba54", "em": 0.0, "f1": 0.0, "n_search": 1, "answer": "1999", "gold_found": 0, "agent_tokens": 27}
+{"qid": "5ac238c555429951e9e684ab", "em": 1.0, "f1": 1.0, "n_search": 2, "answer": "247,597", "gold_found": 1, "agent_tokens": 51}
+{"qid": "5ae6179b5542992663a4f25b", "em": 0.0, "f1": 0.0, "n_search": 1, "answer": "Ti Lung", "gold_found": 1, "agent_tokens": 37}
+{"qid": "5abb93275542993f40c73b3c", "em": 1.0, "f1": 1.0, "n_search": 1, "answer": "Thocmentony", "gold_found": 1, "agent_tokens": 32}
+{"qid": "5a7414d855429929fddd83db", "em": 0.0, "f1": 0.0, "n_search": 0, "answer": "False", "gold_found": 0, "agent_tokens": 7}
+{"qid": "5ae0d7bf5542990adbacf67b", "em": 0.0, "f1": 0.10526315789473684, "n_search": 1, "answer": "The Rescuers was released earlier than The Muppets. The Rescuers came out in 1977, while The Muppets (the film) was released in 1978.", "gold_found": 0, "agent_tokens": 68}
+{"qid": "5a7a36e65542990198eaf0ea", "em": 1.0, "f1": 1.0, "n_search": 2, "answer": "3 May 1958", "gold_found": 1, "agent_tokens": 41}
+{"qid": "5a84d80c5542992a431d1ab5", "em": 0.0, "f1": 0.09523809523809523, "n_search": 2, "answer": "MiMA is used for more different purposes (luxury rentals, condominiums, hotel) than 270 Park Avenue (which is primarily an office building).", "gold_found": 1, "agent_tokens": 73}
+{"qid": "5a82bb3c55429966c78a6a86", "em": 1.0, "f1": 1.0, "n_search": 1, "answer": "New York City", "gold_found": 0, "agent_tokens": 21}
+{"qid": "5add84a15542997545bbbd5e", "em": 0.0, "f1": 0.0, "n_search": 4, "answer": "", "gold_found": 0, "agent_tokens": 90}
+{"qid": "5add67555542992ae4cec54e", "em": 0.0, "f1": 0.34782608695652173, "n_search": 2, "answer": "The Battle of Belleau Wood occurred earlier, in June 1918, compared to the Battle of Peleliu in September to November 1944.", "gold_found": 1, "agent_tokens": 71}
+{"qid": "5abcf14f55429959677d6b5b", "em": 0.0, "f1": 0.5714285714285715, "n_search": 2, "answer": "Jean Cocteau", "gold_found": 0, "agent_tokens": 58}
+{"qid": "5a7642f7554299109176e6e8", "em": 0.0, "f1": 0.4444444444444445, "n_search": 2, "answer": "Luca Parmitano is younger than Ulrich Walter.", "gold_found": 1, "agent_tokens": 41}
+{"qid": "5ab439f055429942dd415eef", "em": 0.0, "f1": 0.47058823529411764, "n_search": 1, "answer": "Dane County Regional Airport is nearer its local town than Albany International Airport.", "gold_found": 1, "agent_tokens": 42}
+{"qid": "5add2b865542992c1e3a2550", "em": 0.0, "f1": 0.6666666666666666, "n_search": 1, "answer": "Ahmad Nahavandi", "gold_found": 1, "agent_tokens": 30}
+{"qid": "5a83c2e25542996488c2e4bc", "em": 0.0, "f1": 0.6666666666666666, "n_search": 1, "answer": "December", "gold_found": 1, "agent_tokens": 27}
+{"qid": "5ab822ef55429916710eafff", "em": 0.0, "f1": 0.6666666666666666, "n_search": 1, "answer": "Broadway musicals", "gold_found": 0, "agent_tokens": 28}
+{"qid": "5aba749055429901930fa7d8", "em": 0.0, "f1": 0.4, "n_search": 1, "answer": "Film director and editor", "gold_found": 1, "agent_tokens": 29}
+{"qid": "5a7e60a855429949594199ae", "em": 1.0, "f1": 1.0, "n_search": 1, "answer": "New York Republican State Committee", "gold_found": 1, "agent_tokens": 21}
+{"qid": "5a8319a05542990548d0b178", "em": 0.0, "f1": 0.15384615384615385, "n_search": 1, "answer": "No, Artie Ziff was not a good prom date for Marge\u2014his past behavior, including inappropriate advances, made him a problematic choice.", "gold_found": 1, "agent_tokens": 52}
+{"qid": "5ac300905542996773102682", "em": 1.0, "f1": 1.0, "n_search": 1, "answer": "Cradle of Filth", "gold_found": 0, "agent_tokens": 25}
+{"qid": "5a7faa215542995d8a8ddee8", "em": 0.0, "f1": 0.4, "n_search": 1, "answer": "Princess Anne's mother is Queen Elizabeth The Queen Mother.", "gold_found": 0, "agent_tokens": 43}
+{"qid": "5a8a48ee55429930ff3c0d66", "em": 0.0, "f1": 0.0, "n_search": 2, "answer": "8", "gold_found": 1, "agent_tokens": 44}
+{"qid": "5a7502345542993748c89795", "em": 1.0, "f1": 1.0, "n_search": 1, "answer": "Chad", "gold_found": 0, "agent_tokens": 26}
+{"qid": "5a73cbe4554299623ed4ac5f", "em": 1.0, "f1": 1.0, "n_search": 1, "answer": "Martian Manhunter", "gold_found": 0, "agent_tokens": 23}
+{"qid": "5a77c6e05542995d831812c7", "em": 0.0, "f1": 0.75, "n_search": 1, "answer": "F. D. J. Pangemanann", "gold_found": 1, "agent_tokens": 37}
+{"qid": "5ae446fc5542995ad6573d24", "em": 1.0, "f1": 1.0, "n_search": 1, "answer": "Gloria Trevi", "gold_found": 0, "agent_tokens": 24}
+{"qid": "5ab2958c554299449642c912", "em": 0.0, "f1": 0.6666666666666666, "n_search": 1, "answer": "1877", "gold_found": 0, "agent_tokens": 48}
+{"qid": "5abfd5c45542994516f4550e", "em": 0.0, "f1": 0.0, "n_search": 3, "answer": "The character named after Matt Groening's mother is not explicitly mentioned in the provided sources, and no actress is identified as voicing such a character in \"The Simpsons 138th Episode Spectacular.\" Therefore, based on the information given, the answer cannot be determined.", "gold_found": 0, "agent_tokens": 145}
+{"qid": "5ae27b535542996483e649b6", "em": 1.0, "f1": 1.0, "n_search": 1, "answer": "Axl Rose", "gold_found": 0, "agent_tokens": 27}
+{"qid": "5a7d3cbb5542995f4f402243", "em": 1.0, "f1": 1.0, "n_search": 4, "answer": "Nickelodeon", "gold_found": 0, "agent_tokens": 90}
+{"qid": "5ae5f9b355429929b0807a4b", "em": 1.0, "f1": 1.0, "n_search": 1, "answer": "Matt Groening", "gold_found": 1, "agent_tokens": 39}
+{"qid": "5adebc51554299728e26c799", "em": 0.0, "f1": 0.0, "n_search": 1, "answer": "The Drifters", "gold_found": 0, "agent_tokens": 35}
+{"qid": "5abf42f75542993fe9a41dee", "em": 0.0, "f1": 0.2857142857142857, "n_search": 1, "answer": "Panicum has more species than Populus.", "gold_found": 1, "agent_tokens": 31}
+{"qid": "5ae2295c554299495565da13", "em": 0.0, "f1": 0.3333333333333333, "n_search": 1, "answer": "Ed Martin", "gold_found": 1, "agent_tokens": 26}
+{"qid": "5ab9379a554299753720f79d", "em": 0.0, "f1": 0.7692307692307693, "n_search": 1, "answer": "University of New South Wales was established first", "gold_found": 1, "agent_tokens": 35}
+{"qid": "5a85db6e5542994c784ddb96", "em": 1.0, "f1": 1.0, "n_search": 3, "answer": "37,776", "gold_found": 1, "agent_tokens": 63}
+{"qid": "5a84e0a45542991dd0999e11", "em": 0.0, "f1": 0.4, "n_search": 1, "answer": "Steel Venom is farther north than Wicked Twister.", "gold_found": 1, "agent_tokens": 31}
+{"qid": "5ae628f55542995703ce8b32", "em": 1.0, "f1": 1.0, "n_search": 2, "answer": "Venice", "gold_found": 1, "agent_tokens": 41}
+{"qid": "5a9092cc55429916514e74fd", "em": 0.0, "f1": 0.5, "n_search": 1, "answer": "Sound production", "gold_found": 0, "agent_tokens": 26}
+{"qid": "5ae4a2d05542995ad6573de1", "em": 1.0, "f1": 1.0, "n_search": 1, "answer": "Montana State University", "gold_found": 1, "agent_tokens": 30}
+{"qid": "5ae202f2554299234fd0438d", "em": 1.0, "f1": 1.0, "n_search": 1, "answer": "The Weeknd", "gold_found": 0, "agent_tokens": 29}
+{"qid": "5adbfb6b55429947ff17388d", "em": 0.0, "f1": 0.5714285714285715, "n_search": 2, "answer": "Ricardo L\u00f3pez", "gold_found": 1, "agent_tokens": 52}
+{"qid": "5ac131575542994d76dccdb6", "em": 0.0, "f1": 0.0, "n_search": 1, "answer": "Li Xingcan", "gold_found": 0, "agent_tokens": 33}
+{"qid": "5a7b3fc155429931da12ca3a", "em": 0.0, "f1": 0.0, "n_search": 1, "answer": "Jewish community", "gold_found": 0, "agent_tokens": 22}
+{"qid": "5a8bf6cf5542995e66a47525", "em": 0.0, "f1": 0.4, "n_search": 2, "answer": "Season 6", "gold_found": 0, "agent_tokens": 41}
+{"qid": "5a888a625542997e5c09a602", "em": 1.0, "f1": 1.0, "n_search": 1, "answer": "8th", "gold_found": 0, "agent_tokens": 24}
+{"qid": "5ab2a1f35542997061209677", "em": 1.0, "f1": 1.0, "n_search": 1, "answer": "Anthony Lynn", "gold_found": 1, "agent_tokens": 46}
+{"qid": "5a8bc03d5542996e8ac88a0b", "em": 0.0, "f1": 0.0, "n_search": 1, "answer": "Landing Barge, Kitchen (LBK)", "gold_found": 0, "agent_tokens": 40}
+{"qid": "5a8077ca5542992bc0c4a729", "em": 0.0, "f1": 0.6666666666666666, "n_search": 1, "answer": "mainland Scotland", "gold_found": 0, "agent_tokens": 39}
+{"qid": "5a7ec90055429934daa2fc66", "em": 0.0, "f1": 0.4, "n_search": 2, "answer": "Hearts", "gold_found": 1, "agent_tokens": 54}
+{"qid": "5a90386455429916514e7435", "em": 0.0, "f1": 0.0, "n_search": 1, "answer": "Blue Point", "gold_found": 0, "agent_tokens": 27}
+{"qid": "5a78e9a2554299148911f995", "em": 1.0, "f1": 1.0, "n_search": 1, "answer": "Drillers Stadium", "gold_found": 0, "agent_tokens": 34}
+{"qid": "5a7e02e05542995ed0d1667c", "em": 0.0, "f1": 0.3, "n_search": 1, "answer": "The Contra Costa Canal was completed in an earlier year (1948) compared to the Sacramento Deep Water Ship Channel (1963).", "gold_found": 1, "agent_tokens": 54}
+{"qid": "5ae3fe635542996836b02c07", "em": 1.0, "f1": 1.0, "n_search": 1, "answer": "Martin O'Malley", "gold_found": 1, "agent_tokens": 38}
+{"qid": "5ade9545554299728e26c741", "em": 0.0, "f1": 0.0, "n_search": 1, "answer": "", "gold_found": 0, "agent_tokens": 81}
+{"qid": "5add97c15542997545bbbd80", "em": 0.0, "f1": 0.5, "n_search": 1, "answer": "Tennis", "gold_found": 0, "agent_tokens": 22}
+{"qid": "5a8a9bc15542996c9b8d5f36", "em": 1.0, "f1": 1.0, "n_search": 1, "answer": "musical", "gold_found": 0, "agent_tokens": 24}
+{"qid": "5a7195a05542994082a3e881", "em": 1.0, "f1": 1.0, "n_search": 1, "answer": "2000", "gold_found": 1, "agent_tokens": 28}
+{"qid": "5adf74255542992d7e9f937d", "em": 0.0, "f1": 0.0, "n_search": 4, "answer": "", "gold_found": 0, "agent_tokens": 132}
+{"qid": "5a8834f05542994846c1ce26", "em": 1.0, "f1": 1.0, "n_search": 1, "answer": "German", "gold_found": 0, "agent_tokens": 21}
+{"qid": "5ab3ec51554299753aec59f1", "em": 0.0, "f1": 0.8, "n_search": 1, "answer": "Merck and Co.", "gold_found": 0, "agent_tokens": 32}
+{"qid": "5ac43e0f554299076e296d8e", "em": 1.0, "f1": 1.0, "n_search": 1, "answer": "China", "gold_found": 0, "agent_tokens": 25}
+{"qid": "5ac3295d5542995ef918c14d", "em": 0.0, "f1": 0.0, "n_search": 1, "answer": "Ben Miller", "gold_found": 0, "agent_tokens": 26}
+{"qid": "5a803d695542996402f6a494", "em": 0.0, "f1": 0.34782608695652173, "n_search": 2, "answer": "The main difference is that Plateau is a two-player abstract strategy board game, while Colt Express is a railway-themed family board game.", "gold_found": 1, "agent_tokens": 61}
+{"qid": "5a82ebb855429966c78a6a9c", "em": 1.0, "f1": 1.0, "n_search": 1, "answer": "Shukratara", "gold_found": 0, "agent_tokens": 28}
+{"qid": "5a7730f255429972597f148c", "em": 0.0, "f1": 0.0, "n_search": 1, "answer": "Georgia Southern University", "gold_found": 1, "agent_tokens": 28}
+{"qid": "5a8cacce554299585d9e3718", "em": 0.0, "f1": 0.0, "n_search": 2, "answer": "1", "gold_found": 1, "agent_tokens": 44}
+{"qid": "5a790d8f554299029c4b5eec", "em": 1.0, "f1": 1.0, "n_search": 1, "answer": "George Harrison", "gold_found": 0, "agent_tokens": 29}
+{"qid": "5a8a17685542993b751ca9f3", "em": 0.0, "f1": 0.0, "n_search": 2, "answer": "Luis Resto", "gold_found": 0, "agent_tokens": 58}
+{"qid": "5a790d9855429974737f7954", "em": 0.0, "f1": 0.7692307692307693, "n_search": 1, "answer": "Brent Barry won the 1996 NBA Slam Dunk Contest.", "gold_found": 1, "agent_tokens": 40}
+{"qid": "5a7f1ad155429934daa2fce2", "em": 0.0, "f1": 0.28571428571428575, "n_search": 2, "answer": "first flight across the English Channel", "gold_found": 0, "agent_tokens": 55}
+{"qid": "5abd8ee05542993062266cc8", "em": 1.0, "f1": 1.0, "n_search": 1, "answer": "Mineola", "gold_found": 1, "agent_tokens": 38}
+{"qid": "5ab294a6554299545a2cf9a6", "em": 0.0, "f1": 0.0, "n_search": 1, "answer": "McLaren", "gold_found": 1, "agent_tokens": 28}
+{"qid": "5a7286865542991f9a20c4cb", "em": 0.0, "f1": 0.0, "n_search": 1, "answer": "The Skindles hotel appears in the 1949 British black comedy film \"The Lady in the Lake\".", "gold_found": 0, "agent_tokens": 51}
+{"qid": "5ae083e855429924de1b70fb", "em": 1.0, "f1": 1.0, "n_search": 2, "answer": "25 points", "gold_found": 1, "agent_tokens": 45}
+{"qid": "5abf64265542997ec76fd3eb", "em": 1.0, "f1": 1.0, "n_search": 1, "answer": "Netherlands", "gold_found": 0, "agent_tokens": 31}
+{"qid": "5abe4fd95542991f6610613d", "em": 0.0, "f1": 0.0, "n_search": 1, "answer": "Dean Martin", "gold_found": 0, "agent_tokens": 22}
+{"qid": "5a74ab6055429916b01641b9", "em": 0.0, "f1": 0.2666666666666667, "n_search": 1, "answer": "Can't Stop was published first, in 1980, while Attack! was published in 2003.", "gold_found": 1, "agent_tokens": 50}
+{"qid": "5ae68fcb5542992ae0d1635b", "em": 0.0, "f1": 0.0, "n_search": 1, "answer": "Jimmy Fallon, who sang \"Ew!\", was born in New York City, New York.", "gold_found": 0, "agent_tokens": 41}
+{"qid": "5abab18d55429901930fa89e", "em": 1.0, "f1": 1.0, "n_search": 2, "answer": "Lola Dee", "gold_found": 1, "agent_tokens": 58}
+{"qid": "5a77388e55429966f1a36cb1", "em": 1.0, "f1": 1.0, "n_search": 1, "answer": "Danna Paola", "gold_found": 0, "agent_tokens": 55}
+{"qid": "5abd957a5542996e802b47eb", "em": 0.0, "f1": 0.0, "n_search": 1, "answer": "Zhongshan District", "gold_found": 0, "agent_tokens": 23}
+{"qid": "5a8dee2455429917b4a5bce1", "em": 0.0, "f1": 0.0, "n_search": 2, "answer": "", "gold_found": 1, "agent_tokens": 34}
+{"qid": "5a8af1e255429950cd6afc28", "em": 0.0, "f1": 0.0, "n_search": 1, "answer": "None of the provided options match the criteria of an English professional footballer who is the niece of a former footballer born in the same place where he plays.", "gold_found": 0, "agent_tokens": 61}
+{"qid": "5ae1f70c5542997f29b3c1c5", "em": 1.0, "f1": 1.0, "n_search": 1, "answer": "Herman's Hermits", "gold_found": 1, "agent_tokens": 29}
+{"qid": "5ac54cef5542993e66e822da", "em": 0.0, "f1": 0.6666666666666666, "n_search": 2, "answer": "burlesque", "gold_found": 0, "agent_tokens": 35}
+{"qid": "5ac562985542993e66e823ca", "em": 0.0, "f1": 0.0, "n_search": 1, "answer": "Aberdeen", "gold_found": 0, "agent_tokens": 28}
+{"qid": "5a7270395542992359bc30a8", "em": 0.0, "f1": 0.6666666666666666, "n_search": 2, "answer": "1830s", "gold_found": 1, "agent_tokens": 35}
+{"qid": "5ae6050f55429929b0807a5e", "em": 0.0, "f1": 0.0, "n_search": 4, "answer": "Winnie the Pooh", "gold_found": 0, "agent_tokens": 124}
+{"qid": "5a8a3e745542996c9b8d5e70", "em": 1.0, "f1": 1.0, "n_search": 1, "answer": "Arena of Khazan", "gold_found": 1, "agent_tokens": 39}
+{"qid": "5a7b971255429927d897bff3", "em": 0.0, "f1": 0.0, "n_search": 1, "answer": "Fifth season", "gold_found": 1, "agent_tokens": 39}
+{"qid": "5ae4ca6355429913cc204507", "em": 0.0, "f1": 0.0, "n_search": 1, "answer": "The two categories of the non-electric version of the neighbourhood electric vehicle are not clearly defined in the provided information.", "gold_found": 0, "agent_tokens": 50}
+{"qid": "5a8081975542992097ad2fef", "em": 0.0, "f1": 0.4, "n_search": 2, "answer": "Leslie Goodwins directed more films than Kenneth Webb.", "gold_found": 1, "agent_tokens": 46}
+{"qid": "5ab29ec6554299194fa93473", "em": 0.0, "f1": 0.0, "n_search": 1, "answer": "From Dusk till Dawn", "gold_found": 0, "agent_tokens": 37}
+{"qid": "5ae4a1875542995ad6573dd2", "em": 0.0, "f1": 0.0, "n_search": 1, "answer": "Asahi Soft Drinks", "gold_found": 0, "agent_tokens": 31}
+{"qid": "5adda7275542995b365fab57", "em": 0.0, "f1": 0.5714285714285715, "n_search": 1, "answer": "James II", "gold_found": 0, "agent_tokens": 31}
+{"qid": "5a809e9f5542996402f6a5b1", "em": 0.0, "f1": 0.0, "n_search": 1, "answer": "1995", "gold_found": 0, "agent_tokens": 31}
+{"qid": "5ade99ad554299728e26c75d", "em": 0.0, "f1": 0.6666666666666666, "n_search": 1, "answer": "Two acts", "gold_found": 1, "agent_tokens": 25}
+{"qid": "5a815c2e5542995ce29dcbe8", "em": 0.0, "f1": 0.8, "n_search": 2, "answer": "Prudential Center in Newark, New Jersey", "gold_found": 1, "agent_tokens": 66}
+{"qid": "5aba8f1b55429955dce3ee85", "em": 1.0, "f1": 1.0, "n_search": 1, "answer": "Chris Smalling", "gold_found": 0, "agent_tokens": 39}
+{"qid": "5ac26d4d55429951e9e685b7", "em": 0.0, "f1": 0.0, "n_search": 1, "answer": "1621", "gold_found": 1, "agent_tokens": 34}
+{"qid": "5ab67772554299110f219a12", "em": 0.0, "f1": 0.5, "n_search": 1, "answer": "Video games", "gold_found": 0, "agent_tokens": 30}
+{"qid": "5abe87cb5542993f32c2a156", "em": 0.0, "f1": 0.0, "n_search": 1, "answer": "National Lottery", "gold_found": 0, "agent_tokens": 21}
+{"qid": "5a7735f55542994aec3b7226", "em": 0.0, "f1": 0.8, "n_search": 1, "answer": "Mallory Hagan", "gold_found": 1, "agent_tokens": 25}
+{"qid": "5a8c5eca554299240d9c213d", "em": 0.0, "f1": 0.29629629629629634, "n_search": 1, "answer": "South Coast Plaza, constructed by C.J. Segerstrom & Sons, has anchor stores including Macy's, JCPenney, and Sears (historically).", "gold_found": 0, "agent_tokens": 63}
+{"qid": "5ae6479a55429929b0807b1b", "em": 1.0, "f1": 1.0, "n_search": 1, "answer": "That Bizarre Girl", "gold_found": 1, "agent_tokens": 33}
+{"qid": "5adcd1665542994d58a2f6e6", "em": 1.0, "f1": 1.0, "n_search": 2, "answer": "Bruce R. Cook", "gold_found": 1, "agent_tokens": 61}
+{"qid": "5ae305355542992decbdcdc2", "em": 0.0, "f1": 0.0, "n_search": 3, "answer": "Samantha Jade", "gold_found": 0, "agent_tokens": 80}
+{"qid": "5ab9e477554299232ef4a25d", "em": 0.0, "f1": 0.1904761904761905, "n_search": 2, "answer": "The Woolworth Building was built first, completed between 1910 and 1912, while 1 New York Plaza was completed in 1969.", "gold_found": 1, "agent_tokens": 76}
+{"qid": "5a862da855429960ec39b640", "em": 0.0, "f1": 0.0, "n_search": 1, "answer": "Berk Communications", "gold_found": 0, "agent_tokens": 23}
+{"qid": "5a7e05f75542995f4f402394", "em": 0.0, "f1": 0.0, "n_search": 1, "answer": "Hot Girls Wanted was released first, in 2015.", "gold_found": 0, "agent_tokens": 34}
+{"qid": "5a7e035d5542997cc2c474f6", "em": 0.0, "f1": 0.4444444444444445, "n_search": 1, "answer": "Grace Metalious is younger than Nevil Shute.", "gold_found": 1, "agent_tokens": 34}
+{"qid": "5ae1f8235542997f29b3c1cf", "em": 0.0, "f1": 0.6666666666666666, "n_search": 1, "answer": "Don DeLillo", "gold_found": 0, "agent_tokens": 30}
+{"qid": "5abb9ad4554299642a094abe", "em": 1.0, "f1": 1.0, "n_search": 2, "answer": "al-Qaeda", "gold_found": 1, "agent_tokens": 55}
+{"qid": "5adcaa7f5542990d50227cdb", "em": 1.0, "f1": 1.0, "n_search": 1, "answer": "24", "gold_found": 1, "agent_tokens": 29}
+{"qid": "5a859a9c5542997175ce1fd6", "em": 1.0, "f1": 1.0, "n_search": 1, "answer": "1886", "gold_found": 0, "agent_tokens": 28}
+{"qid": "5a82edae55429966c78a6a9f", "em": 0.0, "f1": 0.0, "n_search": 1, "answer": "1985", "gold_found": 0, "agent_tokens": 30}
+{"qid": "5a7652435542992d0ec060a5", "em": 1.0, "f1": 1.0, "n_search": 1, "answer": "Pyotr Ilyich Tchaikovsky", "gold_found": 0, "agent_tokens": 49}
+{"qid": "5ab7f78f5542991d322237e6", "em": 0.0, "f1": 0.0, "n_search": 1, "answer": "2004", "gold_found": 0, "agent_tokens": 34}
+{"qid": "5ab7fbbb5542990e739ec7b0", "em": 0.0, "f1": 0.18181818181818182, "n_search": 1, "answer": "Bazhong has a higher population than Kaiyuan, Liaoning.", "gold_found": 1, "agent_tokens": 38}
+{"qid": "5adca5eb5542994d58a2f693", "em": 0.0, "f1": 0.0, "n_search": 4, "answer": "Ray Lewington", "gold_found": 0, "agent_tokens": 77}
+{"qid": "5a81e4e8554299676cceb140", "em": 0.0, "f1": 0.5, "n_search": 2, "answer": "Tulane University", "gold_found": 0, "agent_tokens": 40}
+{"qid": "5ade09945542997545bbbe2c", "em": 0.0, "f1": 0.0, "n_search": 1, "answer": "Art Camacho", "gold_found": 0, "agent_tokens": 29}
+{"qid": "5ae55b8255429908b63265ef", "em": 0.0, "f1": 0.8, "n_search": 1, "answer": "Masa Takayama", "gold_found": 1, "agent_tokens": 34}
+{"qid": "5abc1ca15542993a06baf88d", "em": 1.0, "f1": 1.0, "n_search": 1, "answer": "Vladimir Menshov", "gold_found": 0, "agent_tokens": 35}
+{"qid": "5ae0111e55429906c02daabc", "em": 0.0, "f1": 0.6666666666666666, "n_search": 1, "answer": "Oracle", "gold_found": 1, "agent_tokens": 25}
+{"qid": "5a745e1455429929fddd83fd", "em": 0.0, "f1": 0.0, "n_search": 1, "answer": "Methamphetamine (shabu)", "gold_found": 1, "agent_tokens": 31}
+{"qid": "5a77cb335542997042120b3a", "em": 1.0, "f1": 1.0, "n_search": 3, "answer": "John John Florence", "gold_found": 0, "agent_tokens": 92}
+{"qid": "5ae402085542995dadf242ca", "em": 0.0, "f1": 0.0, "n_search": 1, "answer": "New York City", "gold_found": 0, "agent_tokens": 27}
+{"qid": "5adbd70c55429947ff173843", "em": 1.0, "f1": 1.0, "n_search": 2, "answer": "Personal History", "gold_found": 1, "agent_tokens": 44}
+{"qid": "5a7f89c75542994857a76775", "em": 0.0, "f1": 0.0, "n_search": 1, "answer": "French", "gold_found": 0, "agent_tokens": 21}
+{"qid": "5abc41315542993a06baf8bb", "em": 0.0, "f1": 0.0, "n_search": 1, "answer": "Mike Figgis", "gold_found": 0, "agent_tokens": 31}
+{"qid": "5ab7f0015542992aa3b8c88b", "em": 0.0, "f1": 0.0, "n_search": 2, "answer": "Chris Lee", "gold_found": 1, "agent_tokens": 40}
+{"qid": "5a71095e5542994082a3e4f3", "em": 1.0, "f1": 1.0, "n_search": 1, "answer": "David Dunn", "gold_found": 1, "agent_tokens": 25}
+{"qid": "5a7ca4485542990527d554f1", "em": 0.0, "f1": 0.0, "n_search": 1, "answer": "Eastern State Penitentiary in Philadelphia", "gold_found": 0, "agent_tokens": 29}
+{"qid": "5ac1a9cc5542994ab5c67dc0", "em": 0.0, "f1": 0.0, "n_search": 1, "answer": "3", "gold_found": 0, "agent_tokens": 22}
+{"qid": "5ae16b925542997b2ef7d1e7", "em": 1.0, "f1": 1.0, "n_search": 1, "answer": "Queens, New York", "gold_found": 0, "agent_tokens": 27}
+{"qid": "5a88016b5542997e5c09a58a", "em": 0.0, "f1": 0.0, "n_search": 1, "answer": "Afro-Caribbean ethnic group", "gold_found": 0, "agent_tokens": 30}
+{"qid": "5ae2aa345542996483e64a25", "em": 1.0, "f1": 1.0, "n_search": 1, "answer": "San Francisco 49ers", "gold_found": 0, "agent_tokens": 31}
+{"qid": "5a8d77525542994ba4e3dc90", "em": 0.0, "f1": 0.0, "n_search": 1, "answer": "Henry II", "gold_found": 0, "agent_tokens": 26}
+{"qid": "5adc8ab05542994d58a2f642", "em": 0.0, "f1": 0.6666666666666666, "n_search": 1, "answer": "Louisville, Kentucky", "gold_found": 1, "agent_tokens": 23}
+{"qid": "5a75a76b5542992db9473697", "em": 0.0, "f1": 0.35294117647058826, "n_search": 1, "answer": "Perri appeared first, released in 1957, while That Darn Cat! was released in 1965.", "gold_found": 1, "agent_tokens": 55}
+{"qid": "5a807b44554299485f59860a", "em": 1.0, "f1": 1.0, "n_search": 2, "answer": "Daimler-Benz", "gold_found": 1, "agent_tokens": 47}
+{"qid": "5ae5a4e5554299546bf82f01", "em": 0.0, "f1": 0.0, "n_search": 1, "answer": "The Sherman Brothers", "gold_found": 0, "agent_tokens": 29}
+{"qid": "5ab2f6bd554299166977415e", "em": 0.0, "f1": 0.125, "n_search": 1, "answer": "The Benty Grange Helmet", "gold_found": 0, "agent_tokens": 36}
+{"qid": "5abf931f5542990832d3a158", "em": 1.0, "f1": 1.0, "n_search": 1, "answer": "2005", "gold_found": 1, "agent_tokens": 31}
+{"qid": "5ade811e5542992fa25da7a0", "em": 1.0, "f1": 1.0, "n_search": 1, "answer": "1851", "gold_found": 0, "agent_tokens": 32}
+{"qid": "5ab56b9b5542997d4ad1f113", "em": 0.0, "f1": 0.0, "n_search": 2, "answer": "Kree", "gold_found": 1, "agent_tokens": 53}
+{"qid": "5a80427c5542996402f6a49f", "em": 1.0, "f1": 1.0, "n_search": 1, "answer": "Bill Miner", "gold_found": 0, "agent_tokens": 22}
+{"qid": "5ac34ed0554299741d48a248", "em": 0.0, "f1": 0.5, "n_search": 2, "answer": "Suleiman the Magnificent", "gold_found": 0, "agent_tokens": 55}
+{"qid": "5abff65c5542994516f45551", "em": 1.0, "f1": 1.0, "n_search": 2, "answer": "Thomas Robsahm", "gold_found": 1, "agent_tokens": 69}
+{"qid": "5a8ec6fd55429917b4a5bdc1", "em": 0.0, "f1": 0.6666666666666666, "n_search": 2, "answer": "Knoxville", "gold_found": 1, "agent_tokens": 33}
+{"qid": "5abdd8d95542991f6610606a", "em": 0.0, "f1": 0.0, "n_search": 3, "answer": "23", "gold_found": 1, "agent_tokens": 58}
+{"qid": "5a7e052d5542995f4f40238e", "em": 0.0, "f1": 0.0, "n_search": 2, "answer": "Nobel Prize", "gold_found": 1, "agent_tokens": 53}
+{"qid": "5a7a10755542996a35c170b1", "em": 0.0, "f1": 0.2439024390243902, "n_search": 1, "answer": "Ericaceous plants, being calcifuges, can reduce soil alkalinity and cause iron deficiency in surrounding areas by taking up cations, leading to nutrient-poor, acidic conditions that inhibit the availability of soluble iron.", "gold_found": 1, "agent_tokens": 69}
+{"qid": "5ac3c264554299204fd21e37", "em": 0.0, "f1": 0.7692307692307693, "n_search": 1, "answer": "Greenwood neighborhood in Tulsa, Oklahoma", "gold_found": 1, "agent_tokens": 34}
+{"qid": "5ac245015542992f1f2b3829", "em": 0.0, "f1": 0.8, "n_search": 1, "answer": "Louis Zamperini", "gold_found": 1, "agent_tokens": 29}
+{"qid": "5ac0784e554299294b218ff6", "em": 1.0, "f1": 1.0, "n_search": 1, "answer": "6teen", "gold_found": 0, "agent_tokens": 43}
+{"qid": "5a7a098d5542996c55b2dce3", "em": 1.0, "f1": 1.0, "n_search": 1, "answer": "Robert Pattinson", "gold_found": 1, "agent_tokens": 28}
+{"qid": "5ae60d36554299546bf8303e", "em": 0.0, "f1": 0.35294117647058826, "n_search": 1, "answer": "Stoffel Vandoorne won the 2015 Monaco GP2 Series round on 22 May 2015.", "gold_found": 1, "agent_tokens": 54}
+{"qid": "5a8a032f5542993b751ca9e5", "em": 1.0, "f1": 1.0, "n_search": 1, "answer": "Gothic Revival", "gold_found": 1, "agent_tokens": 35}
+{"qid": "5ab81cd955429916710eaff7", "em": 0.0, "f1": 0.0, "n_search": 1, "answer": "thermal energy", "gold_found": 0, "agent_tokens": 23}
+{"qid": "5ae7c5ef5542993210983f44", "em": 0.0, "f1": 0.6666666666666666, "n_search": 1, "answer": "Gainesville", "gold_found": 0, "agent_tokens": 30}
+{"qid": "5aba3e3355429901930fa78c", "em": 0.0, "f1": 0.23076923076923078, "n_search": 2, "answer": "Chattanooga Metropolitan Airport is closer, at 5 miles, compared to Pago Pago International Airport at 7\u20138 miles from their respective central business districts.", "gold_found": 1, "agent_tokens": 77}
+{"qid": "5a7c572655429935c91b5166", "em": 0.0, "f1": 0.4444444444444445, "n_search": 2, "answer": "Giorgio Ferroni lived longer than Tony Richardson.", "gold_found": 1, "agent_tokens": 44}
+{"qid": "5a8ad8b65542992d82986fa2", "em": 0.0, "f1": 0.3636363636363636, "n_search": 2, "answer": "Eduard Zahariev was from farther west than Max Neufeld.", "gold_found": 1, "agent_tokens": 45}
+{"qid": "5ade15f35542997545bbbe47", "em": 0.0, "f1": 0.3636363636363636, "n_search": 1, "answer": "Katherine Waterston portrayed Chrisann Brennan in the film \"Steve Jobs\".", "gold_found": 1, "agent_tokens": 37}
+{"qid": "5a8d02cc554299441c6b9fb6", "em": 0.0, "f1": 0.0, "n_search": 3, "answer": "St Andrews", "gold_found": 0, "agent_tokens": 52}
+{"qid": "5adc02445542994650320c4e", "em": 1.0, "f1": 1.0, "n_search": 2, "answer": "Jean Erdman", "gold_found": 1, "agent_tokens": 45}
+{"qid": "5ae234385542992decbdcc59", "em": 1.0, "f1": 1.0, "n_search": 1, "answer": "HC Davos", "gold_found": 0, "agent_tokens": 30}
+{"qid": "5ab613985542992aa134a418", "em": 0.0, "f1": 0.0, "n_search": 1, "answer": "sugar shell", "gold_found": 0, "agent_tokens": 26}
+{"qid": "5a8c7057554299653c1aa066", "em": 0.0, "f1": 0.6666666666666666, "n_search": 1, "answer": "Wembley Stadium", "gold_found": 0, "agent_tokens": 35}
+{"qid": "5ae68fb45542991bbc97612a", "em": 1.0, "f1": 1.0, "n_search": 1, "answer": "Rungrado 1st of May Stadium", "gold_found": 0, "agent_tokens": 36}
+{"qid": "5ab90db455429916710eb0f2", "em": 0.0, "f1": 0.06060606060606061, "n_search": 1, "answer": "Alex Jesaulenko did not win the Goal of the Year award. The Goal of the Year award was first given in 2001, and Jesaulenko's famous mark in 1970 inspired the concept, but he did not win the award.", "gold_found": 1, "agent_tokens": 79}
+{"qid": "5a89432b554299669944a519", "em": 0.0, "f1": 0.0, "n_search": 1, "answer": "Guadalcanal Campaign", "gold_found": 0, "agent_tokens": 34}
+{"qid": "5abbe09d55429931dba145c0", "em": 0.0, "f1": 0.04444444444444444, "n_search": 2, "answer": "None of the writers of \"Electron Blue\" who are also American musicians founded a company or invention; the song was written by R.E.M. members Peter Buck, Mike Mills, and Michael Stipe, and there is no record of them founding something notable in the provided context.", "gold_found": 0, "agent_tokens": 103}
+{"qid": "5a8601f855429960ec39b5fd", "em": 0.0, "f1": 0.0, "n_search": 2, "answer": "2010", "gold_found": 0, "agent_tokens": 51}
+{"qid": "5a72b2dc5542992359bc3173", "em": 1.0, "f1": 1.0, "n_search": 1, "answer": "Anthony Rapp", "gold_found": 1, "agent_tokens": 28}
+{"qid": "5a81a63c5542990a1d231e45", "em": 0.0, "f1": 0.5, "n_search": 1, "answer": "Taoiseach", "gold_found": 0, "agent_tokens": 49}
+{"qid": "5a778a8e5542992a6e59deca", "em": 1.0, "f1": 1.0, "n_search": 1, "answer": "William Fichtner", "gold_found": 0, "agent_tokens": 47}
+{"qid": "5ab53ad6554299488d4d9917", "em": 0.0, "f1": 0.0, "n_search": 1, "answer": "Coleman Hawkins", "gold_found": 0, "agent_tokens": 42}
+{"qid": "5abec90a5542994516f45438", "em": 1.0, "f1": 1.0, "n_search": 1, "answer": "Hawaii", "gold_found": 0, "agent_tokens": 26}
+{"qid": "5a8d0c74554299585d9e37a1", "em": 1.0, "f1": 1.0, "n_search": 2, "answer": "Moselle", "gold_found": 1, "agent_tokens": 48}
+{"qid": "5abdd30c5542991f66106052", "em": 1.0, "f1": 1.0, "n_search": 2, "answer": "dream pop influence", "gold_found": 1, "agent_tokens": 74}
+{"qid": "5ab29842554299194fa93420", "em": 1.0, "f1": 1.0, "n_search": 2, "answer": "La mamma morta", "gold_found": 1, "agent_tokens": 46}
+{"qid": "5a8b71915542995d1e6f1393", "em": 0.0, "f1": 0.0, "n_search": 1, "answer": "Liriope", "gold_found": 0, "agent_tokens": 28}
+{"qid": "5adfb992554299603e418391", "em": 0.0, "f1": 0.0, "n_search": 1, "answer": "1939", "gold_found": 0, "agent_tokens": 28}
+{"qid": "5a8cc8c2554299441c6b9efc", "em": 0.0, "f1": 0.0, "n_search": 2, "answer": "Keith Boykin did not win the Nobel Prize.", "gold_found": 0, "agent_tokens": 45}
+{"qid": "5a7ea14655429930675135ab", "em": 0.0, "f1": 0.6666666666666666, "n_search": 1, "answer": "Oneida", "gold_found": 1, "agent_tokens": 41}
+{"qid": "5a8fb5905542997ba9cb32f6", "em": 0.0, "f1": 0.5714285714285715, "n_search": 2, "answer": "1989 to 1994", "gold_found": 1, "agent_tokens": 52}
+{"qid": "5a7647505542992d0ec06089", "em": 0.0, "f1": 0.33333333333333337, "n_search": 2, "answer": "Chino Moreno has played in more bands than Kim Wilson.", "gold_found": 1, "agent_tokens": 38}
+{"qid": "5abb8ebe5542993f40c73b2d", "em": 0.0, "f1": 0.25, "n_search": 1, "answer": "Strictly Come Dancing", "gold_found": 0, "agent_tokens": 31}
+{"qid": "5abec12b5542997ec76fd358", "em": 0.0, "f1": 0.0, "n_search": 2, "answer": "", "gold_found": 1, "agent_tokens": 33}
+{"qid": "5ac2a3c7554299218029dadb", "em": 0.0, "f1": 0.11764705882352941, "n_search": 2, "answer": "Stangeria has fewer species than Othonna. Stangeria has only one species, while Othonna has multiple species.", "gold_found": 1, "agent_tokens": 60}
+{"qid": "5a7ce7b755429909bec76872", "em": 1.0, "f1": 1.0, "n_search": 1, "answer": "Duke", "gold_found": 0, "agent_tokens": 43}
+{"qid": "5a9070dd5542995b442420b5", "em": 0.0, "f1": 0.1818181818181818, "n_search": 1, "answer": "Tiger Pataudi was the son of Iftikhar Ali Khan Pataudi.", "gold_found": 1, "agent_tokens": 47}
+{"qid": "5a81018755429938b6142287", "em": 1.0, "f1": 1.0, "n_search": 1, "answer": "Q", "gold_found": 0, "agent_tokens": 28}
+{"qid": "5a8fb65d5542997ba9cb32fa", "em": 1.0, "f1": 1.0, "n_search": 1, "answer": "Flying Buffalo", "gold_found": 1, "agent_tokens": 37}
+{"qid": "5a7b55bc55429927d897bf98", "em": 0.0, "f1": 0.6666666666666666, "n_search": 1, "answer": "20", "gold_found": 0, "agent_tokens": 42}
+{"qid": "5ac16c2b5542994d76dcce19", "em": 1.0, "f1": 1.0, "n_search": 1, "answer": "Lambics", "gold_found": 0, "agent_tokens": 26}
+{"qid": "5ab5e9865542992aa134a3db", "em": 0.0, "f1": 0.0, "n_search": 1, "answer": "Both Mount Ida and Rhea are associated with chthonic mother goddess worship and pre-Greek mythological traditions, particularly linked to the nurturing and hidden aspects of the divine, including the protection and concealment of Zeus as an infant.", "gold_found": 0, "agent_tokens": 72}
+{"qid": "5ae0bf3a55429906c02dab21", "em": 1.0, "f1": 1.0, "n_search": 1, "answer": "John Delaney", "gold_found": 0, "agent_tokens": 32}
+{"qid": "5a76139b5542994ccc9186be", "em": 0.0, "f1": 0.5714285714285715, "n_search": 1, "answer": "Jerry Bingham", "gold_found": 1, "agent_tokens": 28}
+{"qid": "5a8a12ae5542992d82986e92", "em": 0.0, "f1": 0.0, "n_search": 4, "answer": "", "gold_found": 0, "agent_tokens": 81}
+{"qid": "5adccd795542990d50227d2c", "em": 1.0, "f1": 1.0, "n_search": 1, "answer": "Beijing", "gold_found": 1, "agent_tokens": 33}
+{"qid": "5a8fc0065542997ba9cb3318", "em": 1.0, "f1": 1.0, "n_search": 2, "answer": "The Future", "gold_found": 1, "agent_tokens": 40}
+{"qid": "5a84992e5542992a431d1a6d", "em": 0.0, "f1": 0.0, "n_search": 1, "answer": "The Orleans hotel, where the ROH 13th Anniversary Show took place, is owned by Caesars Entertainment.", "gold_found": 0, "agent_tokens": 49}
+{"qid": "5a8fa32255429918e830d299", "em": 0.0, "f1": 0.5384615384615384, "n_search": 2, "answer": "His most famous post was commanding the American Expeditionary Force (AEF) on the Western Front in World War I.", "gold_found": 1, "agent_tokens": 82}
+{"qid": "5ae617285542996de7b71b4c", "em": 0.0, "f1": 0.0, "n_search": 1, "answer": "Canadian", "gold_found": 0, "agent_tokens": 31}
+{"qid": "5ade2bce5542997c77aded96", "em": 1.0, "f1": 1.0, "n_search": 1, "answer": "Frank Borzage", "gold_found": 0, "agent_tokens": 30}
+{"qid": "5ae13e205542997b2ef7d157", "em": 1.0, "f1": 1.0, "n_search": 1, "answer": "Fort Bragg", "gold_found": 0, "agent_tokens": 27}
+{"qid": "5ac0d5a1554299294b219025", "em": 1.0, "f1": 1.0, "n_search": 1, "answer": "Milo Yiannopoulos", "gold_found": 0, "agent_tokens": 27}
+{"qid": "5ade3af855429939a52fe867", "em": 1.0, "f1": 1.0, "n_search": 1, "answer": "EBSCO Information Services", "gold_found": 0, "agent_tokens": 27}
+{"qid": "5a88f180554299206df2b3cc", "em": 1.0, "f1": 1.0, "n_search": 1, "answer": "The Unification Church", "gold_found": 1, "agent_tokens": 38}
+{"qid": "5ab91ef3554299753720f708", "em": 1.0, "f1": 1.0, "n_search": 2, "answer": "punk rock", "gold_found": 0, "agent_tokens": 73}
+{"qid": "5ae038e955429942ec259c4d", "em": 0.0, "f1": 0.28571428571428575, "n_search": 2, "answer": "18 March 1835", "gold_found": 1, "agent_tokens": 44}
+{"qid": "5ab3d5f355429969a97a81c5", "em": 0.0, "f1": 0.0, "n_search": 2, "answer": "The original writer of the 1977 horror film \"The Pack\" is not known from the provided information.", "gold_found": 0, "agent_tokens": 69}
+{"qid": "5ae2dd2055429928c423950d", "em": 1.0, "f1": 1.0, "n_search": 2, "answer": "Newport", "gold_found": 1, "agent_tokens": 41}
+{"qid": "5a7c084d5542997c3ec972c8", "em": 1.0, "f1": 1.0, "n_search": 2, "answer": "24", "gold_found": 1, "agent_tokens": 43}
+{"qid": "5a83411655429966c78a6b5d", "em": 1.0, "f1": 1.0, "n_search": 2, "answer": "Justin Spitzer", "gold_found": 1, "agent_tokens": 44}
+{"qid": "5ac35003554299741d48a24b", "em": 0.0, "f1": 0.6666666666666666, "n_search": 1, "answer": "Savannah River Plant", "gold_found": 0, "agent_tokens": 38}
+{"qid": "5ac3d4b6554299204fd21e93", "em": 0.0, "f1": 0.0909090909090909, "n_search": 1, "answer": "Jack and Jill is focused on children, while Paper is focused on adults. Therefore, Paper is focused more on the adult demographic.", "gold_found": 0, "agent_tokens": 46}
+{"qid": "5a88e3cc5542997e5c09a6c2", "em": 0.0, "f1": 0.5, "n_search": 1, "answer": "Great Neck, New York", "gold_found": 1, "agent_tokens": 33}
+{"qid": "5ae54eea5542993aec5ec19d", "em": 0.0, "f1": 0.2666666666666667, "n_search": 1, "answer": "Social Code was formed first, in 1999, while Wavves was formed in 2008.", "gold_found": 1, "agent_tokens": 48}
+{"qid": "5ae5a8435542992663a4f208", "em": 1.0, "f1": 1.0, "n_search": 1, "answer": "Dutch", "gold_found": 0, "agent_tokens": 18}
+{"qid": "5ac3a0b25542993915413838", "em": 1.0, "f1": 1.0, "n_search": 1, "answer": "William Bradford", "gold_found": 0, "agent_tokens": 30}
+{"qid": "5a8f15ec554299458435d552", "em": 0.0, "f1": 0.0, "n_search": 1, "answer": "Jared Rosholt", "gold_found": 0, "agent_tokens": 42}

@@ -1,5 +1,6 @@
 """Training loop shared by all arms. Only the loss function differs between arms."""
 import json
+import math
 import random
 import time
 
@@ -15,8 +16,22 @@ def load_rollouts(path):
         return [json.loads(line) for line in f]
 
 
-def build_groups(rollouts, m, seed):
-    """One group per mixed-outcome question: m rollouts with at least one right and one wrong."""
+GROUP_MODES = ("stratified", "uniform", "all_mixed", "all_positive")
+
+
+def build_groups(rollouts, m, seed, mode="stratified"):
+    """Training groups, one per question. Only rollouts with at least one model-written span count.
+
+    stratified   v1 behaviour: mixed-outcome questions; one right and one wrong rollout are forced
+                 in, the other m - 2 are drawn at random.
+    uniform      mixed-outcome questions; m rollouts drawn uniformly without replacement; the
+                 draw is kept only if it contains at least one right and one wrong rollout.
+    all_mixed    mixed-outcome questions; every valid rollout in one group (no subsampling).
+    all_positive every question with at least one right rollout (mixed and always-right);
+                 min(m, number right) right rollouts. For the imitation arm only.
+    """
+    if mode not in GROUP_MODES:
+        raise ValueError(f"unknown group sampling mode {mode!r}")
     by_q = {}
     for i, r in enumerate(rollouts):
         r["_idx"] = i
@@ -27,7 +42,21 @@ def build_groups(rollouts, m, seed):
         rs = by_q[qid]
         right = [r for r in rs if r["reward"] > 0 and r["spans"]]
         wrong = [r for r in rs if r["reward"] == 0 and r["spans"]]
-        if not right or not wrong or len(right) + len(wrong) < m:
+        if mode == "all_positive":
+            if right:
+                groups.append(rng.sample(right, min(m, len(right))))
+            continue
+        if not right or not wrong:
+            continue
+        if mode == "all_mixed":
+            groups.append(right + wrong)
+            continue
+        if len(right) + len(wrong) < m:
+            continue
+        if mode == "uniform":
+            pick = rng.sample(right + wrong, m)
+            if any(r["reward"] > 0 for r in pick) and any(r["reward"] == 0 for r in pick):
+                groups.append(pick)
             continue
         pick = [rng.choice(right), rng.choice(wrong)]
         rest = [r for r in right + wrong if r is not pick[0] and r is not pick[1]]
@@ -96,8 +125,49 @@ def _mask(rollouts, max_len):
     return out
 
 
+_SUM_KEYS = ("tok_n", "tok_lr_sum", "tok_k3_sum", "tok_k2_sum", "seq_pos_sum", "seq_neg_sum", "n_pos", "n_neg",
+             "len_pos_sum", "len_neg_sum", "tok_pos", "tok_neg", "pos_hi", "neg_lo", "neg_hi", "trunc_spans")
+
+
+def _group_sums(leaf, ref, mask, r, group, max_len):
+    """Raw sums for the training diagnostics, from quantities pass 1 already holds."""
+    d = (leaf.detach() - ref) * mask
+    x = (ref - leaf.detach()).clamp(min=-20.0, max=20.0)
+    k3 = (torch.exp(x) - x - 1.0) * mask
+    k2 = 0.5 * ((leaf.detach() - ref).clamp(min=-20.0, max=20.0) ** 2) * mask
+    ratio = torch.exp((leaf.detach() - ref).clamp(min=-20.0, max=20.0))
+    pos, neg = (r > 0).float(), (r == 0).float()
+    n = mask.sum(-1)
+    mp, mn = mask * pos[:, None], mask * neg[:, None]
+    return {
+        "tok_n": float(mask.sum()), "tok_lr_sum": float(d.sum()), "tok_k3_sum": float(k3.sum()), "tok_k2_sum": float(k2.sum()),
+        "seq_pos_sum": float((d.sum(-1) * pos).sum()), "seq_neg_sum": float((d.sum(-1) * neg).sum()),
+        "n_pos": float(pos.sum()), "n_neg": float(neg.sum()),
+        "len_pos_sum": float((n * pos).sum()), "len_neg_sum": float((n * neg).sum()),
+        "tok_pos": float(mp.sum()), "tok_neg": float(mn.sum()),
+        "pos_hi": float(((ratio > 1.2).float() * mp).sum()),
+        "neg_lo": float(((ratio < 0.8).float() * mn).sum()),
+        "neg_hi": float(((ratio > 1.2).float() * mn).sum()),
+        "trunc_spans": float(sum(any(e > max_len for _, e in g["spans"]) for g in group)),
+    }
+
+
+def lr_at(step, total, base_lr, schedule="constant", warmup_frac=0.0):
+    """Learning rate for update `step` (1-based). cosine: linear warm-up, then decay to 0.1 * base."""
+    if schedule == "constant" or not total:
+        return base_lr
+    if schedule != "cosine":
+        raise ValueError(f"unknown lr schedule {schedule!r}")
+    warm = int(round(warmup_frac * total))
+    if step <= warm:
+        return base_lr * step / max(warm, 1)
+    progress = (step - warm) / max(total - warm, 1)
+    return base_lr * (0.1 + 0.9 * 0.5 * (1.0 + math.cos(math.pi * min(progress, 1.0))))
+
+
 class Trainer:
-    def __init__(self, model, tok, arm, lr, max_len=2048, micro=2, loss_kwargs=None):
+    def __init__(self, model, tok, arm, lr, max_len=2048, micro=2, loss_kwargs=None,
+                 lr_schedule="constant", warmup_frac=0.0, total_updates=None):
         self.model, self.tok, self.arm = model, tok, arm
         self.loss_fn = LOSSES[arm]
         self.loss_kwargs = loss_kwargs or {}
@@ -107,6 +177,10 @@ class Trainer:
         self.params = params
         self.ref_cache = {}
         self.pad_id = tok.pad_token_id if tok.pad_token_id is not None else tok.eos_token_id
+        self.base_lr, self.lr_schedule, self.warmup_frac = lr, lr_schedule, warmup_frac
+        self.total_updates, self.step = total_updates, 0
+        self.last_metrics = {}
+        self._sums = None
 
     def _logps(self, rollouts, grad):
         out = []
@@ -138,6 +212,9 @@ class Trainer:
         leaf = _pad(self._logps(group, grad=False)).float().requires_grad_()
         loss = self.loss_fn(leaf, ref, mask, r, **self.loss_kwargs)
         (g,) = torch.autograd.grad(loss, leaf)
+        if self._sums is not None:
+            for k, v in _group_sums(leaf, ref, mask, r, group, self.max_len).items():
+                self._sums[k] += v
         # Pass 2 (with gradient, in small batches): chain rule through the model.
         for b in range(0, len(group), self.micro):
             chunk = group[b: b + self.micro]
@@ -147,18 +224,35 @@ class Trainer:
         return float(loss.detach())
 
     def update(self, groups):
+        self.step += 1
+        lr = lr_at(self.step, self.total_updates, self.base_lr, self.lr_schedule, self.warmup_frac)
+        for pg in self.opt.param_groups:
+            pg["lr"] = lr
         self.opt.zero_grad(set_to_none=True)
+        self._sums = {k: 0.0 for k in _SUM_KEYS}
         losses = [self.group_step(g, 1.0 / len(groups)) for g in groups]
-        torch.nn.utils.clip_grad_norm_(self.params, 1.0)
+        grad_norm = float(torch.nn.utils.clip_grad_norm_(self.params, 1.0))
         self.opt.step()
-        return sum(losses) / len(losses)
+        s, self._sums = self._sums, None
+        div = lambda a, b: a / b if b else 0.0
+        mean_loss = sum(losses) / len(losses)
+        self.last_metrics = {
+            "loss": mean_loss, "grad_norm": grad_norm, "lr": lr,
+            "tok_kl_mean": div(s["tok_lr_sum"], s["tok_n"]), "tok_kl_k3": div(s["tok_k3_sum"], s["tok_n"]),
+            "tok_kl_k2": div(s["tok_k2_sum"], s["tok_n"]),
+            "seq_kl_pos": div(s["seq_pos_sum"], s["n_pos"]), "seq_kl_neg": div(s["seq_neg_sum"], s["n_neg"]),
+            "tok_len_pos": div(s["len_pos_sum"], s["n_pos"]), "tok_len_neg": div(s["len_neg_sum"], s["n_neg"]),
+            "clip_frac_pos_hi": div(s["pos_hi"], s["tok_pos"]), "clip_frac_neg_lo": div(s["neg_lo"], s["tok_neg"]),
+            "clip_frac_neg_hi": div(s["neg_hi"], s["tok_neg"]), "trunc_spans": int(s["trunc_spans"]),
+        }
+        return mean_loss
 
 
 def evaluate(model, tok, env, questions, *, batch_size=32, max_searches=4, search=True, greedy=True,
-             n_per_q=1, temperature=1.0, seed=0, system_extra=""):
+             n_per_q=1, temperature=1.0, seed=0, system_extra="", max_new_tokens=64, strict_limit=True):
     rs = run_rollouts(model, tok, env, questions, n_per_q=n_per_q, greedy=greedy, temperature=temperature,
                       max_searches=max_searches, batch_size=batch_size, search=search, seed=seed,
-                      system_extra=system_extra)
+                      system_extra=system_extra, max_new_tokens=max_new_tokens, strict_limit=strict_limit)
     n = len(rs)
     summary = {
         "n": n,
@@ -168,16 +262,21 @@ def evaluate(model, tok, env, questions, *, batch_size=32, max_searches=4, searc
         "zero_search_share": 100 * sum(r["n_search"] == 0 for r in rs) / n,
         "gold_found_share": 100 * sum(r["gold_found"] for r in rs) / n,
     }
-    per_q = [{"qid": r["qid"], "em": r["reward"], "f1": r["f1"], "n_search": r["n_search"], "answer": r["answer"]}
+    per_q = [{"qid": r["qid"], "em": r["reward"], "f1": r["f1"], "n_search": r["n_search"], "answer": r["answer"],
+              "gold_found": r["gold_found"], "agent_tokens": sum(e - s for s, e in r["spans"])}
              for r in rs]
     return summary, per_q
 
 
 def train_run(model, tok, env, groups, tune_qs, *, arm, lr, updates, groups_per_update, ckpt_every,
-              seed, max_len=2048, micro=2, eval_batch=32, max_searches=4, loss_kwargs=None, log=print):
+              seed, max_len=2048, micro=2, eval_batch=32, max_searches=4, loss_kwargs=None, log=print,
+              lr_schedule="constant", warmup_frac=0.0, metrics_path=None, max_new_tokens=64,
+              strict_limit=True):
     from peft import get_peft_model_state_dict, set_peft_model_state_dict
 
-    trainer = Trainer(model, tok, arm, lr, max_len=max_len, micro=micro, loss_kwargs=loss_kwargs)
+    trainer = Trainer(model, tok, arm, lr, max_len=max_len, micro=micro, loss_kwargs=loss_kwargs,
+                      lr_schedule=lr_schedule, warmup_frac=warmup_frac, total_updates=updates)
+    metrics_f = open(metrics_path, "w") if metrics_path else None
     rng = random.Random(seed)
     order, pos = list(range(len(groups))), 0
     rng.shuffle(order)
@@ -187,7 +286,8 @@ def train_run(model, tok, env, groups, tune_qs, *, arm, lr, updates, groups_per_
     def checkpoint(u):
         nonlocal best
         model.eval()
-        s, _ = evaluate(model, tok, env, tune_qs, batch_size=eval_batch, max_searches=max_searches)
+        s, _ = evaluate(model, tok, env, tune_qs, batch_size=eval_batch, max_searches=max_searches,
+                        max_new_tokens=max_new_tokens, strict_limit=strict_limit)
         s.update(update=u, minutes=(time.time() - t0) / 60)
         curve.append(s)
         log(f"[{arm} seed={seed}] update {u}: tune EM {s['em']:.1f} F1 {s['f1']:.1f} "
@@ -206,9 +306,14 @@ def train_run(model, tok, env, groups, tune_qs, *, arm, lr, updates, groups_per_
             batch.append(groups[order[pos]])
             pos += 1
         loss = trainer.update(batch)
+        if metrics_f:
+            metrics_f.write(json.dumps({"update": u, **trainer.last_metrics}) + "\n")
+            metrics_f.flush()
         if u % 10 == 0:
             log(f"[{arm} seed={seed}] update {u} loss {loss:.5f}")
         if u % ckpt_every == 0 or u == updates:
             checkpoint(u)
+    if metrics_f:
+        metrics_f.close()
     set_peft_model_state_dict(model, best[1])
     return curve, best[0]

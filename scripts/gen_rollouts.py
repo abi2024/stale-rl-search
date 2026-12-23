@@ -21,9 +21,14 @@ def main():
     ap.add_argument("--temperature", type=float, default=1.0)
     ap.add_argument("--batch", type=int, default=64)
     ap.add_argument("--limit", type=int, default=0)
-    ap.add_argument("--shard", default="0/1", help="i/n: this process handles questions with index % n == i")
+    ap.add_argument("--shard", default="0/1", help="i/n: this process handles questions with index %% n == i")
     ap.add_argument("--max_searches", type=int, default=4)
     ap.add_argument("--seed", type=int, default=0)
+    ap.add_argument("--passage_words", type=int, default=80)
+    ap.add_argument("--max_new_tokens", type=int, default=64)
+    lim = ap.add_mutually_exclusive_group()
+    lim.add_argument("--strict_limit", dest="strict_limit", action="store_true", default=True)
+    lim.add_argument("--legacy_limit", dest="strict_limit", action="store_false", help="v1 search-limit behaviour")
     ap.add_argument("--out", required=True)
     a = ap.parse_args()
     i, n = map(int, a.shard.split("/"))
@@ -31,14 +36,15 @@ def main():
     if a.limit:
         qs = qs[: a.limit]
     qs = [q for k, q in enumerate(qs) if k % n == i]
-    env = SearchEnv(os.path.join(a.data, "corpus.jsonl"))
+    env = SearchEnv(os.path.join(a.data, "corpus.jsonl"), passage_words=a.passage_words)
     tok, model = load_tokenizer(a.model), load_base(a.model)
     os.makedirs(os.path.dirname(os.path.abspath(a.out)), exist_ok=True)
     t0, total = time.time(), []
     with open(a.out, "w") as f:
         for b in range(0, len(qs), 50):
             rs = run_rollouts(model, tok, env, qs[b: b + 50], n_per_q=a.n_per_q, temperature=a.temperature,
-                              max_searches=a.max_searches, batch_size=a.batch, seed=a.seed + b + 1000 * i)
+                              max_searches=a.max_searches, batch_size=a.batch, seed=a.seed + b + 1000 * i,
+                              max_new_tokens=a.max_new_tokens, strict_limit=a.strict_limit)
             for r in rs:
                 f.write(json.dumps(r) + "\n")
             f.flush()

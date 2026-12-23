@@ -1,0 +1,85 @@
+{
+ "config": {
+  "arm": "ggpo",
+  "rollouts": "rollouts/part0.jsonl",
+  "model": "Qwen/Qwen3-4B-Instruct-2507",
+  "data": "data",
+  "lr": 0.0001,
+  "seed": 0,
+  "m": 8,
+  "updates": 120,
+  "groups_per_update": 8,
+  "ckpt_every": 60,
+  "n_tune": 300,
+  "n_test": 0,
+  "lora_r": 16,
+  "lora_targets": "q_proj,k_proj,v_proj,o_proj",
+  "max_len": 2048,
+  "micro": 2,
+  "eval_batch": 64,
+  "group_sampling": "uniform",
+  "beta": 0.4,
+  "beta1": null,
+  "beta2": null,
+  "length_norm": true,
+  "tis_cap": null,
+  "clip_high": null,
+  "kl_coef": null,
+  "lr_schedule": "cosine",
+  "warmup_frac": 0.1,
+  "passage_words": 80,
+  "max_new_tokens": 64,
+  "strict_limit": true,
+  "init_adapter": "",
+  "out": "runs_v2/pilot/ggpo_ln_b04_lr1e4",
+  "loss_kwargs": {
+   "beta": 0.4,
+   "length_norm": true
+  },
+  "git_commit": "a31bacc"
+ },
+ "n_groups": 545,
+ "curve": [
+  {
+   "n": 300,
+   "em": 34.0,
+   "f1": 49.886249200377755,
+   "searches_per_q": 1.4733333333333334,
+   "zero_search_share": 1.3333333333333333,
+   "gold_found_share": 44.333333333333336,
+   "update": 0,
+   "minutes": 0.9383464614550273
+  },
+  {
+   "n": 300,
+   "em": 48.333333333333336,
+   "f1": 63.02830687830688,
+   "searches_per_q": 2.296666666666667,
+   "zero_search_share": 0.0,
+   "gold_found_share": 63.666666666666664,
+   "update": 60,
+   "minutes": 17.46980471611023
+  },
+  {
+   "n": 300,
+   "em": 46.0,
+   "f1": 59.49365079365079,
+   "searches_per_q": 2.64,
+   "zero_search_share": 0.0,
+   "gold_found_share": 63.666666666666664,
+   "update": 120,
+   "minutes": 31.849993745485943
+  }
+ ],
+ "best_tune": {
+  "n": 300,
+  "em": 48.333333333333336,
+  "f1": 63.02830687830688,
+  "searches_per_q": 2.296666666666667,
+  "zero_search_share": 0.0,
+  "gold_found_share": 63.666666666666664,
+  "update": 60,
+  "minutes": 17.46980471611023
+ },
+ "train_minutes": 31.851414628823598
+}

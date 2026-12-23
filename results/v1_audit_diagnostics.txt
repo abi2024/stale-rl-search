@@ -1,0 +1,103 @@
+==============================================================================
+1. SPLIT CHECK
+==============================================================================
+train questions=3000  level={'<not stored>': 3000}  keys=['answer', 'gold_titles', 'qid', 'question']
+tune  questions=300  level={'<not stored>': 300}  keys=['answer', 'gold_titles', 'qid', 'question']
+test  questions=1000  level={'<not stored>': 1000}  keys=['answer', 'gold_titles', 'qid', 'question']
+corpus paragraphs=40257
+gold passages of test questions: n=2000 missing_from_corpus=0 words median=64 mean=70.3 p95=141 max=252
+gold passages longer than 80 words: 33.60% ; longer than 150: 3.45% ; longer than 250: 0.05%
+
+==============================================================================
+2. PASSAGE TRUNCATION AUDIT (test.jsonl; answer as substring of gold passages)
+==============================================================================
+passage_words=80    answer contained in gold passages: 976 / 1000 (97.60%)
+passage_words=150   answer contained in gold passages: 998 / 1000 (99.80%)
+passage_words=250   answer contained in gold passages: 1000 / 1000 (100.00%)
+passage_words=full  answer contained in gold passages: 1000 / 1000 (100.00%)
+recoverable answers lost purely to truncation at 80 words: 24 (2.40% of test); at 150: 2; at 250: 0
+
+==============================================================================
+3. FROZEN ROLLOUTS AUDIT
+==============================================================================
+files=['/workspace/stale-rl-search/rollouts/part0.jsonl']
+total rollouts=48000  questions=3000
+len(ids) > 2048 (truncated by the trainer): 15 (0.03%)
+final span ends beyond 2048 (answer span cut off in training): 15 (0.03%)
+rollouts with no model-written span: 0
+empty answer: 1958 (4.08%); of those, last span >= 63 tokens (hit max_new_tokens=64): 550 (28.09%)
+len(spans) > n_search + 1 (rejected extra search turn recorded): 1436 (2.99%)
+agent tokens, reward=1: n=15710 mean=37.3 median=34.0 p90=52 p95=60
+agent tokens, reward=0: n=32290 mean=47.0 median=39.0 p90=80 p95=100
+by n_search:  n_search  count   EM%%   mean_agent_tokens
+                     0    182   14.3      29.1
+                     1  33564   34.0      35.2
+                     2  10272   36.7      51.7
+                     3   1924   20.3      76.4
+                     4   2058    6.2     117.1
+mixed-outcome questions=672 (never right=1669, always right=659)
+right rollouts k out of 16 among mixed questions: k=1:116 k=2:71 k=3:36 k=4:21 k=5:30 k=6:31 k=7:30 k=8:32 k=9:25 k=10:28 k=11:33 k=12:31 k=13:45 k=14:56 k=15:87
+k=1: 116 (17.26%)  k=15: 87 (12.95%)  k<=2 or k>=14: 330 (49.11%)
+stratified sampling (v1) forces 1 right + 1 wrong into every group of 8. Right share of a v1 group versus the truth:
+   k= 1 of 16: true share 0.062, expected share in a v1 group of 8 0.125; the same forced rollout is in every seed's group: yes
+   k= 2 of 16: true share 0.125, expected share in a v1 group of 8 0.179; the same forced rollout is in every seed's group: no
+   k= 8 of 16: true share 0.500, expected share in a v1 group of 8 0.500; the same forced rollout is in every seed's group: no
+   k=14 of 16: true share 0.875, expected share in a v1 group of 8 0.821; the same forced rollout is in every seed's group: no
+   k=15 of 16: true share 0.938, expected share in a v1 group of 8 0.875; the same forced rollout is in every seed's group: yes
+
+==============================================================================
+4. TEST OUTPUT DECOMPOSITION
+==============================================================================
+run             EM% Substr%  Words Empty%  Cap4%  Fixed  Broke  Broke = empty / hit_cap4 / substr_verbose / other
+base           33.7    48.1   5.07    3.3    4.2      0      0  0 / 0 / 0 / 0
+base_search2   36.7    51.0   4.83    5.7    5.9     67     37  7 / 1 / 11 / 18
+base_search3   39.7    52.8   4.65    5.4    9.0     97     37  7 / 1 / 8 / 21
+ggpo_s0        50.8    55.4   2.20    2.1   41.2    200     29  3 / 15 / 3 / 8
+ggpo_s1        42.6    44.5   1.73    2.4   36.1    162     73  1 / 19 / 0 / 53
+ggpo_s2        43.1    44.9   1.71    4.0   35.6    161     67  8 / 14 / 0 / 45
+grpo_s0        36.8    49.1   4.47    2.7    7.2     49     18  4 / 0 / 4 / 10
+grpo_s1        38.2    50.9   4.44    2.8    7.8     65     20  4 / 3 / 3 / 10
+grpo_s2        37.0    49.2   4.46    1.9    5.3     44     11  2 / 2 / 2 / 5
+imit_s0        42.9    50.3   3.04    0.5   12.7    138     46  1 / 11 / 8 / 26
+imit_s1        44.0    50.7   2.52    6.1   11.3    141     38  9 / 5 / 5 / 19
+imit_s2        44.5    52.5   3.18    1.3    6.0    143     35  2 / 5 / 5 / 23
+oapl_s0        44.8    46.9   1.88    0.9   18.2    166     55  4 / 12 / 0 / 39
+oapl_s1        44.7    46.9   1.82    1.0   21.9    175     65  2 / 18 / 1 / 44
+oapl_s2        44.1    46.3   1.81    0.1   17.7    171     67  0 / 15 / 1 / 51
+
+Examples: base right, RL arm wrong
+- [oapl_s1] Q: What Kentucky county has a population of 60,316 and features the Lake Louisvilla neighborhood?
+    gold: 'Oldham County' | base: 'Oldham County' (searches 1) | oapl_s1: 'Oldham' (searches 3)
+- [oapl_s1] Q: What was triggered by the resignation of Conservative MP Stephen Phillips on 4 November 2016 and was when Caroline Johnson became a Member of Parliament?
+    gold: 'The Sleaford and North Hykeham by-election' | base: 'The Sleaford and North Hykeham by-election' (searches 1) | oapl_s1: 'by-election' (searches 2)
+- [oapl_s1] Q: Alhambra and Tsuro are both examples of what type of game?
+    gold: 'tile-based board game' | base: 'Tile-based board game' (searches 1) | oapl_s1: 'tile-based' (searches 2)
+- [oapl_s1] Q: What is the name of the multi-use sports and recreation facility that currently houses professional football club Dynamo Kyiv?
+    gold: 'Olimpiyskiy National Sports Complex' | base: 'Olimpiyskiy National Sports Complex' (searches 1) | oapl_s1: 'Dynamo Stadium' (searches 4)
+- [oapl_s1] Q: Who was the first Russian composer to make a lasting impression internationally, Alessandro Scarlatti or Pyotr Ilyich Tchaikovsky?
+    gold: 'Pyotr Ilyich Tchaikovsky' | base: 'Pyotr Ilyich Tchaikovsky' (searches 1) | oapl_s1: 'Tchaikovsky' (searches 2)
+- [ggpo_s1] Q: What Kentucky county has a population of 60,316 and features the Lake Louisvilla neighborhood?
+    gold: 'Oldham County' | base: 'Oldham County' (searches 1) | ggpo_s1: 'Oldham' (searches 1)
+- [ggpo_s1] Q: What iron-hulled steamship designed by Theodore Timby was The Orleans County Monitor Newspaper named after? 
+    gold: 'USS "Monitor"' | base: 'USS Monitor' (searches 1) | ggpo_s1: 'Monitor' (searches 1)
+- [ggpo_s1] Q: What was triggered by the resignation of Conservative MP Stephen Phillips on 4 November 2016 and was when Caroline Johnson became a Member of Parliament?
+    gold: 'The Sleaford and North Hykeham by-election' | base: 'The Sleaford and North Hykeham by-election' (searches 1) | ggpo_s1: 'By-election' (searches 2)
+- [ggpo_s1] Q: Alhambra and Tsuro are both examples of what type of game?
+    gold: 'tile-based board game' | base: 'Tile-based board game' (searches 1) | ggpo_s1: 'Tile-based' (searches 4)
+- [ggpo_s1] Q: What is the name of the multi-use sports and recreation facility that currently houses professional football club Dynamo Kyiv?
+    gold: 'Olimpiyskiy National Sports Complex' | base: 'Olimpiyskiy National Sports Complex' (searches 1) | ggpo_s1: 'Olimpiyskiy' (searches 1)
+examples shown: 10
+
+==============================================================================
+5. STATISTICAL AUDIT
+==============================================================================
+imit  test EM per seed ['42.9', '44.0', '44.5']  mean 43.80  pstdev 0.67  stdev (sample) 0.82
+grpo  test EM per seed ['36.8', '38.2', '37.0']  mean 37.33  pstdev 0.62  stdev (sample) 0.76
+oapl  test EM per seed ['44.8', '44.7', '44.1']  mean 44.53  pstdev 0.31  stdev (sample) 0.38
+ggpo  test EM per seed ['50.8', '42.6', '43.1']  mean 45.50  pstdev 3.75  stdev (sample) 4.60
+paired differences, 95% intervals, 4000 bootstrap reps
+  oapl - grpo  +7.20  question-only [+4.87, +9.67]  hierarchical (seeds and questions) [+4.57, +9.83]
+  ggpo - grpo  +8.17  question-only [+5.90, +10.33]  hierarchical (seeds and questions) [+3.67, +13.07]
+  oapl - imit  +0.73  question-only [-1.33, +2.93]  hierarchical (seeds and questions) [-1.67, +3.23]
+  ggpo - imit  +1.70  question-only [-0.13, +3.57]  hierarchical (seeds and questions) [-2.73, +6.93]
+  imit - grpo  +6.47  question-only [+4.60, +8.33]  hierarchical (seeds and questions) [+4.07, +8.73]

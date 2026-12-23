@@ -1,0 +1,85 @@
+{
+ "config": {
+  "arm": "tis_grpo",
+  "rollouts": "rollouts/part0.jsonl",
+  "model": "Qwen/Qwen3-4B-Instruct-2507",
+  "data": "data",
+  "lr": 0.0001,
+  "seed": 0,
+  "m": 8,
+  "updates": 120,
+  "groups_per_update": 8,
+  "ckpt_every": 60,
+  "n_tune": 300,
+  "n_test": 0,
+  "lora_r": 16,
+  "lora_targets": "q_proj,k_proj,v_proj,o_proj",
+  "max_len": 2048,
+  "micro": 2,
+  "eval_batch": 64,
+  "group_sampling": "uniform",
+  "beta": null,
+  "beta1": null,
+  "beta2": null,
+  "length_norm": false,
+  "tis_cap": 2.0,
+  "clip_high": null,
+  "kl_coef": 0.05,
+  "lr_schedule": "cosine",
+  "warmup_frac": 0.1,
+  "passage_words": 80,
+  "max_new_tokens": 64,
+  "strict_limit": true,
+  "init_adapter": "",
+  "out": "runs_v2/pilot/tis_c2_kl005_lr1e4",
+  "loss_kwargs": {
+   "tis_cap": 2.0,
+   "kl_coef": 0.05
+  },
+  "git_commit": "a31bacc"
+ },
+ "n_groups": 545,
+ "curve": [
+  {
+   "n": 300,
+   "em": 34.0,
+   "f1": 49.765736379864926,
+   "searches_per_q": 1.4733333333333334,
+   "zero_search_share": 1.3333333333333333,
+   "gold_found_share": 44.333333333333336,
+   "update": 0,
+   "minutes": 1.2195032676060995
+  },
+  {
+   "n": 300,
+   "em": 35.0,
+   "f1": 51.33229628956418,
+   "searches_per_q": 1.7133333333333334,
+   "zero_search_share": 0.0,
+   "gold_found_share": 47.666666666666664,
+   "update": 60,
+   "minutes": 17.87071592013041
+  },
+  {
+   "n": 300,
+   "em": 37.0,
+   "f1": 52.58043117566711,
+   "searches_per_q": 1.8133333333333332,
+   "zero_search_share": 0.0,
+   "gold_found_share": 47.666666666666664,
+   "update": 120,
+   "minutes": 32.35577304760615
+  }
+ ],
+ "best_tune": {
+  "n": 300,
+  "em": 37.0,
+  "f1": 52.58043117566711,
+  "searches_per_q": 1.8133333333333332,
+  "zero_search_share": 0.0,
+  "gold_found_share": 47.666666666666664,
+  "update": 120,
+  "minutes": 32.35577304760615
+ },
+ "train_minutes": 32.36832112868627
+}

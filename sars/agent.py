@@ -72,8 +72,13 @@ def _cut_at_stop(tok, new_ids):
 @torch.no_grad()
 def run_rollouts(model, tok, env, questions, *, n_per_q=1, temperature=1.0, greedy=False,
                  max_searches=4, max_new_tokens=64, batch_size=32, max_ctx=3000, search=True, seed=0,
-                 system_extra=""):
-    """Returns one dict per rollout: qid, ids, spans, answer, reward, f1, n_search, hit_titles."""
+                 system_extra="", strict_limit=True):
+    """Returns one dict per rollout: qid, ids, spans, answer, reward, f1, n_search, gold_found.
+
+    strict_limit=True (v2): the limit message is appended to the observation of the last allowed
+    search, the agent gets exactly one more turn, and a search attempted after the limit ends the
+    episode. strict_limit=False reproduces v1: the message is only shown after a rejected search,
+    which is recorded as an extra model-written turn, and the agent then gets a further turn."""
     fmt = PromptFormat(tok)
     tok.padding_side = "left"
     if tok.pad_token_id is None:
@@ -84,7 +89,7 @@ def run_rollouts(model, tok, env, questions, *, n_per_q=1, temperature=1.0, gree
         for k in range(n_per_q):
             eps.append({"q": q, "ids": fmt.start_ids(q.question, search, system_extra), "spans": [], "n_search": 0,
                         "done": False, "answer": "", "hits": [], "sample": k})
-    max_turns = (max_searches if search else 0) + 2
+    max_turns = (max_searches if search else 0) + (1 if strict_limit else 2)
     for _ in range(max_turns):
         active = [e for e in eps if not e["done"]]
         if not active:
@@ -117,7 +122,10 @@ def run_rollouts(model, tok, env, questions, *, n_per_q=1, temperature=1.0, gree
                     e["answer"], e["done"] = arg, True
                 elif kind == "search" and search:
                     if e["n_search"] >= max_searches:
-                        e["ids"] = e["ids"] + fmt.obs_ids(LIMIT_MSG)
+                        if strict_limit:
+                            e["done"] = True
+                        else:
+                            e["ids"] = e["ids"] + fmt.obs_ids(LIMIT_MSG)
                     else:
                         queries.append(arg)
                         who.append(e)
@@ -129,6 +137,8 @@ def run_rollouts(model, tok, env, questions, *, n_per_q=1, temperature=1.0, gree
                 for e, (obs, titles) in zip(who, env.search(queries)):
                     e["n_search"] += 1
                     e["hits"].extend(titles)
+                    if strict_limit and e["n_search"] >= max_searches:
+                        obs = obs + "\n" + LIMIT_MSG
                     e["ids"] = e["ids"] + fmt.obs_ids(obs)
     out = []
     for e in eps:

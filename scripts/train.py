@@ -14,9 +14,20 @@ from sars.modeling import add_lora, load_base, load_tokenizer
 from sars.trainer import build_groups, evaluate, load_rollouts, train_run
 
 
+def git_commit():
+    """Short commit hash of the code, or the GIT_COMMIT environment variable, or 'unknown'."""
+    import subprocess
+    root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    try:
+        return subprocess.check_output(["git", "-C", root, "rev-parse", "--short", "HEAD"],
+                                       stderr=subprocess.DEVNULL).decode().strip()
+    except Exception:
+        return os.environ.get("GIT_COMMIT", "unknown")
+
+
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--arm", required=True, choices=["imit", "grpo", "oapl", "ggpo"])
+    ap.add_argument("--arm", required=True, choices=["imit", "grpo", "tis_grpo", "oapl", "ggpo"])
     ap.add_argument("--rollouts", required=True, help="file or glob of frozen rollout files")
     ap.add_argument("--model", default="Qwen/Qwen3-4B-Instruct-2507")
     ap.add_argument("--data", default="data")
@@ -33,6 +44,23 @@ def main():
     ap.add_argument("--max_len", type=int, default=2048)
     ap.add_argument("--micro", type=int, default=2)
     ap.add_argument("--eval_batch", type=int, default=64)
+    ap.add_argument("--group_sampling", choices=["stratified", "uniform", "all_mixed", "all_positive"],
+                    default="uniform", help="stratified reproduces v1")
+    ap.add_argument("--beta", type=float, default=None)
+    ap.add_argument("--beta1", type=float, default=None)
+    ap.add_argument("--beta2", type=float, default=None)
+    ap.add_argument("--length_norm", action="store_true")
+    ap.add_argument("--tis_cap", type=float, default=None)
+    ap.add_argument("--clip_high", type=float, default=None)
+    ap.add_argument("--kl_coef", type=float, default=None)
+    ap.add_argument("--lr_schedule", choices=["constant", "cosine"], default="constant")
+    ap.add_argument("--warmup_frac", type=float, default=0.0)
+    ap.add_argument("--passage_words", type=int, default=80)
+    ap.add_argument("--max_new_tokens", type=int, default=64)
+    lim = ap.add_mutually_exclusive_group()
+    lim.add_argument("--strict_limit", dest="strict_limit", action="store_true", default=True)
+    lim.add_argument("--legacy_limit", dest="strict_limit", action="store_false", help="v1 search-limit behaviour")
+    ap.add_argument("--init_adapter", default="", help="start from a saved LoRA adapter instead of a fresh one")
     ap.add_argument("--out", required=True)
     a = ap.parse_args()
     torch.manual_seed(a.seed)
@@ -40,21 +68,37 @@ def main():
     rollouts = []
     for p in sorted(glob.glob(a.rollouts)):
         rollouts += load_rollouts(p)
-    groups = build_groups(rollouts, a.m, a.seed)
-    print(f"{len(rollouts)} rollouts -> {len(groups)} mixed-outcome training questions", flush=True)
-    env = SearchEnv(os.path.join(a.data, "corpus.jsonl"))
+    if a.group_sampling == "all_positive" and a.arm != "imit":
+        ap.error("--group_sampling all_positive has no wrong rollouts; it is only valid with --arm imit")
+    loss_kwargs = {k: getattr(a, k) for k in ("beta", "beta1", "beta2", "tis_cap", "clip_high", "kl_coef")
+                   if getattr(a, k) is not None}
+    if a.length_norm:
+        loss_kwargs["length_norm"] = True
+    groups = build_groups(rollouts, a.m, a.seed, mode=a.group_sampling)
+    print(f"{len(rollouts)} rollouts -> {len(groups)} training groups ({a.group_sampling})", flush=True)
+    env = SearchEnv(os.path.join(a.data, "corpus.jsonl"), passage_words=a.passage_words)
     tune = load_questions(os.path.join(a.data, "tune.jsonl"))[: a.n_tune]
     tok = load_tokenizer(a.model)
-    model = add_lora(load_base(a.model), a.lora_r, a.lora_targets.split(","))
+    if a.init_adapter:
+        from peft import PeftModel
+        model = PeftModel.from_pretrained(load_base(a.model), a.init_adapter, is_trainable=True)
+        model.eval()
+    else:
+        model = add_lora(load_base(a.model), a.lora_r, a.lora_targets.split(","))
     t0 = time.time()
     curve, best = train_run(model, tok, env, groups, tune, arm=a.arm, lr=a.lr, updates=a.updates,
                             groups_per_update=a.groups_per_update, ckpt_every=a.ckpt_every, seed=a.seed,
-                            max_len=a.max_len, micro=a.micro, eval_batch=a.eval_batch)
-    result = {"config": vars(a), "n_groups": len(groups), "curve": curve, "best_tune": best,
+                            max_len=a.max_len, micro=a.micro, eval_batch=a.eval_batch, loss_kwargs=loss_kwargs,
+                            lr_schedule=a.lr_schedule, warmup_frac=a.warmup_frac,
+                            metrics_path=os.path.join(a.out, "train_metrics.jsonl"),
+                            max_new_tokens=a.max_new_tokens, strict_limit=a.strict_limit)
+    config = dict(vars(a), loss_kwargs=loss_kwargs, git_commit=git_commit())
+    result = {"config": config, "n_groups": len(groups), "curve": curve, "best_tune": best,
               "train_minutes": (time.time() - t0) / 60}
     if a.n_test:
         test = load_questions(os.path.join(a.data, "test.jsonl"))[: a.n_test]
-        summary, per_q = evaluate(model, tok, env, test, batch_size=a.eval_batch)
+        summary, per_q = evaluate(model, tok, env, test, batch_size=a.eval_batch,
+                                  max_new_tokens=a.max_new_tokens, strict_limit=a.strict_limit)
         result["test"] = summary
         with open(os.path.join(a.out, "test_per_question.jsonl"), "w") as f:
             for r in per_q:

@@ -1,0 +1,23 @@
+{
+ "config": {
+  "model": "Qwen/Qwen3-4B-Instruct-2507",
+  "data": "data",
+  "split": "test",
+  "n": 1000,
+  "no_search": false,
+  "batch": 128,
+  "system_extra": "",
+  "passage_words": 80,
+  "max_new_tokens": 64,
+  "strict_limit": true,
+  "out": "runs_v2/main/base_v2"
+ },
+ "test": {
+  "n": 1000,
+  "em": 33.6,
+  "f1": 48.51050793810067,
+  "searches_per_q": 1.392,
+  "zero_search_share": 0.4,
+  "gold_found_share": 43.2
+ }
+}
