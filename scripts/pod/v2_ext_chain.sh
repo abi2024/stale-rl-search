@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Extension runs. Usage: v2_ext_chain.sh E1|E2|E3
+# Extension runs. Usage: v2_ext_chain.sh E1|E23
 # Reads runs_v2/main/*/best_adapter; writes only under runs_v2/ext/. Stops the pod when results are copied, or after 10 min.
 cd "$(dirname "$0")/../.."
 export HF_HOME=/workspace/hf PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
@@ -26,12 +26,15 @@ one() { name=$1; shift
   stamp END $name rc=$rc seconds=$(( $(date +%s) - t0 ))
 }
 allpos() { one imit_allpos_s$1 --arm imit --group_sampling all_positive --lr 5e-4 --warmup_frac 0.05 --updates 480 --seed $1; }
+warm() { one imit_to_oapl_s$1 --arm oapl --init_adapter runs_v2/main/imit_v2_480_s$1/best_adapter --length_norm --beta2 0.5 --lr 5e-5 --warmup_frac 0.1 --group_sampling uniform --updates 120 --seed $1; }
 case $1 in
   E1) ood base_v2 ""
       for a in imit_v2_480 tis_v2 oapl_v2 ggpo_v2; do for s in 0 1 2; do ood ${a}_s$s runs_v2/main/${a}_s$s/best_adapter; done; done
-      allpos 2 ;;   # moved here from E2 so the three imitation runs do not all queue on one pod
-  E2) allpos 0; allpos 1 ;;
-  E3) for s in 0 1 2; do one imit_to_oapl_s$s --arm oapl --init_adapter runs_v2/main/imit_v2_480_s$s/best_adapter --length_norm --beta2 0.5 --lr 5e-5 --warmup_frac 0.1 --group_sampling uniform --updates 120 --seed $s; done ;;
+      allpos 2 ;;
+  E23)  # one pod with two GPUs; the queues are balanced so neither GPU sits idle for long
+      ( export CUDA_VISIBLE_DEVICES=0; warm 0; warm 1; allpos 0 ) &
+      ( export CUDA_VISIBLE_DEVICES=1; warm 2; allpos 1 ) &
+      wait ;;
 esac
 stamp ALLDONE
 for i in $(seq 1 30); do [ -f /workspace/COPIED ] && break; sleep 20; done
