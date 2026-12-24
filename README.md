@@ -3,6 +3,15 @@
 **Question.** When a search agent can only learn from a *frozen* set of its own old attempts,
 does the choice of RL loss matter, and does any RL loss beat imitating the correct attempts?
 
+**Why it matters.** Every attempt a search agent makes costs model time and search calls. Standard RL throws
+those attempts away after each update and pays for new ones. If old attempts can be reused, training gets
+cheaper, and logs that already exist become training data. The catch is that old attempts go stale: the model
+changes, but the data still shows what the earlier model did. Several new RL losses are designed to handle that mismatch, but they were compared mostly on single-turn math, not on agents that search
+over several turns.
+
+Imitation is the simplest alternative: it only copies the attempts that were right. An RL loss is worth its extra
+complexity only if it beats imitation on the same data, so that is the test here.
+
 **Short answer.** Yes, the loss matters a lot. The best RL loss (OAPL) beats imitation by a little on the
 dataset it was trained on, and shows no advantage on a new one. Imitation followed by a short OAPL phase
 gives the best in-domain score. The write-up is [`report/report.pdf`](report/report.pdf).
