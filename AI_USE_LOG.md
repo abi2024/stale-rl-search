@@ -14,6 +14,7 @@ Tool: Claude (Anthropic), used from project design to the final report.
 | Analysis | Asked for the train/test leakage check and for weak points in the tests; chose the comparisons and tables | Wrote the analysis scripts, computed the results, drafted the interpretation |
 | Figures | Specified both figures: panels, axes and sizes | Wrote the plotting code |
 | Report | Supplied the outline, style rules and required claims | Drafted the text; changed claims that the data did not support |
+| README Image Generation | Created rough sketches of images to explain my project | Wrote plotting code and helped me refine the image idea to better capture the project wholly |
 
 ## Excerpts from the conversation
 
@@ -44,7 +45,3 @@ Claude proposed three ideas. None was run.
 > "I found a lot of bugs in the code. Follow the pasted instructions exactly."
 
 The instructions covered length normalisation, truncated importance weights, the search limit, group sampling, training metrics and tests. Claude implemented them as v2.
-
-## What I checked myself
-
-_Only you can fill this in. For example: which code you read, which cited papers you opened, which numbers you compared with the result files, and which parts of the report you rewrote._
