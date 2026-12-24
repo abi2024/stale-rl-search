@@ -7,6 +7,14 @@ does the choice of RL loss matter, and does any RL loss beat imitating the corre
 dataset it was trained on, and shows no advantage on a new one. Imitation followed by a short OAPL phase
 gives the best in-domain score. The write-up is [`report/report.pdf`](report/report.pdf).
 
+![Usual RL writes new attempts for every update and discards them. This project writes 48,000 attempts once, freezes them, and trains only on those.](docs/images/1_premise.png)
+
+![The experiment in four steps: the agent answers questions by searching, its attempts are frozen, one of four losses trains on the 672 questions with both right and wrong attempts, and the best checkpoint is tested on two datasets.](docs/images/2_experiment_loop.png)
+
+![Exact match on both test sets. HotpotQA: untrained 33.6, TIS-GRPO 39.0, GGPO 44.6, OAPL 46.4, imitation 43.9, imitation then OAPL 47.0. 2WikiMultiHopQA: untrained 19.2, TIS-GRPO 25.4, GGPO 32.9, OAPL 37.4, imitation 39.1.](docs/images/3_results.png)
+
+The images are drawn by `scripts/make_readme_images.py`.
+
 ## Results
 
 The experiment ran twice. In **v1**, OAPL and GGPO tied imitation, and 2 of 3 seeds of each fell below the
