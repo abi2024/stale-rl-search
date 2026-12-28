@@ -169,12 +169,11 @@ pod they run on when finished**):
     bash scripts/pod/v2_ext_chain.sh E1    # 2Wiki evaluations + one all-positive imitation seed
     bash scripts/pod/v2_ext_chain.sh E23   # two GPUs: imitation then OAPL, and the other two seeds
 
-Tables, figures and report, on CPU from the files in `results/`:
+Tables and figures, on CPU from the files in `results/`:
 
     python scripts/summarize_v2.py
     python scripts/summarize_ext.py B C    # A also needs data/test.jsonl
     python scripts/make_v2_figures.py
-    bash scripts/build_report.sh           # needs LaTeX; edit report/report.tex.in, not report.tex
 
 **To rerun v1, check out commit `d7555b7`.** Several defaults changed in v2, so the v1 scripts on this branch
 (`run_stage.sh`, `run_chain.sh`) would not reproduce v1. `scripts/pod/README.md` records what ran in v1.
