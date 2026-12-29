@@ -1,7 +1,7 @@
 # Pre-registration: what fresh rollouts cost to serve
 
 Status: DRAFT written Dec 28, 2026, on a branch. It takes force when it is merged into `main` with no OPEN
-line left, before the first paid GPU hour. After the first run, nothing above the "Deviations" heading is
+line left, before the first refresh-arm training run. After that run starts, nothing above the "Deviations" heading is
 edited; changes are listed there with a date and a reason.
 
 ## The one claim
