@@ -1,7 +1,53 @@
-# Stale-data RL losses on a small search agent
+# Offline RL losses for a 4B search agent (one frozen batch of its own rollouts)
 
-**Question.** When a search agent can only learn from a *frozen* set of its own old attempts,
-does the choice of RL loss matter, and does any RL loss beat imitating the correct attempts?
+**Question.** If a multi-turn search agent can train only on attempts it wrote before training, does the
+RL loss matter, and does any RL loss beat imitating the correct attempts?
+
+**Answer.** The loss matters among RL losses. Against imitation the gain is small in-domain and absent out-of-domain.
+
+| Method | HotpotQA test EM (n=1,000) | Gap to imitation, 95% CI | 2Wiki zero-shot EM (n=1,000) |
+|---|---|---|---|
+| Untrained Qwen3-4B-Instruct (one greedy run) | 33.6 | -10.27 [-12.60, -7.87] | 19.2 |
+| TIS-GRPO (truncated importance weights + KL penalty) | 38.97 ± 0.72 | -4.90 [-7.00, -2.63] | 25.40 ± 0.95 |
+| Imitation of correct rollouts, 480 updates | 43.87 ± 0.81 | n/a | 39.07 ± 0.55 |
+| GGPO, length-normalised | 44.57 ± 2.76 | +0.70 [-2.77, +3.93] | 32.87 ± 9.02 |
+| OAPL, length-normalised | 46.37 ± 1.07 | +2.50 [+0.43, +4.63] | 37.40 ± 1.37 |
+| Imitation, then 120 OAPL updates | 47.00 ± 1.31 | +3.13 [+1.03, +5.37] | not run |
+
+Mean ± sample SD over 3 seeds. Intervals are paired bootstrap over seeds and questions (4,000 resamples).
+Decision rule from the first commit (`5e60f1c`), before any training run: a win needs at least 3 EM and an
+interval excluding zero. Only the last row passes, with 600 total updates against imitation's 480.
+The write-up is [`report/report.pdf`](report/report.pdf).
+
+## Setup
+
+- **Model:** `Qwen/Qwen3-4B-Instruct-2507`, bfloat16, LoRA r=16 / alpha=32 on the q, k, v, o projections, thinking off.
+- **Environment:** multi-turn, up to 4 searches then an answer, 64 new tokens per turn. Plain-text tool calls
+  (`<search>…</search>`, `<answer>…</answer>`). BM25 (`bm25s` defaults) top 3 over 40,257 HotpotQA distractor
+  paragraphs, 80 words each. Reward is normalised exact match.
+- **Data:** HotpotQA without yes/no questions: 3,000 train and 300 tuning (train split, hard), 1,000 test (validation split).
+- **Frozen batch:** the untrained model wrote 16 rollouts per training question at temperature 1 (48,000; 32.7% correct).
+  672 questions have both right and wrong rollouts. Each run trains on the 527-545 of them whose sampled group of 8
+  has both outcomes (4,216-4,360 rollouts, about 9% of the batch).
+- **Training:** 240 updates × 8 groups (480 for imitation), AdamW, cosine schedule (1e-4 RL, 5e-4 imitation).
+  Checkpoint chosen on the tuning set every 60 updates; test scored once, greedy.
+
+## Limitations / what failed
+
+- **Offline, not online.** Every rollout comes from the untrained policy. None is regenerated and the reference is
+  never refreshed. This is single-batch offline RL. It says nothing about asynchronous or replay-buffer RL with lagged data.
+- **v1 failed.** With summed log-ratios and the original constants (beta2=1e-3, beta=0.01), 2 of 3 OAPL seeds and
+  2 of 3 GGPO seeds fell below the untrained tuning score mid-run (lowest 6.3 and 0.3 EM). v1 numbers are superseded.
+  OAPL and GGPO here are length-normalised variants with beta2=0.5 and beta=0.4, not the published losses.
+  Several things changed at once between v1 and v2, so the effect of each one is unknown.
+- **The HotpotQA test set is not clean.** v2 was designed after reading v1 test outputs and is scored on the same
+  questions. 2Wiki is the only untouched test, and there OAPL trails imitation (-1.67 [-4.13, +0.77]).
+- **Much of the gain is answer format.** Answers containing the gold string rise 47.9% → 53.0% for OAPL while EM
+  rises 33.6 → 46.4, and mean answer length falls from 5.0 to 2.4 words.
+- **Baselines are lightly tuned.** TIS-GRPO's setting is the better of 2 pilot runs. Imitation got twice the updates.
+- **Easy retrieval, narrow scope.** The index contains every test question's gold paragraphs, and the 2Wiki corpus is
+  about a seventh the size of the HotpotQA one. One 4B model, attention-only LoRA, 3 seeds sharing one batch.
+  GGPO seeds score 35.6 / 22.8 / 40.2 on 2Wiki.
 
 ## Why it matters
 
@@ -12,12 +58,6 @@ does the choice of RL loss matter, and does any RL loss beat imitating the corre
 - **The gap:** new RL losses are built for this, but were tested mostly on math, not search.
 - **The bar:** copying the tries that were right is simple. If RL can't beat that, why use it?
 
-## Short answer
-
-Yes, the loss matters a lot. The best RL loss (OAPL) beats imitation by a little on the
-dataset it was trained on, and shows no advantage on a new one. Imitation followed by a short OAPL phase
-gives the best in-domain score. The write-up is [`report/report.pdf`](report/report.pdf).
-
 ![Usual RL writes new attempts for every update and discards them. This project writes 48,000 attempts once, freezes them, and trains only on those.](docs/images/1_premise.png)
 
 ![The experiment in four steps: the agent answers questions by searching, its attempts are frozen, one of four losses trains on the 672 questions with both right and wrong attempts, and the best checkpoint is tested on two datasets.](docs/images/2_experiment_loop.png)
@@ -26,7 +66,7 @@ gives the best in-domain score. The write-up is [`report/report.pdf`](report/rep
 
 The images are drawn by `scripts/make_readme_images.py`.
 
-## Results
+## Detailed results
 
 The experiment ran twice. In **v1**, OAPL and GGPO tied imitation, and 2 of 3 seeds of each fell below the
 untrained score during training. An audit found that their published constants did not suit episodes of about
@@ -77,21 +117,7 @@ before v1. Only imitation followed by OAPL passes it against imitation.
 All tables: [`results/V2_RESULTS_DOSSIER.md`](results/V2_RESULTS_DOSSIER.md). v1 numbers:
 [`results/main_runs.json`](results/main_runs.json). Audit: [`results/v1_audit_diagnostics.txt`](results/v1_audit_diagnostics.txt).
 
-## Known weaknesses
-
-- v2 was designed after looking at v1's test outputs and is scored on the same HotpotQA questions.
-- Several things changed at once between v1 and v2, so the effect of each one is unknown.
-- One 4B model, attention-only LoRA, and three seeds that share one frozen set of attempts.
-- Attempts are never regenerated and the reference model is never refreshed.
-- The 2Wiki corpus is about a seventh the size of the HotpotQA one, so retrieval is easier there.
-- The imitation-then-OAPL models were not tested on 2Wiki.
-
-## Setup
-
-`Qwen/Qwen3-4B-Instruct-2507` in bfloat16 with rank-16 LoRA (alpha 32) on the attention projections. HotpotQA
-without yes/no questions: 3,000 training, 300 tuning and 1,000 test questions. BM25 top 3 over 40,257
-paragraphs, 80 words each, up to 4 searches. The reward is exact match. The untrained model wrote 16
-attempts per training question once (48,000 in total). 672 questions had both right and wrong attempts.
+## Losses and what changed in v2
 
 | `--arm` | Loss | Source |
 |---|---|---|
@@ -143,12 +169,11 @@ pod they run on when finished**):
     bash scripts/pod/v2_ext_chain.sh E1    # 2Wiki evaluations + one all-positive imitation seed
     bash scripts/pod/v2_ext_chain.sh E23   # two GPUs: imitation then OAPL, and the other two seeds
 
-Tables, figures and report, on CPU from the files in `results/`:
+Tables and figures, on CPU from the files in `results/`:
 
     python scripts/summarize_v2.py
     python scripts/summarize_ext.py B C    # A also needs data/test.jsonl
     python scripts/make_v2_figures.py
-    bash scripts/build_report.sh           # needs LaTeX; edit report/report.tex.in, not report.tex
 
 **To rerun v1, check out commit `d7555b7`.** Several defaults changed in v2, so the v1 scripts on this branch
 (`run_stage.sh`, `run_chain.sh`) would not reproduce v1. `scripts/pod/README.md` records what ran in v1.
