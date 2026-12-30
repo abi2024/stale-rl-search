@@ -134,7 +134,7 @@ The plan does not pin these. The middle column is a proposal, not a decision.
 
 | # | Parameter | Proposed | Decided |
 |---|---|---|---|
-| 1 | What a refresh regenerates | 16 attempts for each of the 3,000 training questions, written by the current adapter | |
+| 1 | What a refresh regenerates | 16 attempts for each of the 3,000 training questions, written by the current adapter | As proposed: the full 48,000 (Dec 30) |
 | 2 | What happens to the old attempts | replaced: after a refresh, training groups are built only from the new attempts | |
 | 3 | Reference logprobs after a refresh | recomputed by the trainer under a saved copy of the adapter that wrote the attempts | |
 | 4 | What counts as an arm's GPU-hours | A100 wall-clock from the first update to the last checkpoint score, plus generating its rollouts; the frozen batch is costed at the measured vLLM rate | |
