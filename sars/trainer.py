@@ -175,7 +175,7 @@ class Trainer:
         params = [p for p in model.parameters() if p.requires_grad]
         self.opt = torch.optim.AdamW(params, lr=lr, weight_decay=0.0)
         self.params = params
-        self.ref_cache = {}
+        self.ref_cache, self.ref_state = {}, None
         self.pad_id = tok.pad_token_id if tok.pad_token_id is not None else tok.eos_token_id
         self.base_lr, self.lr_schedule, self.warmup_frac = lr, lr_schedule, warmup_frac
         self.total_updates, self.step = total_updates, 0
@@ -193,13 +193,31 @@ class Trainer:
                     out += [x.detach() for x in _token_logps(self.model, chunk, self.pad_id, self.max_len)]
         return out
 
+    def set_rollout_policy(self, adapter_state):
+        """Call at every refresh. `adapter_state` is the adapter that wrote the new attempts (None = the
+        untrained model). The cache is emptied because new attempts reuse the old list positions."""
+        self.ref_state = adapter_state
+        self.ref_cache = {}
+
     def _ref(self, group):
-        """Log-probabilities under the untrained weights (adapter switched off). Cached."""
+        """Log-probabilities under the policy that wrote the attempts. Cached.
+
+        That policy is the untrained model (adapter switched off) until `set_rollout_policy` names an adapter.
+        """
         need = [r for r in group if r["_idx"] not in self.ref_cache]
-        if need:
+        if need and self.ref_state is None:
             with self.model.disable_adapter():
-                for r, lp in zip(need, self._logps(need, grad=False)):
-                    self.ref_cache[r["_idx"]] = lp.float().cpu()
+                lps = self._logps(need, grad=False)
+        elif need:
+            from peft import get_peft_model_state_dict, set_peft_model_state_dict
+            current = {k: v.detach().clone() for k, v in get_peft_model_state_dict(self.model).items()}
+            set_peft_model_state_dict(self.model, self.ref_state)
+            try:
+                lps = self._logps(need, grad=False)
+            finally:
+                set_peft_model_state_dict(self.model, current)
+        for r, lp in zip(need, lps if need else []):
+            self.ref_cache[r["_idx"]] = lp.float().cpu()
         return [self.ref_cache[r["_idx"]].to(self.model.device) for r in group]
 
     def group_step(self, group, scale):
