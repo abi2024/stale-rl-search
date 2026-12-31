@@ -93,6 +93,41 @@ def test_sweep_with_two_workers_reports_cpu_for_both_and_fails_on_errors(tmp_pat
     assert len(json.load(open(out / "runs" / "c4" / "manifest.json"))["client"]["cpu_s"]) == 2
 
 
+def test_a_sweep_stopped_early_keeps_the_levels_it_finished(tmp_path, monkeypatch):
+    out = tmp_path / "sweep"
+    real, calls = bench._one_pass, []
+
+    def flaky(*args, **kw):
+        calls.append(kw["concurrency"])
+        if len(calls) == 3:
+            raise KeyboardInterrupt("stopped by the deadline")
+        return real(*args, **kw)
+
+    monkeypatch.setattr(bench, "_one_pass", flaky)
+    with _stub(tiny_tokenizer()) as stub:
+        with pytest.raises(KeyboardInterrupt):
+            bench.main(["sweep", *_common(tmp_path, stub.url), "--concurrencies", "4,2,3", "--out_dir", str(out)])
+    assert [r["concurrency"] for r in _rows(out / "sweep.jsonl")] == [4, 2]
+    summary = json.load(open(out / "sweep_summary.json"))
+    assert summary["levels"] == [4, 2, 3] and summary["levels_done"] == [4, 2] and summary["complete"] is False
+    assert summary["peak_concurrency"] in (4, 2)
+    manifest = _manifest_matches(out, ["sweep.jsonl", "sweep_summary.json"])
+    assert sorted(manifest["runs"]) == [os.path.join("runs", "c2"), os.path.join("runs", "c4")]
+
+
+def test_a_finished_sweep_says_it_is_complete(tmp_path):
+    out = tmp_path / "sweep"
+    with _stub(tiny_tokenizer()) as stub:
+        bench.main(["sweep", *_common(tmp_path, stub.url), "--concurrencies", "2", "--out_dir", str(out)])
+    summary = json.load(open(out / "sweep_summary.json"))
+    assert summary["complete"] is True and summary["levels_done"] == [2]
+
+
+def test_training_refreshes_at_the_locked_concurrency_by_default():
+    text = open(os.path.join(ROOT, "scripts", "train.py")).read()
+    assert '"--refresh_concurrency", type=int, default=256' in text
+
+
 def _h2_pass(tmp_path, out, which, first_delay, cached, extra=()):
     with _stub(tiny_tokenizer(), first_delay=first_delay, cached=cached) as stub:
         return bench.main(["h2", *_common(tmp_path, stub.url), "--pass", which, "--concurrency", "2",
@@ -141,7 +176,10 @@ def test_open_loop_starts_every_attempt_on_schedule_and_reports_delay_and_latenc
     with _stub(tiny_tokenizer(), first_delay=0.15) as stub:               # slow server: attempts pile up
         code = bench.main(["open_loop", *_common(tmp_path, stub.url), "--peak_rate", "80", "--n_attempts", "12",
                            "--workers", "1", "--tag", "t", "--out_dir", str(out)])
-    assert code == 0
+        salts = {b.get("cache_salt") for b in stub.requests}
+    assert code == 0 and salts == {"t-r50", "t-r75", "t-r90"}            # no rate warms the cache for the next
+    for label in ("r50", "r75", "r90"):
+        assert json.load(open(out / "runs" / label / "manifest.json"))["config"]["cache_salt"] == f"t-{label}"
     rows = _rows(out / "open_loop_attempts.jsonl")
     assert len(rows) == 36 and {r["fraction"] for r in rows} == {0.5, 0.75, 0.9}
     for frac in (0.5, 0.75, 0.9):

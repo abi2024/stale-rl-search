@@ -63,7 +63,7 @@ def main():
     ap.add_argument("--init_adapter", default="", help="start from a saved LoRA adapter instead of a fresh one")
     ap.add_argument("--refresh_at", default="", help="updates after which the rollouts are regenerated, e.g. 120")
     ap.add_argument("--refresh_n_per_q", type=int, default=16)
-    ap.add_argument("--refresh_concurrency", type=int, default=128)
+    ap.add_argument("--refresh_concurrency", type=int, default=256)
     ap.add_argument("--refresh_workers", type=int, default=1,
                     help="client processes for a refresh; --refresh_concurrency is split between them")
     ap.add_argument("--refresh_temperature", type=float, default=1.0)

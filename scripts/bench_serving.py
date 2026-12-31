@@ -134,8 +134,17 @@ def cmd_sweep(a, argv):
                      "busiest_worker_core_share": m["client"]["busiest_worker_core_share"],
                      "cache_salt": f"{a.tag}-c{c}"})
         print(json.dumps(rows[-1]), flush=True)
+        _write_sweep(a, argv, levels, rows, runs)    # after every level, so a stop never loses a finished one
+    summary = _write_sweep(a, argv, levels, rows, runs)
+    print(json.dumps(summary))
+    return 3 if summary["total_errors"] else 0
+
+
+def _write_sweep(a, argv, levels, rows, runs):
     peak = max(rows, key=lambda r: r["attempts_per_s"])
-    summary = {"workers": a.workers, "levels": levels, "peak_attempts_per_s": peak["attempts_per_s"],
+    done = [r["concurrency"] for r in rows]
+    summary = {"workers": a.workers, "levels": levels, "levels_done": done, "complete": done == levels,
+               "peak_attempts_per_s": peak["attempts_per_s"],
                "peak_concurrency": peak["concurrency"], "plateau_frac": a.plateau_frac,
                "plateau_concurrencies": [r["concurrency"] for r in rows
                                          if r["attempts_per_s"] >= a.plateau_frac * peak["attempts_per_s"]],
@@ -144,8 +153,7 @@ def cmd_sweep(a, argv):
                "cpu_bound_share": a.cpu_bound_share, "total_errors": sum(r["errors"] for r in rows)}
     write_outputs(a.out_dir, "sweep", "sweep.jsonl", rows, "sweep_summary.json", summary, runs,
                   {"argv": argv, "git_commit": git_commit()})
-    print(json.dumps(summary))
-    return 3 if summary["total_errors"] else 0
+    return summary
 
 
 # ---------------------------------------------------------------- h2
