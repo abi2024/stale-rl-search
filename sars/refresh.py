@@ -89,8 +89,10 @@ class ServerProcess:
 
     def __enter__(self):
         self._log = open(self.log_path, "w")
+        env = dict(os.environ if self.env is None else self.env)
+        env.pop("PYTORCH_CUDA_ALLOC_CONF", None)   # the trainer's allocator setting is not the server's
         self.proc = subprocess.Popen(self.argv, stdout=self._log, stderr=subprocess.STDOUT, cwd=self.cwd,
-                                     env=self.env, start_new_session=True)
+                                     env=env, start_new_session=True)
         deadline = time.time() + self.start_timeout
         while not self._healthy():
             if self.proc.poll() is not None:

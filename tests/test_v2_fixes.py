@@ -273,7 +273,7 @@ def test_trainer_update_reports_metrics_and_follows_the_schedule(tmp_path):
         for _ in range(4):
             out = tr.update(groups[:2])
             assert isinstance(out, float) and out == tr.last_metrics["loss"]
-            assert set(tr.last_metrics) == METRIC_KEYS
+            assert set(tr.last_metrics) == METRIC_KEYS | {"ratio_p95", "ratio_max", "ratio_n"}
             assert all(math.isfinite(float(v)) for v in tr.last_metrics.values()), (arm, tr.last_metrics)
             seen.append(tr.last_metrics["lr"])
         assert seen[0] == 0.5e-2 and seen[1] == 1e-2 and seen[2] < seen[1] and abs(seen[3] - 1e-3) < 1e-12

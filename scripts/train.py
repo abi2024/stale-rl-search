@@ -3,6 +3,7 @@ import argparse
 import glob
 import json
 import os
+import subprocess
 import sys
 import time
 
@@ -23,6 +24,45 @@ def git_commit():
                                        stderr=subprocess.DEVNULL).decode().strip()
     except Exception:
         return os.environ.get("GIT_COMMIT", "unknown")
+
+
+def git_sha():
+    root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    try:
+        return subprocess.check_output(["git", "-C", root, "rev-parse", "HEAD"], stderr=subprocess.DEVNULL).decode().strip()
+    except Exception:
+        return os.environ.get("GIT_COMMIT", "unknown")
+
+
+def vllm_version(vllm_bin):
+    """The vLLM version installed beside `vllm_bin`, asked of that environment's own interpreter; None if absent."""
+    python = os.path.join(os.path.dirname(vllm_bin), "python")
+    if not os.path.exists(python):
+        return None
+    try:
+        out = subprocess.check_output([python, "-c", "import importlib.metadata as m; print(m.version('vllm'))"],
+                                      stderr=subprocess.DEVNULL, timeout=60).decode().strip()
+        return out or None
+    except Exception:
+        return None
+
+
+def write_resolved_config(out, args, loss_kwargs):
+    """Writes <out>/config_resolved.json before any training: every argument, the code version, the GPU and the
+    library versions, so a run that dies still says what it was."""
+    import peft
+    import transformers
+    cfg = {"written_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "argv": list(sys.argv),
+           "args": dict(args), "loss_kwargs": dict(loss_kwargs), "git_sha": git_sha(),
+           "gpu": torch.cuda.get_device_name(0) if torch.cuda.is_available() else None,
+           "env": {k: os.environ.get(k) for k in ("PYTORCH_CUDA_ALLOC_CONF", "OMP_NUM_THREADS", "HF_HOME")},
+           "versions": {"python": sys.version.split()[0], "torch": torch.__version__,
+                        "transformers": transformers.__version__, "peft": peft.__version__,
+                        "vllm": vllm_version(args.get("vllm_bin") or "")}}
+    os.makedirs(out, exist_ok=True)
+    with open(os.path.join(out, "config_resolved.json"), "w") as f:
+        json.dump(cfg, f, indent=1)
+    return cfg
 
 
 def main():
@@ -85,6 +125,7 @@ def main():
                    if getattr(a, k) is not None}
     if a.length_norm:
         loss_kwargs["length_norm"] = True
+    write_resolved_config(a.out, vars(a), loss_kwargs)
     groups = build_groups(rollouts, a.m, a.seed, mode=a.group_sampling)
     print(f"{len(rollouts)} rollouts -> {len(groups)} training groups ({a.group_sampling})", flush=True)
     env = SearchEnv(os.path.join(a.data, "corpus.jsonl"), passage_words=a.passage_words)

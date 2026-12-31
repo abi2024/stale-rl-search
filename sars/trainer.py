@@ -181,6 +181,7 @@ class Trainer:
         self.total_updates, self.step = total_updates, 0
         self.last_metrics = {}
         self._sums = None
+        self.collect_ratios, self._ratios = True, []   # diagnostics only: nothing here feeds the loss
 
     def _logps(self, rollouts, grad):
         out = []
@@ -233,6 +234,9 @@ class Trainer:
         if self._sums is not None:
             for k, v in _group_sums(leaf, ref, mask, r, group, self.max_len).items():
                 self._sums[k] += v
+            if self.collect_ratios:   # the per-token ratio current / writing policy, as _group_sums defines it
+                ratio = torch.exp((leaf.detach() - ref).clamp(min=-20.0, max=20.0))
+                self._ratios.append(ratio[mask.bool()].float().cpu())
         # Pass 2 (with gradient, in small batches): chain rule through the model.
         for b in range(0, len(group), self.micro):
             chunk = group[b: b + self.micro]
@@ -248,6 +252,7 @@ class Trainer:
             pg["lr"] = lr
         self.opt.zero_grad(set_to_none=True)
         self._sums = {k: 0.0 for k in _SUM_KEYS}
+        self._ratios = []
         losses = [self.group_step(g, 1.0 / len(groups)) for g in groups]
         grad_norm = float(torch.nn.utils.clip_grad_norm_(self.params, 1.0))
         self.opt.step()
@@ -263,6 +268,10 @@ class Trainer:
             "clip_frac_pos_hi": div(s["pos_hi"], s["tok_pos"]), "clip_frac_neg_lo": div(s["neg_lo"], s["tok_neg"]),
             "clip_frac_neg_hi": div(s["neg_hi"], s["tok_neg"]), "trunc_spans": int(s["trunc_spans"]),
         }
+        if self.collect_ratios:
+            ratios, self._ratios = (torch.cat(self._ratios) if self._ratios else torch.ones(1)), []
+            self.last_metrics.update(ratio_p95=float(torch.quantile(ratios, 0.95)), ratio_max=float(ratios.max()),
+                                     ratio_n=int(ratios.numel()))
         return mean_loss
 
 
@@ -301,6 +310,7 @@ def train_run(model, tok, env, groups, tune_qs, *, arm, lr, updates, groups_per_
     order, pos = list(range(len(groups))), 0
     rng.shuffle(order)
     curve, best = [], None
+    generation, seen_groups = 0, set()   # audit trail: which groups each update used
     t0 = time.time()
 
     def checkpoint(u):
@@ -326,8 +336,16 @@ def train_run(model, tok, env, groups, tune_qs, *, arm, lr, updates, groups_per_
             batch.append(groups[order[pos]])
             pos += 1
         loss = trainer.update(batch)
+        qids = [g[0]["qid"] for g in batch]
+        attempts = [[r.get("_idx") for r in g] for g in batch]
+        seen_groups |= {(generation, q) for q in qids}
+        if u == 1:
+            log(f"[{arm} seed={seed}] first batch: questions {qids} attempts {attempts}")
         if metrics_f:
-            metrics_f.write(json.dumps({"update": u, **trainer.last_metrics}) + "\n")
+            metrics_f.write(json.dumps({"update": u, **trainer.last_metrics, "generation": generation,
+                                        "group_qids": qids, "group_attempts": attempts,
+                                        "n_distinct_groups": len(seen_groups),
+                                        "n_groups_available": len(groups)}) + "\n")
             metrics_f.flush()
         if u % 10 == 0:
             log(f"[{arm} seed={seed}] update {u} loss {loss:.5f}")
@@ -339,6 +357,7 @@ def train_run(model, tok, env, groups, tune_qs, *, arm, lr, updates, groups_per_
             order, pos = list(range(len(groups))), 0
             rng.shuffle(order)
             trainer.set_rollout_policy(writer)
+            generation += 1
             log(f"[{arm} seed={seed}] refresh after update {u}: {len(groups)} new groups")
     if metrics_f:
         metrics_f.close()
