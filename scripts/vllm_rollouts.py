@@ -8,6 +8,7 @@ The last line printed is the summary as JSON. Exit code 3 means at least one epi
 """
 import argparse
 import asyncio
+import functools
 import json
 import os
 import subprocess
@@ -16,7 +17,7 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from sars.env import SearchEnv, load_questions
 from sars.modeling import load_tokenizer
-from sars.vllm_client import VLLMEngine, run_and_record
+from sars.vllm_client import VLLMEngine, run_and_record, tokenizer_and_index
 
 
 def git_commit():
@@ -37,8 +38,10 @@ async def run(a, argv):
     engine = VLLMEngine(a.base_url, a.served_model, cache_salt=a.cache_salt or None, top_k=a.top_k)
     config = {"argv": argv, "git_commit": git_commit(), "tokenizer": a.tokenizer, "data": a.data, "split": a.split,
               "passage_words": a.passage_words}
+    setup = functools.partial(tokenizer_and_index, a.tokenizer, os.path.join(a.data, "corpus.jsonl"), a.passage_words)
     try:
-        return await run_and_record(engine, tok, env, qs, a.out, config=config, n_per_q=a.n_per_q,
+        return await run_and_record(engine, tok, env, qs, a.out, config=config, workers=a.workers,
+                                    worker_setup=setup, n_per_q=a.n_per_q,
                                     temperature=a.temperature, greedy=a.greedy, max_searches=a.max_searches,
                                     max_new_tokens=a.max_new_tokens, concurrency=a.concurrency, seed=a.seed)
     finally:
@@ -58,6 +61,8 @@ def main(argv=None):
     ap.add_argument("--temperature", type=float, default=1.0)
     ap.add_argument("--greedy", action="store_true")
     ap.add_argument("--concurrency", type=int, default=32, help="episodes open at once")
+    ap.add_argument("--workers", type=int, default=1,
+                    help="client processes; --concurrency is the total and is split between them")
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--max_searches", type=int, default=4)
     ap.add_argument("--max_new_tokens", type=int, default=64)

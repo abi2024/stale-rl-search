@@ -117,7 +117,8 @@ def vllm_generate(questions, tok, env, *, serve_argv, base_url, config, cwd=None
                   start_timeout=900.0, **rollout_kw):
     """Returns `generate(adapter_dir, name)` for `make_refresh_fn`.
 
-    `serve_argv(adapter_dir, name)` is the command that serves that adapter under that name. The attempts and
+    `serve_argv(adapter_dir, name)` is the command that serves that adapter under that name. `workers` and
+    `worker_setup` go to `run_and_record`: several client processes sharing `concurrency`. The attempts and
     the server log are left in `adapter_dir`. A refresh in which any attempt failed is refused, because the
     trainer would otherwise learn from a different set of questions than the frozen arm did.
     """

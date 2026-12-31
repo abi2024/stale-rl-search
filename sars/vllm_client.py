@@ -90,32 +90,55 @@ async def _episode(engine, tok, fmt, env, q, sample, *, temperature, max_searche
 
 async def run_rollouts_async(engine, tok, env, questions, *, n_per_q=1, temperature=1.0, greedy=False,
                              max_searches=4, max_new_tokens=64, max_ctx=3000, concurrency=32, seed=0,
-                             on_episode=None):
+                             on_episode=None, tasks=None, arrivals=None, t0=None):
     """Runs n_per_q episodes per question with at most `concurrency` episodes open at once.
 
     Returns (rollouts, errors). Rollouts are in the order run_rollouts uses. An episode whose request
-    failed is returned in `errors` and is not scored. Times are seconds since the call started."""
-    fmt = PromptFormat(tok)
-    gate = asyncio.Semaphore(concurrency)
-    pool = ThreadPoolExecutor(max_workers=1)  # BM25 runs off the event loop, one query at a time
-    t0 = time.perf_counter()
+    failed is returned in `errors` and is not scored. Times are seconds since the call started.
 
-    async def one(q, sample):
-        t_sched = time.perf_counter() - t0
-        async with gate:
-            try:
-                r = await _episode(engine, tok, fmt, env, q, sample, temperature=0.0 if greedy else temperature,
-                                   max_searches=max_searches, max_new_tokens=max_new_tokens, max_ctx=max_ctx,
-                                   seed=seed, pool=pool, t0=t0)
-            except Exception as e:  # reported to the caller, never scored as a wrong answer
-                r = {"qid": q.qid, "sample": sample, "error": f"{type(e).__name__}: {e}"}
+    `tasks` replaces the full set with chosen (question index, sample) pairs: one worker's share.
+    `arrivals` (seconds, one per task) switches to open-loop load: each episode starts at its own time
+    however many are already open, and `concurrency` is not applied. Each episode then also carries
+    `t_arrival` and `wait_ms`, the delay between its arrival time and the moment its first request left.
+    `t0` is a `time.perf_counter()` reading to count times from, so several processes can share one clock."""
+    fmt = PromptFormat(tok)
+    if tasks is None:
+        tasks = [(i, k) for i in range(len(questions)) for k in range(n_per_q)]
+    if arrivals is not None and len(arrivals) != len(tasks):
+        raise ValueError(f"{len(arrivals)} arrival times for {len(tasks)} attempts")
+    gate = asyncio.Semaphore(concurrency) if arrivals is None else None
+    pool = ThreadPoolExecutor(max_workers=1)  # BM25 runs off the event loop, one query at a time
+    t0 = time.perf_counter() if t0 is None else t0
+
+    async def attempt(q, sample):
+        try:
+            return await _episode(engine, tok, fmt, env, q, sample, temperature=0.0 if greedy else temperature,
+                                  max_searches=max_searches, max_new_tokens=max_new_tokens, max_ctx=max_ctx,
+                                  seed=seed, pool=pool, t0=t0)
+        except Exception as e:  # reported to the caller, never scored as a wrong answer
+            return {"qid": q.qid, "sample": sample, "error": f"{type(e).__name__}: {e}"}
+
+    async def one(qi, sample, arrival):
+        q = questions[qi]
+        if arrival is None:
+            t_sched = time.perf_counter() - t0
+            async with gate:
+                r = await attempt(q, sample)
+        else:
+            t_sched = arrival
+            await asyncio.sleep(max(0.0, arrival - (time.perf_counter() - t0)))
+            t_go = time.perf_counter() - t0
+            r = await attempt(q, sample)
+            sent = r["turns"][0]["t_send"] if r.get("turns") else t_go   # when the first request really left
+            r["t_arrival"], r["wait_ms"] = arrival, (sent - arrival) * 1000
         r["t_sched"] = t_sched
         if on_episode:
             on_episode(r)
         return r
 
     try:
-        results = await asyncio.gather(*(one(q, k) for q in questions for k in range(n_per_q)))
+        results = await asyncio.gather(*(one(qi, k, None if arrivals is None else arrivals[j])
+                                         for j, (qi, k) in enumerate(tasks)))
     finally:
         pool.shutdown(wait=False)
     return [r for r in results if "error" not in r], [r for r in results if "error" in r]
@@ -166,6 +189,9 @@ class VLLMEngine:
         self.root = root[: -len("/v1")] if root.endswith("/v1") else root
         self.model, self.cache_salt, self.top_k = model, cache_salt, top_k
         self.retries, self.retry_wait = retries, retry_wait
+        self.settings = {"base_url": base_url, "model": model, "cache_salt": cache_salt, "top_k": top_k,
+                         "timeout": timeout, "retries": retries, "retry_wait": retry_wait,
+                         "max_connections": max_connections, "api_key": api_key}   # enough to build a twin
         self._transport_errors = (httpx.TransportError,)
         self.http = httpx.AsyncClient(
             base_url=self.root, timeout=httpx.Timeout(timeout, connect=10.0),
@@ -260,32 +286,213 @@ def _utc_now():
     return datetime.now(timezone.utc).isoformat(timespec="milliseconds")
 
 
-async def run_and_record(engine, tok, env, questions, out_dir, *, config, **rollout_kw):
+def split_concurrency(concurrency, workers):
+    """Open-episode limits per worker that add up to `concurrency`: 256 over 8 is 32 each, 10 over 4 is 3, 3, 2, 2."""
+    if workers < 1 or concurrency < workers:
+        raise ValueError(f"concurrency {concurrency} cannot be split over {workers} workers")
+    base, extra = divmod(concurrency, workers)
+    return [base + (1 if i < extra else 0) for i in range(workers)]
+
+
+def split_tasks(tasks, workers):
+    """Deals the attempts round-robin, so every worker gets the same mix of early and late questions."""
+    return [tasks[i::workers] for i in range(workers)]
+
+
+def tokenizer_and_index(tokenizer, corpus, passage_words=80):
+    """A worker's own tokenizer and BM25 index. Pass it to `run_and_record` with `functools.partial`."""
+    from .env import SearchEnv
+    from .modeling import load_tokenizer
+    return load_tokenizer(tokenizer), SearchEnv(corpus, passage_words=passage_words)
+
+
+def _worker_main(index, spec, ready, go, t0_shared):
+    """One client process: builds its tokenizer, index and HTTP client, waits for the start signal, runs its
+    share of the attempts and leaves them in its own files for the parent to merge."""
+    status_path = os.path.join(spec["dir"], f"w{index}.status.json")
+    status = {"worker": index, "ok": False}
+    try:
+        tok, env = spec["setup"]()
+        ready.set()
+        if not go.wait(spec["start_timeout"]):
+            raise RuntimeError("no start signal")
+        t0 = t0_shared.value
+
+        async def run():
+            engine = VLLMEngine(**spec["engine"])
+            try:
+                with open(os.path.join(spec["dir"], f"w{index}.episodes.jsonl"), "w") as ep, \
+                        open(os.path.join(spec["dir"], f"w{index}.errors.jsonl"), "w") as er:
+                    def on_episode(r):
+                        f = er if "error" in r else ep
+                        f.write(json.dumps(r) + "\n")
+                        f.flush()
+                    await run_rollouts_async(engine, tok, env, spec["questions"], tasks=spec["tasks"],
+                                             arrivals=spec["arrivals"], concurrency=spec["concurrency"], t0=t0,
+                                             on_episode=on_episode, **spec["rollout_kw"])
+            finally:
+                await engine.aclose()
+
+        cpu0 = time.process_time()
+        asyncio.run(run())
+        status.update(ok=True, cpu_s=time.process_time() - cpu0, t_end=time.perf_counter() - t0)
+    except BaseException as e:
+        status["error"] = f"{type(e).__name__}: {e}"
+        ready.set()
+    finally:
+        with open(status_path, "w") as f:
+            json.dump(status, f)
+
+
+def _run_workers(engine, questions, tasks, arrivals, work_dir, *, workers, worker_setup, concurrency, rollout_kw,
+                 start_timeout=900.0):
+    """Starts the worker processes and returns (wait_ready, start, finish) for the caller to sequence around
+    its own snapshots. `finish()` returns (rollouts, errors, wall_s, cpu_s per worker), merged in task order."""
+    import multiprocessing
+    ctx = multiprocessing.get_context("spawn")   # a fresh interpreter each: no forked threads, no copied model
+    os.makedirs(work_dir, exist_ok=True)
+    go, t0_shared = ctx.Event(), ctx.Value("d", 0.0)
+    limits = split_concurrency(concurrency, workers)
+    shares = split_tasks(list(range(len(tasks))), workers)
+    procs = []
+    for i in range(workers):
+        spec = {"dir": work_dir, "setup": worker_setup, "engine": engine.settings, "questions": questions,
+                "tasks": [tasks[j] for j in shares[i]],
+                "arrivals": None if arrivals is None else [arrivals[j] for j in shares[i]],
+                "concurrency": limits[i], "rollout_kw": rollout_kw, "start_timeout": start_timeout}
+        ready = ctx.Event()
+        p = ctx.Process(target=_worker_main, args=(i, spec, ready, go, t0_shared), daemon=True)
+        p.start()
+        procs.append((p, ready))
+
+    def status(i):
+        path = os.path.join(work_dir, f"w{i}.status.json")
+        if not os.path.exists(path):
+            return None
+        with open(path) as f:
+            return json.load(f)
+
+    def stop_all():
+        for p, _ in procs:
+            if p.is_alive():
+                p.terminate()
+        for p, _ in procs:
+            p.join(10)
+
+    def check(i, p):
+        st = status(i)
+        if st and not st["ok"]:
+            stop_all()
+            raise RuntimeError(f"rollout worker {i} failed: {st.get('error')}")
+        if st is None and not p.is_alive():
+            stop_all()
+            raise RuntimeError(f"rollout worker {i} exited with code {p.exitcode} before finishing")
+
+    def wait_ready():
+        deadline = time.time() + start_timeout
+        for i, (p, ready) in enumerate(procs):
+            while not ready.wait(0.05):
+                check(i, p)
+                if time.time() > deadline:
+                    stop_all()
+                    raise RuntimeError(f"rollout worker {i} was not ready within {start_timeout:.0f} s")
+            check(i, p)
+
+    def start():
+        t0_shared.value = time.perf_counter()   # one monotonic clock for every process on this machine
+        go.set()
+        return t0_shared.value
+
+    def finish():
+        for i, (p, _) in enumerate(procs):
+            while p.is_alive():
+                p.join(0.05)
+            check(i, p)
+        done = [status(i) for i in range(workers)]
+        rows = {}
+        for i in range(workers):
+            for kind in ("episodes", "errors"):
+                with open(os.path.join(work_dir, f"w{i}.{kind}.jsonl")) as f:
+                    for line in f:
+                        r = json.loads(line)
+                        rows[(r["qid"], r["sample"])] = r
+        order = [(questions[qi].qid, k) for qi, k in tasks]
+        if set(order) != set(rows) or len(order) != len(rows):
+            raise RuntimeError(f"workers returned {len(rows)} attempts for {len(order)} asked")
+        merged = [rows[key] for key in order]
+        return ([r for r in merged if "error" not in r], [r for r in merged if "error" in r],
+                max(st["t_end"] for st in done), [st["cpu_s"] for st in done])
+
+    return wait_ready, start, finish, limits
+
+
+async def run_and_record(engine, tok, env, questions, out_dir, *, config, workers=1, worker_setup=None,
+                         tasks=None, arrivals=None, **rollout_kw):
     """Runs rollouts and leaves the raw record of the run in `out_dir`. Returns (rollouts, errors, manifest).
 
-    episodes.jsonl       one finished rollout per line, in the order they finished; trainable as is
+    episodes.jsonl       one finished rollout per line; trainable as is
     errors.jsonl         one line per episode whose request failed
     metrics_before.prom  the server's /metrics text before the first request
     metrics_after.prom   the same after the last one
     manifest.json        settings, server version, counts, summary and a sha256 of each file above
+
+    With `workers` above 1 the attempts are dealt to that many client processes, each with its own tokenizer,
+    BM25 index and HTTP client from `worker_setup()` (a picklable function returning `(tokenizer, env)`), and
+    `concurrency` is split between them. Seeds depend only on (seed, question, attempt, turn), so the split
+    does not change what is asked. With one worker episodes.jsonl is in the order episodes finished; with
+    several it is in question, attempt order. `arrivals` gives open-loop start times, one per attempt.
 
     A directory that already holds a run is refused, so a recorded run is never overwritten."""
     out_dir = os.fspath(out_dir)
     path = lambda name: os.path.join(out_dir, name)
     if os.path.exists(path("episodes.jsonl")) or os.path.exists(path("manifest.json")):
         raise FileExistsError(f"{out_dir} already holds a recorded run")
+    if workers > 1 and worker_setup is None:
+        raise ValueError("more than one worker needs worker_setup, so each can build its own tokenizer and index")
+    n_per_q = rollout_kw.get("n_per_q", 1)
+    all_tasks = tasks if tasks is not None else [(i, k) for i in range(len(questions)) for k in range(n_per_q)]
+    concurrency = rollout_kw.get("concurrency", 32)
     os.makedirs(out_dir, exist_ok=True)
     server = await engine.server_info()
-    with open(path("metrics_before.prom"), "w") as f:
-        f.write(await engine.metrics_text())
-    started, t0 = _utc_now(), time.perf_counter()
-    with open(path("episodes.jsonl"), "w") as ep, open(path("errors.jsonl"), "w") as er:
-        def on_episode(r):
-            f = er if "error" in r else ep
-            f.write(json.dumps(r) + "\n")
-            f.flush()
-        rollouts, errors = await run_rollouts_async(engine, tok, env, questions, on_episode=on_episode, **rollout_kw)
-    wall, ended = time.perf_counter() - t0, _utc_now()
+    if workers == 1:
+        with open(path("metrics_before.prom"), "w") as f:
+            f.write(await engine.metrics_text())
+        started, t0, cpu0 = _utc_now(), time.perf_counter(), time.process_time()
+        with open(path("episodes.jsonl"), "w") as ep, open(path("errors.jsonl"), "w") as er:
+            def on_episode(r):
+                f = er if "error" in r else ep
+                f.write(json.dumps(r) + "\n")
+                f.flush()
+            rollouts, errors = await run_rollouts_async(engine, tok, env, questions, on_episode=on_episode,
+                                                        tasks=tasks, arrivals=arrivals, **rollout_kw)
+        wall, ended, cpu = time.perf_counter() - t0, _utc_now(), [time.process_time() - cpu0]
+        limits = [concurrency]
+    else:
+        import shutil
+        work_dir = path(".workers")
+        kw = {k: v for k, v in rollout_kw.items() if k != "concurrency"}
+        wait_ready, start, finish, limits = _run_workers(
+            engine, list(questions), all_tasks, arrivals, work_dir, workers=workers, worker_setup=worker_setup,
+            concurrency=concurrency, rollout_kw=kw)
+        try:
+            await asyncio.to_thread(wait_ready)
+            with open(path("metrics_before.prom"), "w") as f:
+                f.write(await engine.metrics_text())
+            started = _utc_now()
+            start()
+            rollouts, errors, wall, cpu = await asyncio.to_thread(finish)
+        except BaseException:
+            shutil.rmtree(work_dir, ignore_errors=True)
+            for name in ("metrics_before.prom",):
+                if os.path.exists(path(name)):
+                    os.remove(path(name))
+            raise
+        ended = _utc_now()
+        for name, rows in (("episodes.jsonl", rollouts), ("errors.jsonl", errors)):
+            with open(path(name), "w") as f:
+                for r in rows:
+                    f.write(json.dumps(r) + "\n")
+        shutil.rmtree(work_dir)
     with open(path("metrics_after.prom"), "w") as f:
         f.write(await engine.metrics_text())
     turns = [t for r in rollouts for t in r["turns"]]
@@ -293,9 +500,13 @@ async def run_and_record(engine, tok, env, questions, out_dir, *, config, **roll
     completion = sum(t["completion_tokens"] or 0 for t in turns)
     manifest = {
         "schema": 1, "started_utc": started, "ended_utc": ended, "wall_s": wall,
-        "config": {**config, **rollout_kw, "server_root": engine.root, "served_model": engine.model,
+        "config": {**config, **rollout_kw, "workers": workers, "open_loop": arrivals is not None,
+                   "n_attempts": len(all_tasks), "server_root": engine.root, "served_model": engine.model,
                    "cache_salt": engine.cache_salt, "top_k": engine.top_k, "n_questions": len(questions)},
         "server": server,
+        "client": {"workers": workers, "concurrency_per_worker": limits, "cpu_s": cpu,
+                   "cpu_cores_used": sum(cpu) / wall if wall > 0 else None,
+                   "busiest_worker_core_share": max(cpu) / wall if wall > 0 else None},
         "counts": {"episodes": len(rollouts), "errors": len(errors), "model_turns": len(turns),
                    "prompt_tokens": sum(t["prompt_tokens"] or 0 for t in turns),
                    "cached_tokens": None if any(c is None for c in cached) else sum(cached),

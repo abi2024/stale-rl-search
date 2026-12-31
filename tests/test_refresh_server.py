@@ -12,6 +12,7 @@ from sars.env import SearchEnv, load_questions
 from sars.refresh import vllm_generate
 from sars.trainer import build_groups
 from tests.tiny import tiny_data, tiny_tokenizer
+from tests.worker_setup import tiny_setup
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -60,6 +61,24 @@ def test_generator_serves_the_named_adapter_records_the_attempts_and_stops_the_s
     assert sum(1 for _ in open(adapter_dir / "rollouts" / "episodes.jsonl")) == 8
     assert "stub: serving" in (adapter_dir / "server.log").read_text()
     assert not _up(url)                                                # the server is gone, so the card is free
+
+
+def test_generator_with_two_workers_returns_the_same_attempts_and_refuses_failures(tmp_path):
+    import functools
+    setup = functools.partial(tiny_setup, str(tmp_path))
+    gen, url, _ = _generator(tmp_path, workers=2, worker_setup=setup)
+    one, _, _ = _generator(tmp_path)
+    a, b = tmp_path / "run" / "two", tmp_path / "run" / "one"
+    a.mkdir(parents=True), b.mkdir(parents=True)
+    key = lambda rs: [(r["qid"], r["sample"], r["ids"], [t["request_seed"] for t in r["turns"]]) for r in rs]
+    assert key(gen(a, "two", update=3)) == key(one(b, "one", update=3))
+    assert json.load(open(a / "rollouts" / "manifest.json"))["client"]["workers"] == 2
+    bad, _, _ = _generator(tmp_path, "--fail_on", "Question: Which river is in the capital of Italy?", workers=2, worker_setup=setup)
+    c = tmp_path / "run" / "bad"
+    c.mkdir(parents=True)
+    with pytest.raises(RuntimeError, match="2 of 8 attempts failed"):
+        bad(c, "bad")
+    assert not _up(url)
 
 
 def test_generator_reports_why_the_server_never_came_up(tmp_path):

@@ -64,6 +64,8 @@ def main():
     ap.add_argument("--refresh_at", default="", help="updates after which the rollouts are regenerated, e.g. 120")
     ap.add_argument("--refresh_n_per_q", type=int, default=16)
     ap.add_argument("--refresh_concurrency", type=int, default=128)
+    ap.add_argument("--refresh_workers", type=int, default=1,
+                    help="client processes for a refresh; --refresh_concurrency is split between them")
     ap.add_argument("--refresh_temperature", type=float, default=1.0)
     ap.add_argument("--refresh_n", type=int, default=0, help="first n training questions; 0 = all")
     ap.add_argument("--vllm_bin", default="/root/vllm-env/bin/vllm")
@@ -96,7 +98,9 @@ def main():
         model = add_lora(load_base(a.model), a.lora_r, a.lora_targets.split(","))
     refresh_at, refresh_fn = tuple(int(x) for x in a.refresh_at.split(",") if x), None
     if refresh_at:
+        import functools
         from sars.refresh import make_refresh_fn, vllm_generate, vllm_serve_argv
+        from sars.vllm_client import tokenizer_and_index
         train_qs = load_questions(os.path.join(a.data, "train.jsonl"))
         generate = vllm_generate(
             train_qs[: a.refresh_n] if a.refresh_n else train_qs, tok, env,
@@ -104,7 +108,9 @@ def main():
                                        max_model_len=a.vllm_max_len, lora_rank=a.lora_r),
             base_url=f"http://127.0.0.1:{a.vllm_port}", config={"git_commit": git_commit(), "arm_seed": a.seed},
             n_per_q=a.refresh_n_per_q, temperature=a.refresh_temperature, concurrency=a.refresh_concurrency,
-            seed=a.seed, max_new_tokens=a.max_new_tokens)
+            seed=a.seed, max_new_tokens=a.max_new_tokens, workers=a.refresh_workers,
+            worker_setup=functools.partial(tokenizer_and_index, a.model, os.path.join(a.data, "corpus.jsonl"),
+                                           a.passage_words))
         refresh_fn = make_refresh_fn(os.path.join(a.out, "refreshes"), generate, m=a.m, seed=a.seed,
                                      mode=a.group_sampling)
     t0 = time.time()
