@@ -175,7 +175,7 @@ class Trainer:
         params = [p for p in model.parameters() if p.requires_grad]
         self.opt = torch.optim.AdamW(params, lr=lr, weight_decay=0.0)
         self.params = params
-        self.ref_cache = {}
+        self.ref_cache, self.ref_state = {}, None
         self.pad_id = tok.pad_token_id if tok.pad_token_id is not None else tok.eos_token_id
         self.base_lr, self.lr_schedule, self.warmup_frac = lr, lr_schedule, warmup_frac
         self.total_updates, self.step = total_updates, 0
@@ -193,13 +193,31 @@ class Trainer:
                     out += [x.detach() for x in _token_logps(self.model, chunk, self.pad_id, self.max_len)]
         return out
 
+    def set_rollout_policy(self, adapter_state):
+        """Call at every refresh. `adapter_state` is the adapter that wrote the new attempts (None = the
+        untrained model). The cache is emptied because new attempts reuse the old list positions."""
+        self.ref_state = adapter_state
+        self.ref_cache = {}
+
     def _ref(self, group):
-        """Log-probabilities under the untrained weights (adapter switched off). Cached."""
+        """Log-probabilities under the policy that wrote the attempts. Cached.
+
+        That policy is the untrained model (adapter switched off) until `set_rollout_policy` names an adapter.
+        """
         need = [r for r in group if r["_idx"] not in self.ref_cache]
-        if need:
+        if need and self.ref_state is None:
             with self.model.disable_adapter():
-                for r, lp in zip(need, self._logps(need, grad=False)):
-                    self.ref_cache[r["_idx"]] = lp.float().cpu()
+                lps = self._logps(need, grad=False)
+        elif need:
+            from peft import get_peft_model_state_dict, set_peft_model_state_dict
+            current = {k: v.detach().clone() for k, v in get_peft_model_state_dict(self.model).items()}
+            set_peft_model_state_dict(self.model, self.ref_state)
+            try:
+                lps = self._logps(need, grad=False)
+            finally:
+                set_peft_model_state_dict(self.model, current)
+        for r, lp in zip(need, lps if need else []):
+            self.ref_cache[r["_idx"]] = lp.float().cpu()
         return [self.ref_cache[r["_idx"]].to(self.model.device) for r in group]
 
     def group_step(self, group, scale):
@@ -271,7 +289,9 @@ def evaluate(model, tok, env, questions, *, batch_size=32, max_searches=4, searc
 def train_run(model, tok, env, groups, tune_qs, *, arm, lr, updates, groups_per_update, ckpt_every,
               seed, max_len=2048, micro=2, eval_batch=32, max_searches=4, loss_kwargs=None, log=print,
               lr_schedule="constant", warmup_frac=0.0, metrics_path=None, max_new_tokens=64,
-              strict_limit=True):
+              strict_limit=True, refresh_at=(), refresh_fn=None):
+    """`refresh_at` lists updates after which `refresh_fn(update, model)` returns new groups written by the
+    current adapter. They replace the old groups, and that adapter becomes the reference for them."""
     from peft import get_peft_model_state_dict, set_peft_model_state_dict
 
     trainer = Trainer(model, tok, arm, lr, max_len=max_len, micro=micro, loss_kwargs=loss_kwargs,
@@ -313,6 +333,13 @@ def train_run(model, tok, env, groups, tune_qs, *, arm, lr, updates, groups_per_
             log(f"[{arm} seed={seed}] update {u} loss {loss:.5f}")
         if u % ckpt_every == 0 or u == updates:
             checkpoint(u)
+        if u in refresh_at and u < updates:
+            writer = {k: v.detach().cpu().clone() for k, v in get_peft_model_state_dict(model).items()}
+            groups = refresh_fn(u, model)
+            order, pos = list(range(len(groups))), 0
+            rng.shuffle(order)
+            trainer.set_rollout_policy(writer)
+            log(f"[{arm} seed={seed}] refresh after update {u}: {len(groups)} new groups")
     if metrics_f:
         metrics_f.close()
     set_peft_model_state_dict(model, best[1])
