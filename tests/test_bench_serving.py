@@ -196,6 +196,12 @@ def test_open_loop_starts_every_attempt_on_schedule_and_reports_delay_and_latenc
         for k in ("wait_ms", "ttft_ms", "e2e_ms"):
             assert x[k]["p95"] >= x[k]["p50"] >= 0
         assert x["max_open"] >= 2                                         # more than one attempt was in flight
+        last = bench.poisson_arrivals(12, x["target_rate"], seed=0)[-1]
+        assert x["last_arrival_s"] == pytest.approx(last)
+        assert x["offered_arrival_rate"] == pytest.approx(12 / last)      # what was asked of the server
+        assert x["drain_inclusive_throughput"] == pytest.approx(12 / x["wall_s"])   # includes the wait for the tail
+        assert x["drain_inclusive_throughput"] < x["offered_arrival_rate"]
+        assert x["achieved_rate"] == pytest.approx(x["drain_inclusive_throughput"])  # old name kept: no errors here
     _manifest_matches(out, ["open_loop_attempts.jsonl", "open_loop_summary.json"])
 
 

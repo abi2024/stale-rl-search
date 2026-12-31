@@ -262,6 +262,8 @@ def cmd_open_loop(a, argv):
                          "model_turns": len(r["turns"]) if ok else None, "error": r.get("error")})
         good = [r for r in mine if not r["error"]]
         rates.append({"fraction": frac, "target_rate": rate, "attempts": len(mine), "errors": len(errors),
+                      "last_arrival_s": arrivals[-1], "offered_arrival_rate": len(arrivals) / arrivals[-1],
+                      "drain_inclusive_throughput": len(mine) / m["wall_s"] if m["wall_s"] > 0 else None,
                       "achieved_rate": len(good) / m["wall_s"] if m["wall_s"] > 0 else None, "wall_s": m["wall_s"],
                       "wait_ms": _quantiles([r["wait_ms"] for r in mine]),
                       "ttft_ms": _quantiles([r["ttft_ms"] for r in good]),
@@ -276,6 +278,10 @@ def cmd_open_loop(a, argv):
                "ttft_ms": "arrival time to first token of the first model turn",
                "e2e_ms": "arrival time to the end of the attempt, searches included",
                "wait_ms": "arrival time to the moment the first request left the client",
+               "offered_arrival_rate": "attempts divided by the last arrival time: the load put on the server",
+               "drain_inclusive_throughput": "attempts divided by the whole wall-clock, which includes waiting "
+                                             "for the last attempts to finish after arrivals stopped",
+               "achieved_rate": "older name: attempts that succeeded divided by the whole wall-clock",
                "rates": rates, "total_errors": sum(x["errors"] for x in rates)}
     write_outputs(a.out_dir, "open_loop", "open_loop_attempts.jsonl", rows, "open_loop_summary.json", summary, runs,
                   {"argv": argv, "git_commit": git_commit()})
