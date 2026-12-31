@@ -23,7 +23,8 @@ def reply(token_ids, logprobs=None, **over):
 class StubVLLM:
     """`script(body, call_number)` returns a `reply(...)`; every request body is kept in `.requests`."""
 
-    def __init__(self, script, port=0):
+    def __init__(self, script, port=0, post_routes=None):
+        self.post_routes = post_routes or {}   # path -> fn(body) -> (status, json-able or text)
         self.script, self.requests, self.completions = script, [], 0
         stub = self
 
@@ -60,7 +61,11 @@ class StubVLLM:
                     self._json({"error": "not found"}, 404)
 
             def do_POST(self):
-                body = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
+                raw = self.rfile.read(int(self.headers.get("Content-Length") or 0))
+                body = json.loads(raw) if raw else {}
+                if self.path in stub.post_routes:
+                    status, payload = stub.post_routes[self.path](body)
+                    return self._json(payload, status)
                 with stub.lock:
                     stub.requests.append(body)
                     n = len(stub.requests)

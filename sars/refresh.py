@@ -19,6 +19,13 @@ import torch
 from .trainer import build_groups
 
 
+def refresh_seed(seed, update):
+    """The rollout seed for the refresh after `update`: fixed by (arm seed, update) and different between them,
+    so two refreshes of one run never send the same sampling seeds."""
+    digest = hashlib.sha256(f"refresh|{seed}|{update}".encode()).digest()
+    return int.from_bytes(digest[:4], "big") & 0x7FFFFFFF
+
+
 def release_card(model):
     """Moves the model to main memory and returns the device it came from."""
     device = model.device
@@ -37,8 +44,8 @@ def make_refresh_fn(run_dir, generate, *, m, seed, mode="stratified", release=re
                     log=print):
     """Returns `refresh_fn(update, model)` for `train_run`.
 
-    `generate(adapter_dir, adapter_name)` writes the new attempts with that adapter and returns them as a list
-    of rollouts. Each refresh gets its own adapter name, so no prefix cache entry from an older adapter can match.
+    `generate(adapter_dir, adapter_name, update=update)` writes the new attempts with that adapter and returns
+    them as a list of rollouts. Each refresh gets its own adapter name, so no prefix cache entry from an older adapter can match.
     """
     run_dir = Path(run_dir)
 
@@ -50,7 +57,7 @@ def make_refresh_fn(run_dir, generate, *, m, seed, mode="stratified", release=re
         t0 = time.time()
         device = release(model)
         try:
-            rollouts = generate(adapter_dir, name)
+            rollouts = generate(adapter_dir, name, update=update)
         finally:
             reclaim(model, device)
         groups = build_groups(rollouts, m=m, seed=seed, mode=mode)
@@ -116,19 +123,24 @@ def vllm_generate(questions, tok, env, *, serve_argv, base_url, config, cwd=None
     """
     from .vllm_client import VLLMEngine, run_and_record
 
-    async def _run(name, out):
+    arm_seed = rollout_kw.pop("seed", 0)
+
+    async def _run(name, out, update):
         engine = VLLMEngine(base_url, name)
+        seed = arm_seed if update is None else refresh_seed(arm_seed, update)
         try:
-            return await run_and_record(engine, tok, env, questions, out, config={**config, "adapter_name": name},
-                                        **rollout_kw)
+            return await run_and_record(engine, tok, env, questions, out,
+                                        config={**config, "adapter_name": name, "arm_seed": arm_seed,
+                                                "refresh_update": update},
+                                        seed=seed, **rollout_kw)
         finally:
             await engine.aclose()
 
-    def generate(adapter_dir, name):
+    def generate(adapter_dir, name, update=None):
         adapter_dir = Path(adapter_dir)
         with ServerProcess(serve_argv(adapter_dir, name), base_url, log_path=adapter_dir / "server.log", cwd=cwd,
                            env=server_env, start_timeout=start_timeout):
-            rollouts, errors, _ = asyncio.run(_run(name, adapter_dir / "rollouts"))
+            rollouts, errors, _ = asyncio.run(_run(name, adapter_dir / "rollouts", update))
         if errors:
             raise RuntimeError(f"{len(errors)} of {len(rollouts) + len(errors)} attempts failed; see "
                                f"{adapter_dir / 'rollouts' / 'errors.jsonl'}")

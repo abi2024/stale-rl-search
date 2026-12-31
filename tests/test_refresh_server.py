@@ -92,3 +92,26 @@ def test_serve_command_names_the_adapter_and_carries_the_measured_settings(tmp_p
     assert pairs["--port"] == "8000" and pairs["--gpu-memory-utilization"] == "0.9"
     assert pairs["--max-model-len"] == "4096" and pairs["--max-lora-rank"] == "16" and pairs["--dtype"] == "bfloat16"
     assert {"--enable-lora", "--enable-prompt-tokens-details"} <= set(argv) and pairs["--generation-config"] == "vllm"
+
+
+def test_refresh_seed_differs_between_updates_and_between_arm_seeds():
+    from sars.refresh import refresh_seed
+    from sars.vllm_client import request_seed
+    assert refresh_seed(0, 30) != refresh_seed(0, 60) and refresh_seed(0, 30) != refresh_seed(1, 30)
+    assert refresh_seed(0, 30) == refresh_seed(0, 30) and 0 <= refresh_seed(0, 30) < 2 ** 31
+    first = {request_seed(refresh_seed(0, 30), q, k, t) for q in ("q1", "q2") for k in range(16) for t in range(5)}
+    second = {request_seed(refresh_seed(0, 60), q, k, t) for q in ("q1", "q2") for k in range(16) for t in range(5)}
+    assert len(first) == len(second) == 160 and not first & second
+
+
+def test_two_refreshes_of_one_run_send_different_request_seeds(tmp_path):
+    gen, url, _ = _generator(tmp_path)
+    seeds = {}
+    for update in (30, 60):
+        adapter_dir = tmp_path / "run" / f"refresh_u{update}"
+        adapter_dir.mkdir(parents=True)
+        rollouts = gen(adapter_dir, f"refresh_u{update}", update=update)
+        seeds[update] = {t["request_seed"] for r in rollouts for t in r["turns"]}
+        manifest = json.load(open(adapter_dir / "rollouts" / "manifest.json"))
+        assert manifest["config"]["refresh_update"] == update and manifest["config"]["arm_seed"] == 0
+    assert seeds[30] and seeds[60] and not seeds[30] & seeds[60]

@@ -1,7 +1,7 @@
 # Pre-registration: what fresh rollouts cost to serve
 
-Status: DRAFT written Dec 28, 2026, on a branch. It takes force when it is merged into `main` with no OPEN
-line left, before the first refresh-arm training run. After that run starts, nothing above the "Deviations" heading is
+Status: written Dec 28, 2026, on a branch; all eight open parameters were locked on Dec 31, 2026 (see
+"Locked parameters"). It takes force when it is merged into `main`, before the first refresh-arm training run. After that run starts, nothing above the "Deviations" heading is
 edited; changes are listed there with a date and a reason.
 
 ## The one claim
@@ -20,7 +20,7 @@ prefix cache and the logprobs checked first.
 | Training | 240 updates, 8 groups of 8 rollouts per update, uniform group sampling, seeds 0, 1, 2 |
 | Checkpoint | best exact match on the 300 tuning questions, checked every 60 updates |
 | Rollout sampling | 16 attempts per question, temperature 1.0, top-p 1.0, no top-k |
-| Server | vLLM v0.35.0 for every headline number, one A100 80 GB shared with the trainer |
+| Server | vLLM v0.35.0 for every headline number, on one A100 80 GB. The trainer and the server take turns on the card: the trainer moves its model to main memory while the server runs, and the server is stopped before training resumes. Trainer memory is measured with PyTorch's peak counters by `scripts/mem_probe.py` |
 | Server flags | `--enable-lora --max-loras 2 --enable-prompt-tokens-details --generation-config vllm`, `VLLM_ALLOW_RUNTIME_LORA_UPDATING=True` |
 | Scoring path | every arm, frozen included, is scored by `scripts/vllm_rollouts.py --greedy` on the same server build |
 | Raw record | every run is written by `run_and_record`: episodes, errors, both `/metrics` snapshots, manifest with sha256 |
@@ -70,8 +70,11 @@ the cache and that is the reported result.
 
 Terms. ε is the 99th-percentile per-token logprob difference between two replays of the same tokens under
 the same adapter, both skipping the prefix cache. A clean reference is the same request replayed with cache
-reads skipped. A stale hit is a request with `cached_tokens > 0` whose per-token difference from its clean
-reference exceeds 10ε.
+reads skipped. A stale hit is a request with `cached_tokens > 0` whose answer differs from its clean
+reference: a different token, or a per-token logprob difference above the threshold max(10ε, 1e-4). The floor
+of 1e-4 applies when the control arm repeats so exactly that 10ε is smaller than rounding; the summary logs
+the raw ε, 10ε, the floor, the threshold used and whether the floor set it. The check is
+`scripts/validate_serving.py cache`, which unloads every adapter it loaded between arms.
 
 | Cache arm | How adapter B replaces adapter A | Predicted |
 |---|---|---|
@@ -80,7 +83,9 @@ reference exceeds 10ε.
 | 3 | new versioned name (the layout the headline runs use) | clean miss |
 | 4 | arm 1 plus `reset_prefix_cache` or a per-version `cache_salt` | clean miss |
 | 5 | control: A replaced by A, same path | hits within ε |
-| 6 | arm 1 with `lora_version` set, on a build containing vLLM commit `8215411` | clean miss |
+
+There are five arms. An arm for `lora_version` on a later vLLM build was dropped on Dec 31: every headline
+number is on v0.35.0, which predates it.
 
 Logprob check, on about 200 episodes: the engine's logprob for each sampled token against the trainer's
 teacher-forced fp32 log-softmax on the same token ids. Reported: median, 99th percentile and maximum gap
@@ -96,8 +101,8 @@ interval above. It goes in the validity table and is not part of H1.
 - Throughput: three backends (the Hugging Face `generate` path, vLLM with the cache off, vLLM with the cache on)
   at 8, 32 and 64 episodes open at once, and 128 only if memory allows. Reported in attempts per second
   and tokens per second. Rollout generation is a batch job, so fixed concurrency is the right load model.
-- Latency: the cache-on server under open-loop load. Requests arrive at 50%, 75% and 90% of the highest
-  attempts per second measured above. Time to first token is reported per model turn at p50 and p95.
+- Latency: the cache-on server under open-loop load. Requests arrive at 50%, 75% and 90% of the peak
+  attempts per second measured after the client runs as several processes (locked parameter 6). Time to first token is reported per model turn at p50 and p95.
   No latency figure is taken from the fixed-concurrency runs.
 - Optional, buffer day only, half a day at most: one extra throughput row for the agent quantized to W4A16.
   There is no FP8 row, because an A100 runs FP8 checkpoints as weight-only W8A16.
@@ -109,7 +114,9 @@ Kill-switch 1, Thu Dec 31, 8 pm ET. It passes only if all four hold:
 1. One refresh cycle runs unattended: 60 updates, a new adapter name loaded, 1,000 attempts regenerated.
 2. Exact match through vLLM is within one seed SD of the Hugging Face path on the 300 tuning questions.
 3. Cache arm 3 shows zero stale hits.
-4. Trainer peak VRAM plus the vLLM allocation leaves 4 GB free.
+4. Memory: the trainer and the server take turns on the card, and while the server runs the trainer holds
+   less than 4 GB. (Until Dec 31 this line read "trainer peak VRAM plus the vLLM allocation leaves 4 GB
+   free". It was changed after the Dec 30 measurement that the trainer alone needs more than 46 GB.)
 
 Cuts, in order: if versioned adapter names still fail after six hours, reload in place and call
 `reset_prefix_cache` at every refresh once cache arm 4 passes, and drop the Refresh-30 pilot. If memory does
@@ -128,20 +135,22 @@ benchmark, and RL quality moves to a secondary table.
 Standing rules: any single bug gets six hours, then its cut applies. GPU spending stops at $150. Every pod
 runs with auto-stop. No training starts after the night of Jan 4.
 
-## OPEN: to fill before the merge
+## Locked parameters
 
-The plan does not pin these. The middle column is a proposal, not a decision.
+The plan did not pin these. All eight were locked on Dec 31, 2026, before any refresh-arm training run.
+Parameters 4, 5 and 8 were locked after the Dec 30 engineering measurements (rollout rates, memory, one
+300-question smoke test); none of those measurements is a result of H1, H2 or H3.
 
-| # | Parameter | Proposed | Decided |
+| # | Parameter | Locked value | Locked |
 |---|---|---|---|
-| 1 | What a refresh regenerates | 16 attempts for each of the 3,000 training questions, written by the current adapter | As proposed: the full 48,000 (Dec 30) |
-| 2 | What happens to the old attempts | replaced: after a refresh, training groups are built only from the new attempts | |
-| 3 | Reference logprobs after a refresh | recomputed by the trainer under a saved copy of the adapter that wrote the attempts | |
-| 4 | What counts as an arm's GPU-hours | A100 wall-clock from the first update to the last checkpoint score, plus generating its rollouts; the frozen batch is costed at the measured vLLM rate | |
-| 5 | The seed SD in kill-switch 1 | 1.07 points, the SD of the three OAPL seeds on the HotpotQA test set. The SD of their best tuning scores is 0.69 points, which is 2 of 300 questions | |
-| 6 | Open-loop run length and arrivals | 1,000 episodes per rate from the training questions, Poisson arrivals, generator seed 0 | |
-| 7 | Where training rollout files live | too large for git: the manifest with its sha256 is committed and the file is attached to the v1.0 release | |
-| 8 | Refresh concurrency | the concurrency with the highest attempts per second in the throughput sweep | |
+| 1 | What a refresh regenerates | The full batch: 16 attempts for each of the 3,000 training questions (48,000), written by the current adapter | Dec 30 |
+| 2 | What happens to the old attempts | Replaced. After a refresh, training groups are built only from the new attempts. A batch that mixes old and new attempts is not part of the core claim | Dec 31 |
+| 3 | Reference logprobs after a refresh | Recomputed by the trainer under a saved copy of the adapter that wrote the attempts, as implemented in `Trainer.set_rollout_policy` and `Trainer._ref`. The engine's values are logged only | Dec 31 |
+| 4 | What counts as an arm's GPU-hours | All time the arm keeps the card: writing its first batch, training, writing any refresh, and the swaps between trainer and server. The frozen batch, which was not written through vLLM, is costed at the measured vLLM rate of the untrained model. Any A100 80 GB may be used, with the card type recorded per run; pods with more vCPUs are allowed for client and memory headroom | Dec 31 |
+| 5 | The seed SD in kill-switch 1 | 0.69 points: the SD of the three OAPL seeds' best scores on the 300 tuning questions, which is 2 questions | Dec 31 |
+| 6 | Open-loop latency test | In scope. 1,000 attempts at each of 50%, 75% and 90% of the peak rate, Poisson arrivals, generator seed 0. Run after the client runs as several processes, against that post-fix peak | Dec 31 |
+| 7 | Where training rollout files live | Too large for git. The manifests with their SHA-256 checksums are committed, the raw rollout files are attached to the GitHub release, and a backup copy is made off RunPod before the full runs start | Dec 31 |
+| 8 | Refresh concurrency | A rule, not a number: after the client runs as several processes, re-measure and take the safe middle of the plateau. The Dec 30 runs were limited by a one-process client, so no value from them is locked | Dec 31 |
 
 ## Reference numbers, Hugging Face path (context only)
 

@@ -50,15 +50,15 @@ def test_refresh_fn_saves_the_writer_frees_the_card_and_returns_groups_built_fro
     model = add_lora(tiny_model(tok), r=4, targets=["c_attn"])
     events = []
 
-    def generate(adapter_dir, name):
-        events.append(("generate", name, (adapter_dir / "adapter_model.safetensors").exists()))
+    def generate(adapter_dir, name, update=None):
+        events.append(("generate", name, update, (adapter_dir / "adapter_model.safetensors").exists()))
         return [dict(r, tag="new") for r in rs]
 
     fn = make_refresh_fn(tmp_path / "run", generate, m=4, seed=0, mode="stratified",
                          release=lambda m: events.append(("release",)) or "dev",
                          reclaim=lambda m, d: events.append(("reclaim", d)))
     groups = fn(120, model)
-    assert events == [("release",), ("generate", "refresh_u120", True), ("reclaim", "dev")]
+    assert events == [("release",), ("generate", "refresh_u120", 120, True), ("reclaim", "dev")]
     assert groups and all(r["tag"] == "new" for g in groups for r in g)
     assert groups == build_groups([dict(r, tag="new") for r in rs], m=4, seed=0, mode="stratified")
     rec = json.loads((tmp_path / "run" / "refresh_u120" / "refresh.json").read_text())
@@ -72,7 +72,7 @@ def test_refresh_fn_takes_the_card_back_even_when_generation_fails(tmp_path):
     model = add_lora(tiny_model(tok), r=4, targets=["c_attn"])
     events = []
 
-    def generate(adapter_dir, name):
+    def generate(adapter_dir, name, update=None):
         raise RuntimeError("server died")
 
     fn = make_refresh_fn(tmp_path / "run", generate, m=4, seed=0,
