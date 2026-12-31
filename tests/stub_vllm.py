@@ -23,7 +23,7 @@ def reply(token_ids, logprobs=None, **over):
 class StubVLLM:
     """`script(body, call_number)` returns a `reply(...)`; every request body is kept in `.requests`."""
 
-    def __init__(self, script):
+    def __init__(self, script, port=0):
         self.script, self.requests, self.completions = script, [], 0
         stub = self
 
@@ -52,6 +52,8 @@ class StubVLLM:
                 elif self.path == "/v1/models":
                     self._json({"object": "list", "data": [{"id": "base", "object": "model"},
                                                            {"id": "policy-v1", "object": "model", "parent": "base"}]})
+                elif self.path == "/health":
+                    self._json({})
                 elif self.path == "/version":
                     self._json({"version": "0.35.0"})
                 else:
@@ -97,7 +99,7 @@ class StubVLLM:
                 event(b"[DONE]")
 
         self.lock = threading.Lock()
-        self.server = ThreadingHTTPServer(("127.0.0.1", 0), Handler)
+        self.server = ThreadingHTTPServer(("127.0.0.1", port), Handler)
         self.url = f"http://127.0.0.1:{self.server.server_address[1]}"
 
     def __enter__(self):

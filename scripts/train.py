@@ -61,6 +61,15 @@ def main():
     lim.add_argument("--strict_limit", dest="strict_limit", action="store_true", default=True)
     lim.add_argument("--legacy_limit", dest="strict_limit", action="store_false", help="v1 search-limit behaviour")
     ap.add_argument("--init_adapter", default="", help="start from a saved LoRA adapter instead of a fresh one")
+    ap.add_argument("--refresh_at", default="", help="updates after which the rollouts are regenerated, e.g. 120")
+    ap.add_argument("--refresh_n_per_q", type=int, default=16)
+    ap.add_argument("--refresh_concurrency", type=int, default=128)
+    ap.add_argument("--refresh_temperature", type=float, default=1.0)
+    ap.add_argument("--refresh_n", type=int, default=0, help="first n training questions; 0 = all")
+    ap.add_argument("--vllm_bin", default="/root/vllm-env/bin/vllm")
+    ap.add_argument("--vllm_port", type=int, default=8000)
+    ap.add_argument("--vllm_gpu_frac", type=float, default=0.90)
+    ap.add_argument("--vllm_max_len", type=int, default=4096)
     ap.add_argument("--out", required=True)
     a = ap.parse_args()
     torch.manual_seed(a.seed)
@@ -85,13 +94,27 @@ def main():
         model.eval()
     else:
         model = add_lora(load_base(a.model), a.lora_r, a.lora_targets.split(","))
+    refresh_at, refresh_fn = tuple(int(x) for x in a.refresh_at.split(",") if x), None
+    if refresh_at:
+        from sars.refresh import make_refresh_fn, vllm_generate, vllm_serve_argv
+        train_qs = load_questions(os.path.join(a.data, "train.jsonl"))
+        generate = vllm_generate(
+            train_qs[: a.refresh_n] if a.refresh_n else train_qs, tok, env,
+            serve_argv=vllm_serve_argv(a.vllm_bin, a.model, port=a.vllm_port, gpu_frac=a.vllm_gpu_frac,
+                                       max_model_len=a.vllm_max_len, lora_rank=a.lora_r),
+            base_url=f"http://127.0.0.1:{a.vllm_port}", config={"git_commit": git_commit(), "arm_seed": a.seed},
+            n_per_q=a.refresh_n_per_q, temperature=a.refresh_temperature, concurrency=a.refresh_concurrency,
+            seed=a.seed, max_new_tokens=a.max_new_tokens)
+        refresh_fn = make_refresh_fn(os.path.join(a.out, "refreshes"), generate, m=a.m, seed=a.seed,
+                                     mode=a.group_sampling)
     t0 = time.time()
     curve, best = train_run(model, tok, env, groups, tune, arm=a.arm, lr=a.lr, updates=a.updates,
                             groups_per_update=a.groups_per_update, ckpt_every=a.ckpt_every, seed=a.seed,
                             max_len=a.max_len, micro=a.micro, eval_batch=a.eval_batch, loss_kwargs=loss_kwargs,
                             lr_schedule=a.lr_schedule, warmup_frac=a.warmup_frac,
                             metrics_path=os.path.join(a.out, "train_metrics.jsonl"),
-                            max_new_tokens=a.max_new_tokens, strict_limit=a.strict_limit)
+                            max_new_tokens=a.max_new_tokens, strict_limit=a.strict_limit,
+                            refresh_at=refresh_at, refresh_fn=refresh_fn)
     config = dict(vars(a), loss_kwargs=loss_kwargs, git_commit=git_commit())
     result = {"config": config, "n_groups": len(groups), "curve": curve, "best_tune": best,
               "train_minutes": (time.time() - t0) / 60}
