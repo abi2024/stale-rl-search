@@ -289,7 +289,9 @@ def evaluate(model, tok, env, questions, *, batch_size=32, max_searches=4, searc
 def train_run(model, tok, env, groups, tune_qs, *, arm, lr, updates, groups_per_update, ckpt_every,
               seed, max_len=2048, micro=2, eval_batch=32, max_searches=4, loss_kwargs=None, log=print,
               lr_schedule="constant", warmup_frac=0.0, metrics_path=None, max_new_tokens=64,
-              strict_limit=True):
+              strict_limit=True, refresh_at=(), refresh_fn=None):
+    """`refresh_at` lists updates after which `refresh_fn(update, model)` returns new groups written by the
+    current adapter. They replace the old groups, and that adapter becomes the reference for them."""
     from peft import get_peft_model_state_dict, set_peft_model_state_dict
 
     trainer = Trainer(model, tok, arm, lr, max_len=max_len, micro=micro, loss_kwargs=loss_kwargs,
@@ -331,6 +333,13 @@ def train_run(model, tok, env, groups, tune_qs, *, arm, lr, updates, groups_per_
             log(f"[{arm} seed={seed}] update {u} loss {loss:.5f}")
         if u % ckpt_every == 0 or u == updates:
             checkpoint(u)
+        if u in refresh_at and u < updates:
+            writer = {k: v.detach().cpu().clone() for k, v in get_peft_model_state_dict(model).items()}
+            groups = refresh_fn(u, model)
+            order, pos = list(range(len(groups))), 0
+            rng.shuffle(order)
+            trainer.set_rollout_policy(writer)
+            log(f"[{arm} seed={seed}] refresh after update {u}: {len(groups)} new groups")
     if metrics_f:
         metrics_f.close()
     set_peft_model_state_dict(model, best[1])

@@ -72,3 +72,32 @@ def test_computing_the_reference_leaves_the_training_adapter_unchanged(tmp_path)
     after = _state(tr.model)
     assert before.keys() == after.keys() and all(torch.equal(before[k], after[k]) for k in before)
     assert all(p.requires_grad for p in tr.params)
+
+
+def test_train_run_swaps_in_refreshed_groups_and_names_their_writer(tmp_path, monkeypatch):
+    from sars.trainer import train_run
+    tok, groups = _setup(tmp_path)
+    env, qs = SearchEnv(tmp_path / "corpus.jsonl"), load_questions(tmp_path / "train.jsonl")
+    old, new = groups[:1], [[dict(r, tag="new") for r in g] for g in groups[1:2]]
+    model = add_lora(tiny_model(tok), r=4, targets=["c_attn"])
+    seen, calls, policies = [], [], []
+
+    def refresh_fn(u, m):
+        calls.append((u, _state(m)))
+        return new
+
+    real_update, real_set = Trainer.update, Trainer.set_rollout_policy
+    monkeypatch.setattr(Trainer, "update",
+                        lambda self, batch: (seen.append({r.get("tag", "old") for g in batch for r in g}),
+                                             real_update(self, batch))[1])
+    monkeypatch.setattr(Trainer, "set_rollout_policy",
+                        lambda self, state: (policies.append(state), real_set(self, state))[1])
+    train_run(model, tok, env, old, qs, arm="oapl", lr=1e-2, updates=4, groups_per_update=1, ckpt_every=4, seed=0,
+              micro=2, eval_batch=4, log=lambda *_: None, max_new_tokens=8, loss_kwargs={"length_norm": True},
+              refresh_at=(2,), refresh_fn=refresh_fn)
+    assert [u for u, _ in calls] == [2]                                # called once, after update 2
+    assert seen == [{"old"}, {"old"}, {"new"}, {"new"}]                # old attempts are replaced, not mixed in
+    writer = calls[0][1]
+    assert len(policies) == 1 and all(torch.equal(policies[0][k], writer[k]) for k in writer)
+    after = _state(model)
+    assert any(not torch.equal(writer[k], after[k]) for k in writer)   # the saved writer is a copy, not a live view
