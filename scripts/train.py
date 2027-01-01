@@ -100,6 +100,8 @@ def main():
     lim = ap.add_mutually_exclusive_group()
     lim.add_argument("--strict_limit", dest="strict_limit", action="store_true", default=True)
     lim.add_argument("--legacy_limit", dest="strict_limit", action="store_false", help="v1 search-limit behaviour")
+    ap.add_argument("--save_all_ckpts", action="store_true",
+                    help="also save the adapter at every --ckpt_every evaluation, under <out>/checkpoints/ckpt_u<N>")
     ap.add_argument("--init_adapter", default="", help="start from a saved LoRA adapter instead of a fresh one")
     ap.add_argument("--refresh_at", default="", help="updates after which the rollouts are regenerated, e.g. 120")
     ap.add_argument("--refresh_n_per_q", type=int, default=16)
@@ -161,7 +163,8 @@ def main():
                             lr_schedule=a.lr_schedule, warmup_frac=a.warmup_frac,
                             metrics_path=os.path.join(a.out, "train_metrics.jsonl"),
                             max_new_tokens=a.max_new_tokens, strict_limit=a.strict_limit,
-                            refresh_at=refresh_at, refresh_fn=refresh_fn)
+                            refresh_at=refresh_at, refresh_fn=refresh_fn,
+                            ckpt_dir=os.path.join(a.out, "checkpoints") if a.save_all_ckpts else None)
     config = dict(vars(a), loss_kwargs=loss_kwargs, git_commit=git_commit())
     result = {"config": config, "n_groups": len(groups), "curve": curve, "best_tune": best,
               "train_minutes": (time.time() - t0) / 60}

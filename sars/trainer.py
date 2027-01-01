@@ -1,6 +1,7 @@
 """Training loop shared by all arms. Only the loss function differs between arms."""
 import json
 import math
+import os
 import random
 import time
 
@@ -298,7 +299,7 @@ def evaluate(model, tok, env, questions, *, batch_size=32, max_searches=4, searc
 def train_run(model, tok, env, groups, tune_qs, *, arm, lr, updates, groups_per_update, ckpt_every,
               seed, max_len=2048, micro=2, eval_batch=32, max_searches=4, loss_kwargs=None, log=print,
               lr_schedule="constant", warmup_frac=0.0, metrics_path=None, max_new_tokens=64,
-              strict_limit=True, refresh_at=(), refresh_fn=None):
+              strict_limit=True, refresh_at=(), refresh_fn=None, ckpt_dir=None):
     """`refresh_at` lists updates after which `refresh_fn(update, model)` returns new groups written by the
     current adapter. They replace the old groups, and that adapter becomes the reference for them."""
     from peft import get_peft_model_state_dict, set_peft_model_state_dict
@@ -325,6 +326,8 @@ def train_run(model, tok, env, groups, tune_qs, *, arm, lr, updates, groups_per_
         if best is None or s["em"] > best[0]["em"]:
             state = {k: v.detach().cpu().clone() for k, v in get_peft_model_state_dict(model).items()}
             best = (s, state)
+        if ckpt_dir and u > 0:   # a copy on disk only: selection above and the weights in memory are untouched
+            model.save_pretrained(os.path.join(ckpt_dir, f"ckpt_u{u}"))
 
     checkpoint(0)
     for u in range(1, updates + 1):
